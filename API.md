@@ -20,24 +20,26 @@ There are two thrusters on the USV, which are controlled individually. Each thru
 | `/<ROBOT_NAME>/left/thruster/joint/cmd_pos` | Target joint position |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 | `/<ROBOT_NAME>/right/thruster/joint/cmd_pos` | Target joint position |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 
-# Sensors
+# UAV Sensors
 
+Each UAV has a set of base sensors: IMU, Magnetometer and air pressure sensors. Additional perception sensors
+can be mounted on a number of slots on the UAV. The <SLOT> string in the topic names are from `slot0` to `slot<n>`, where
+`n` is the max number of slots on an UAV.
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
-| Planar Lidar    | `/<ROBOT_NAME>/front_scan`                    | [sensor_msgs/msg/LaserScan](https://docs.ros2.org/galactic/api/sensor_msgs/msg/LaserScan.html)     |
-| 3D Lidar        | `/<ROBOT_NAME>/points`                        | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)   |
-| 2D camera       | `/<ROBOT_NAME>/front/image_raw`               | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
-|                 | `/<ROBOT_NAME>/front/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
-|                 | `/<ROBOT_NAME>/front/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
-|                 | `/<ROBOT_NAME>/front/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)    |
-| RGBD camera     | `/<ROBOT_NAME>/rgbd_camera/depth/points`     | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)   |
-|                 | `/<ROBOT_NAME>/front/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
-|                 | `/<ROBOT_NAME>/front/image_raw`               | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
-|                 | `/<ROBOT_NAME>/front/depth`                   | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
-|                 | `/<ROBOT_NAME>/front/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
-|                 | `/<ROBOT_NAME>/front/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
-|                 | `/<ROBOT_NAME>/front/optical/depth`           | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
+| Planar Lidar    | `/<ROBOT_NAME>/<SLOT>/front_scan`                    | [sensor_msgs/msg/LaserScan](https://docs.ros2.org/galactic/api/sensor_msgs/msg/LaserScan.html)     |
+| 3D Lidar        | `/<ROBOT_NAME>/<SLOT>/points`                        | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)   |
+| 2D camera       | `/<ROBOT_NAME>/<SLOT>/image_raw`               | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)    |
+| RGBD camera     | `/<ROBOT_NAME>/<SLOT>/points`     | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)   |
+|                 | `/<ROBOT_NAME>/<SLOT>/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/image_raw`               | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/optical/points`       | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
 | IMU             | `/<ROBOT_NAME>/imu/data`                      | [sensor_msgs/msg/Imu](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Imu.html)           |
 | Magnetometer    | `/<ROBOT_NAME>/magnetic_field`                | [sensor_msgs/msg/MagneticField](https://docs.ros2.org/galactic/api/sensor_msgs/msg/MagneticField.html) |
 | Pressure sensor | `/<ROBOT_NAME>/air_pressure`                  | [sensor_msgs/msg/FluidPressure](https://docs.ros2.org/galactic/api/sensor_msgs/msg/FluidPressure.html) |
