@@ -2,7 +2,7 @@ Follow the instructions in the [README.md](https://github.com/osrf/mbzirc) to in
 
 ## Launching the Simple Demo world
 
-1. Source the setup file
+1. Source the setup file if the simulator is built from source.
 
     ```
     cd ~/mbzirc_ws
