@@ -1,4 +1,10 @@
-# Simple Demo world
+# Simple Demo
+
+## Prerequisite
+
+Follow the instructions in the [README.md](https://github.com/osrf/mbzirc) to install the simulator.
+
+## Launching the Simple Demo world
 
 1. Source the setup file
 
