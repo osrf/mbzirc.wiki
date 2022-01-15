@@ -25,7 +25,7 @@ Follow the instructions in the [README.md](https://github.com/osrf/mbzirc) to in
 
 ## Spawning UAVs
 
-There are two UAVs available: A quadrotor and a hexcoptor.
+There are two UAVs available: A quadrotor and a hexrotor.
 
 1. In a separate terminal, spawn a quadrotor UAV
 
@@ -40,7 +40,7 @@ There are two UAVs available: A quadrotor and a hexcoptor.
 
     ![simple_demo](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_quadrotor.png)
 
-    To spawn a hexcoptor change the `model:=mbzirc_quadrotor` argument to `model:=mbzirc_hexrotor` and be sure to give it a unique `name`
+    To spawn a hexrotor change the `model:=mbzirc_quadrotor` argument to `model:=mbzirc_hexrotor` and be sure to give it a unique `name`
 
 1. In another terminal, you can take a look at the ROS2 topics available
 
