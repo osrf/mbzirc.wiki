@@ -197,5 +197,5 @@ There are two UAVs available: A quadrotor and a hexrotor.
 
     ```
     ign topic -t /usv/left/thruster/joint/cmd_pos -m ignition.msgs.Double -p 'data: -1'
-    ign topic -t /usv/right/thruster/joint/cmd_pos -m ignition.msgs.Double -p 'data: -1'
+    ign topic -t /usv/right/thruster/joint/cmd_pos -m ignition.msgs.Double -p 'data: 1'
     ```
