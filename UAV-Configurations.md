@@ -1,5 +1,3 @@
-# UAV Configurations
-    
 ## Configuring UAV Platform Payloads
 
 Each UAV platfrom (quadrotor and hexrotor) has four available payload slots as follows:
