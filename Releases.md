@@ -1,5 +1,3 @@
-# Releases 
-
 ## Release Notes:
 
 **2022-01-14** 
