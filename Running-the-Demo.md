@@ -33,7 +33,7 @@ There are two UAVs available: A quadrotor and a hexrotor.
     # remember to source the setup.bash
     source install/setup.bash
 
-    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav x:=1 y:=2 z:=0.05 R:=0 P:=0 Y:=0 slot0:=mbzirc_hd_camera
+    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav x:=1 y:=2 z:=0.05 R:=0 P:=0 Y:=0 slot0:=mbzirc_hd_camera slot1:=mbzirc_rgbd_camera
     ```
     
     Note: You will likely see some red error messages such as `Could not find the 'robot' element in the xml file`. These are safe to ignore.
@@ -127,7 +127,7 @@ There are two UAVs available: A quadrotor and a hexrotor.
     ---
     ```
 
-1. Launch `rqt_image_view` to see the camera stream from the UAV
+1. Launch `rqt_image_view` to see the front (slot 0) camera stream from the UAV
 
     ```
     ros2 run rqt_image_view rqt_image_view &
@@ -136,7 +136,19 @@ There are two UAVs available: A quadrotor and a hexrotor.
     Select the `/quadrotor_1/slot0/image_raw` topic from the drop down list
 
     ![rqt_image_view](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/simple_demo_rqt_image_view.png)
-    
+
+1. Launch `rviz` too see point cloud data from the rear (slot 1) RGBD camera
+
+    ```
+    ros2 run rviz2 rviz2
+    ```
+
+    Set `Fixed Frame` in the left panel to `/quadrotor_1/base_link`
+
+    Click on `Add` button below the left panel, select the `By topic` tab and choose the `/quadrotor_1/slot1/points` > `PointCloud2` topic to see colored point clouds in the 3D view.
+
+   ![rviz2](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/simple_demo_pc_rviz2.png)
+
 
 1. Publish a twist command with linear +z velocity to make the UAV take off
 
