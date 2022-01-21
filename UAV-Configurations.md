@@ -1,0 +1,42 @@
+## Configuring UAV Platform Payloads
+
+Each UAV platfrom (quadrotor and hexrotor) has four available payload slots as follows:
+
+1. `slot0`: front
+2. `slot1`: rear
+3. `slot2`: bottom
+4. `slot3`: top
+
+In each of these four slots, various perceptive sensors may be installed.
+The avilable sensors are listed in the repository in the [`models/sensors`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors) directory
+
+To choose a sensor for a payload slot, pass the argument to the spawn launch file:
+
+```
+ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav x:=1 y:=2 z:=0.05 R:=0 P:=0 Y:=0 \
+  slot0:=mbzirc_hd_camera \
+  slot1:=mbzirc_vga_camera \
+  slot3:=mbzirc_planar_lidar 
+```
+
+To modify the orientation of the payload sensor, pass the desired mounting position in degrees (note the quotation marks)
+
+```
+ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav x:=1 y:=2 z:=0.05 R:=0 P:=0 Y:=0 \
+  slot0:=mbzirc_hd_camera \
+  slot0_rpy:="0 -5 0" \
+  slot1:=mbzirc_vga_camera \
+  slot1_rpy:="0 -90 0" \
+  slot3:=mbzirc_planar_lidar \
+  slot3_rpy:="0 10 0"
+```
+
+## Configuring UAV Flight time
+
+The flight time of each UAV can be figured. The flight time is simulated using a battery model that discharges linearly over time. Note that battery only starts draining after the UAV takes off, i.e. a velocity command is received.
+
+To specify the flight time, pass a `flightTime` argument when spawning the UAV:
+
+```
+ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav flightTime:=5
+```

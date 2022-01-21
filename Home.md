@@ -1,4 +1,10 @@
+**This is work in progress and is subject to change in the next releases. Please do not use the information provided in the simulation environment until unless officially announced by the organizers of MBZIRC**
+
+# Get started
+
 Here are some resources to help you get started using the MBZIRC Simulator:
 
-
+1. [Running the demo](https://github.com/osrf/mbzirc/wiki/Running-the-Demo) 
+1. [UAV Configurations](https://github.com/osrf/mbzirc/wiki/UAV-configurations) 
 1. [Robot and sensor APIs](https://github.com/osrf/mbzirc/wiki/API)
+1. [Releases](https://github.com/osrf/mbzirc/wiki/Releases)
