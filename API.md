@@ -7,7 +7,7 @@ UAVs are velocity controlled using `Twist` messages. The velocities are expresse
 
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
-| `/<ROBOT_NAME>/cmd_vel` | Target velocity |[geometry_msgs/msg/Twist](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Twist.html) |
+| `/<ROBOT_NAME>/cmd_vel` | Target velocity (m/s) |[geometry_msgs/msg/Twist](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Twist.html) |
 
 # Unmanned Surface Vehicle (USV)
 
@@ -15,10 +15,10 @@ There are two thrusters on the USV, which are controlled individually. Each thru
 
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
-| `/<ROBOT_NAME>/left/thruster/cmd_thrust` | Target thrust   |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
-| `/<ROBOT_NAME>/right/thruster/cmd_thrust` | Target thrust   |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
-| `/<ROBOT_NAME>/left/thruster/joint/cmd_pos` | Target joint position |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
-| `/<ROBOT_NAME>/right/thruster/joint/cmd_pos` | Target joint position |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/left/thruster/cmd_thrust` | Target thrust (N)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/right/thruster/cmd_thrust` | Target thrust (N)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/left/thruster/joint/cmd_pos` | Target joint position (± 1.57079 rad) |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/right/thruster/joint/cmd_pos` | Target joint position (± 1.57079 rad) |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 
 # UAV Sensors
 
