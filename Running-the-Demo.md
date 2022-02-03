@@ -182,7 +182,7 @@ There are two UAVs available: A quadrotor and a hexrotor.
     # remember to source the setup.bash
     source install/setup.bash
 
-    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=simple_demo model:=usv type:=usv x:=15 y:=0 z:=-0.1 R:=0 P:=0 Y:=0
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=simple_demo model:=usv type:=usv x:=15 y:=0 z:=-0.7 R:=0 P:=0 Y:=0
     ```
 
 1. To move the propeller
