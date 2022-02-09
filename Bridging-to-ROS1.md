@@ -1,4 +1,4 @@
-The MBZIRC Simulation Environment is primarily built to be used with [Ignition Fortres](https://ignitionrobotics.org/docs/fortress) and [ROS 2 Galactic](https://docs.ros.org/en/galactic/index.html).
+The MBZIRC Simulation Environment is primarily built to be used with [Ignition Fortress](https://ignitionrobotics.org/docs/fortress) and [ROS 2 Galactic](https://docs.ros.org/en/galactic/index.html).
 Some developers may already have a set of nodes or libraries that are built to work with ROS 1, rather than ROS 2.
 This guide outlines how to integrate existing ROS 1 code into an MBZIRC simulation solution.
 
@@ -40,7 +40,7 @@ If you wish to make use of bridging custom message types, `ros1_bridge` must be 
 Once all of the required packages are installed, the bridge is available to be used.
 
 The bridge can be used for single topics in a single direction (2->1 or 1->2), or can be configured to bridge all topics.
-For simplicity, we will being with bridging all topics in both directions.
+For simplicity, we will begin with bridging all topics in both directions.
 
 ### Starting the Simulator
 
