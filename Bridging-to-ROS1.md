@@ -42,6 +42,8 @@ Once all of the required packages are installed, the bridge is available to be u
 The bridge can be used for single topics in a single direction (2->1 or 1->2), or can be configured to bridge all topics.
 For simplicity, we will begin with bridging all topics in both directions.
 
+**Note** While for ease of use here, we are bridging all topics in both directions, in practice this is likely not the desired behavior.  Bridging all topics will mean that all ROS1 topics will additionally be bridged into the ROS2 side leading to potential conflicts or additional processing overhead.  It is recommended to scope the bridge to relevant topics whenever possible.
+
 ### Starting the Simulator
 
 Launch the simple demo and spawn a UAV as described in [API documentation](https://github.com/osrf/mbzirc/wiki/API).
@@ -158,3 +160,23 @@ angular:
   y: 0.0
   z: 0.0"
 ```
+
+## Using the Docker container
+
+There is a docker configuration available that contains all necessary dependencies for running a bridge for the competition.
+
+To build the docker container:
+
+```
+cd mbzirc/docker
+./build.bash mbzirc_ros1_bridge
+```
+
+To run the docker container:
+
+```
+cd mbzirc/docker
+./run.bash mbzirc_ros1_bridge
+```
+
+**Note** By default, the `mbzirc_ros1_bridge` will only bridge topics from ROS 2 to ROS 1.  In order to bridge ROS 1 topics back into ROS 2, users will have to start individual bridges.
