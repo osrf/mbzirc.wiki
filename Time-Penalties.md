@@ -4,7 +4,7 @@
 
 ### Geofence
 
-The entire competition area is geofenced. If at any time a vehicle, UAV or USV, moves outside the boundary of the competition area, a penalty is incurred. There is a buffer distance for it to move back by before another penalty is incurred. This is so that we do not immediately trigger another penalty when the USV moves back and forth at the perimeter due to wave motion.
+The entire competition area is geofenced. If at any time a vehicle, UAV or USV, moves outside the boundary of the competition area, a penalty is incurred. There is a buffer distance for the vehicle to move back by before another penalty is incurred. This is so that we do not immediately trigger another penalty, e.g. when the USV moves back and forth at the perimeter due to wave motion.
 
 ### Testing geofence boundary
 
