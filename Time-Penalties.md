@@ -1,4 +1,6 @@
-## Boundary Penalties - This page is intended for testing and development purposes.
+**This page is intended for testing and development purposes.**
+
+## Boundary Penalties
 
 ### Geofence
 
