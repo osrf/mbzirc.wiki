@@ -25,7 +25,7 @@ To change the sea state in your local simulation files:
     ```
     colcon build --merge-install --cmake-clean-cache --packages-select mbzirc_ign
    ```
-    See the [README.md](https://github.com/osrf/mbzirc) file for instructions on building the workspace.
+    See the [README.md](https://github.com/osrf/mbzirc/blob/main/README.md) file for instructions on building a colcon workspace.
 
 1. To verify the changes, you can run the [simple demo example](https://github.com/osrf/mbzirc/wiki/Running-the-Demo). You should notice a few differences:
     * The USV and the target vessel in the water will have slightly larger oscillating motion due to larger wave amplitude. 
