@@ -33,7 +33,7 @@ To change the sea state in your local simulation files:
     * The UAVs, when hovering, will also be affected by wind and drift in X direction.
 
 
-## Dust Storm
+## Dust storm
 
 An Ignition service is provided for triggering dust storms that cover the entire coast environment. The current model of the dust storm lasts for approximately 1 minute. 
 
