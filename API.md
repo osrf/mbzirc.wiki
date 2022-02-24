@@ -43,3 +43,14 @@ can be mounted on a number of slots on the UAV. The <SLOT> string in the topic n
 | IMU             | `/<ROBOT_NAME>/imu/data`                      | [sensor_msgs/msg/Imu](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Imu.html)           |
 | Magnetometer    | `/<ROBOT_NAME>/magnetic_field`                | [sensor_msgs/msg/MagneticField](https://docs.ros2.org/galactic/api/sensor_msgs/msg/MagneticField.html) |
 | Pressure sensor | `/<ROBOT_NAME>/air_pressure`                  | [sensor_msgs/msg/FluidPressure](https://docs.ros2.org/galactic/api/sensor_msgs/msg/FluidPressure.html) |
+
+# USV Sensors
+
+| Sensor type     | ROS topic                                     | Message type              |
+|-----------------|-----------------------------------------------|---------------------------|
+| IMU             | `/<ROBOT_NAME>/imu/data`                      | [sensor_msgs/msg/Imu](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Imu.html)           |
+
+
+# Ignition Topics and Services
+
+You may notice instructions that reference Ignition topics or services in the tutorials. These are meant for use during local development and testing. These Ignition topics and services will not be available during the competition run.
