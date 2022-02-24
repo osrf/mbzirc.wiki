@@ -185,6 +185,8 @@ There are two UAVs available: A quadrotor and a hexrotor.
     ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=simple_demo model:=usv type:=usv x:=15 y:=0 z:=0.3 R:=0 P:=0 Y:=0
     ```
 
+    ![simple_demo](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_usv.png)
+
 1. To move the propeller
     ```
     ros2 topic pub --once /usv/left/thrust/cmd_thrust std_msgs/msg/Float64 'data: 15'
