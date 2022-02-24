@@ -4,7 +4,12 @@ The MBZIRC simulation environments exposes a few parameters that allow users to 
 
 The magnitude of waves in the simulation environment can be changed to simulate different [sea states](https://en.wikipedia.org/wiki/Sea_state). The default condition is sea state 1.
 
-A script is provided in the source code for changing the sea state of the simulation environment. 
+A convenient script is provided in the source code to help set various parameter for changing the sea state of the simulation environment. 
+Two conditions are affected by changing the sea state:
+* wave amplitudes
+* wind magnitude
+
+To change the sea state in your local simulation files:
 
 1. Navigate to the `mbzirc/mbzirc_ign/scripts` directory and run the `set_sea_state.sh` script:
 
@@ -13,7 +18,7 @@ A script is provided in the source code for changing the sea state of the simula
     ./set_sea_state.sh 2
     ```
 
-    This updates the local copy of model and world files, and increases the amplitudes of the waves in the simulation environment. The USV and vessels in the ocean will all be affected.
+    The script updates the amplitudes of the waves and magnitude of wind in the local copy of the simulation world and model files.
 
 1. You will then need to install the files for them to take effect:
 
@@ -22,9 +27,11 @@ A script is provided in the source code for changing the sea state of the simula
    ```
     See the [README.md](https://github.com/osrf/mbzirc) file for instructions on building the workspace.
 
+1. To verify the changes, you can run the [simple demo example](https://github.com/osrf/mbzirc/wiki/Running-the-Demo). You should notice a few differences:
+    * The USV and the target vessel in the water will have slightly larger oscillating motion due to larger wave amplitude. 
+    * The USV and the target vessel will also drift faster in X direction due to the increase in wind magnitude.
+    * The UAVs, when hovering, will also be affected by wind and drift in X direction.
 
-
-## Wind
 
 ## Dust Storm
 
