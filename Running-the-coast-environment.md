@@ -2,7 +2,9 @@ This pages provides a description of the coast environment and demonstrates how 
 
 # The Coast environment
 
-The entire coast environment is 6km by 6km. The competition area is roughly 10km^2 positioned in the center of the world. It features 7 vessels that are autonomously moving between way points within the competition area.
+The entire coast environment is 6km by 6km. The competition area is roughly 10km^2 centered in the world. It features 7 vessels that are autonomously moving between way points within the competition area.
+
+![coast environment](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_coast_env.png)
 
 
 # Spawn Location
