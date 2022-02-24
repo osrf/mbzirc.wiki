@@ -35,3 +35,17 @@ To change the sea state in your local simulation files:
 
 ## Dust Storm
 
+An Ignition service is provided for triggering dust storms that cover the entire coast environment. The current model of the dust storm lasts for approximately 1 minute. 
+
+```
+# launch the coast environment as usual
+ros2 launch ros_ign_gazebo ign_gazebo.launch.py ign_args:="-v 4 -r coast.sdf"
+
+# Invoke the Ignition service to start the dust storm
+ign topic -t /model/dust_storm/link/link/particle_emitter/dust_storm/cmd -m ignition.msgs.ParticleEmitter -p 'emitting: {data: true}'
+```
+
+![dust_storm](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/dust_storm.png)
+
+
+Note that the dust storm appears denser in the simulator's 3D window compared to the what is seen by a camera sensor, e.g. camera images published to ROS topics. This is mainly because the GUI camera (which provides the view displayed in the simulator's 3D window) has different settings than typical camera sensors.
