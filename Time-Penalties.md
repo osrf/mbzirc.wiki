@@ -92,6 +92,13 @@ Here are steps to test target reporting:
     ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Invalid Vessel"]'
     ```
 
+    The service call expects a string array data in the form of: `data: [target_vessel, target_small_object, target_large_object]`
+ 
+    * `target_vessel` must not be empty
+    * `target_small_object` can only be reported after `target_vessel` is successfully identified
+    * `target_large_object` can only be reported after `target_small_object` is successfully identified
+
+
 1. Report the correct target vessel. You should see an `vessel_id_success` report in `events.yml` log.
 
     ```sh
@@ -107,11 +114,11 @@ Here are steps to test target reporting:
 1. Now report the correct small target object and see an `small_object_id_success` event triggered.
 
     ```sh
-    ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Vessel A", "small_object_a"]'
+    ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Vessel A", "small_box_a"]'
     ```
 
 1. Move onto reporting the large target object. Run the command below 3 times and you should see `large_object_id_failure_1`, `large_object_id_failure_2`, and `large_object_id_failure_3` events logged. The run should also terminate and simulation should now be paused. The `events.yml` should also show a `finished` event and the `score.yml` will show a very large value.
 
     ```sh
-    ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Vessel A", "invalid_large_object"]'
+    ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Vessel A", "", "invalid_large_object"]'
     ```
