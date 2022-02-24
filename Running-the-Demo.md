@@ -33,7 +33,7 @@ There are two UAVs available: A quadrotor and a hexrotor.
     # remember to source the setup.bash
     source install/setup.bash
 
-    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav x:=1 y:=2 z:=0.05 R:=0 P:=0 Y:=0 slot0:=mbzirc_hd_camera slot1:=mbzirc_rgbd_camera
+    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav x:=1 y:=2 z:=1.05 R:=0 P:=0 Y:=0 slot0:=mbzirc_hd_camera slot1:=mbzirc_rgbd_camera
     ```
     
     Note: You will likely see some red error messages such as `Could not find the 'robot' element in the xml file`. These are safe to ignore.
@@ -182,7 +182,7 @@ There are two UAVs available: A quadrotor and a hexrotor.
     # remember to source the setup.bash
     source install/setup.bash
 
-    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=simple_demo model:=usv type:=usv x:=15 y:=0 z:=-0.7 R:=0 P:=0 Y:=0
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=simple_demo model:=usv type:=usv x:=15 y:=0 z:=0.3 R:=0 P:=0 Y:=0
     ```
 
 1. To move the propeller
