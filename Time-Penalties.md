@@ -6,6 +6,17 @@
 
 The entire competition area is geofenced. If at any time a vehicle, UAV or USV, moves outside the boundary of the competition area, a penalty is incurred. There is a buffer distance for the vehicle to move back by before another penalty is incurred. This is so that we do not immediately trigger another penalty, e.g. when the USV moves back and forth at the perimeter due to wave motion.
 
+The Game Logic plugin provides parameters for users to specify the geofence area. For example:
+
+```xml
+      <geofence>
+        <center>0 0 10.96</center>
+        <size>3162.28 3162.28 221.92</size>
+      </geofence>
+```
+
+The boundary for the coast world is defined [here](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L1032-L1035).
+
 ### Testing geofence boundary
 
 The simulator currently provides Ignition services for testing boundary time penalties. These services are for testing purpose only and will not be available during simulation evaluation.
@@ -61,6 +72,18 @@ This functionality is yet to be implemented.
 ### Testing target reports 
 
 The simulator currently provides Ignition services for validating target reports and time penalties. These services are for testing purpose only and will be replaced by the video streaming mechanism later. 
+
+The Game Logic plugin provides parameters for users to specify the target vessel, target small object, and target large object. For example:
+
+```xml
+      <target>
+        <vessel>Vessel A</vessel>
+        <small_object>small_box_a</small_object>
+        <large_object>large_box_a</large_object>
+      </target>
+```
+
+The targets in the coast world is defined [here](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L1036-L1040).
 
 Here are steps to test target reporting:
 
