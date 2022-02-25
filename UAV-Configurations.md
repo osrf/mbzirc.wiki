@@ -35,6 +35,13 @@ ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo mode
   slot3_rpy:="0 10 0"
 ```
 
+### Visualizing the sensor slot locations
+
+The base platform of each UAV model can be found in the [mbzirc_ign/models/](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models) directory. In each `[uav_type]_base` model, there is an model.sdf containing the description of the UAV. Find and uncommen the `debug_link` to see green box visuals showing the location of the sensors:
+
+![hex_sensor_slots](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/hex_sensor_slots.png)
+![quad_sensor_slots](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/quad_sensor_slots.png)
+
 ## Configuring UAV Flight time
 
 The flight time of each UAV can be figured. The flight time is simulated using a battery model that discharges linearly over time. Note that battery only starts draining after the UAV takes off, i.e. a velocity command is received.
