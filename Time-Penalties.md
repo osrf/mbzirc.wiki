@@ -10,7 +10,9 @@ The Game Logic plugin provides parameters for users to specify the geofence area
 
 ```xml
       <geofence>
+        <!-- center: x, y, z in world frame -->
         <center>0 0 10.96</center>
+        <!-- size: x, y, z in world frame -->
         <size>3162.28 3162.28 221.92</size>
       </geofence>
 ```
@@ -77,8 +79,11 @@ The Game Logic plugin provides parameters for users to specify the target vessel
 
 ```xml
       <target>
+        <!-- Name of target vessel -->
         <vessel>Vessel A</vessel>
+        <!-- Name of target small object -->
         <small_object>small_box_a</small_object>
+        <!-- Name of target large object -->
         <large_object>large_box_a</large_object>
       </target>
 ```
