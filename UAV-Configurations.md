@@ -37,7 +37,7 @@ ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo mode
 
 ### Visualizing the sensor slot locations
 
-The base platform of each UAV model can be found in the [`mbzirc_ign/models`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models) directory. In each `[uav_type]_base` model, there is an model.sdf containing the description of the UAV. Find and uncomment the `debug_link` links then re-install the workspace. Launch the simulation again to see green box visuals showing the location of the sensors:
+The base platform of each UAV model can be found in the [`mbzirc_ign/models`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models) directory. In each `[uav_type]_base` model, there is a `model.sdf` file containing the description of the UAV. Find and uncomment the `debug_link` links then re-install the workspace. Launch the simulation again to see green box visuals showing the location of the sensors:
 
 ![hex_sensor_slots](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/hex_sensor_slots.png)
 ![quad_sensor_slots](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/quad_sensor_slots.png)
