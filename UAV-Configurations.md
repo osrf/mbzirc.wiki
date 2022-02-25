@@ -1,14 +1,18 @@
 ## Configuring UAV Platform Payloads
 
-Each UAV platfrom (quadrotor and hexrotor) has four available payload slots as follows:
+Each UAV platfrom (quadrotor and hexrotor) has eight available payload slots as follows:
 
 1. `slot0`: front
 2. `slot1`: rear
-3. `slot2`: bottom
-4. `slot3`: top
+3. `slot2`: top
+4. `slot3`: bottom
+5. `slot4`: left
+6. `slot5`: right
+7. `slot6`: bottom left
+8. `slot7`: bottom right
 
-In each of these four slots, various perceptive sensors may be installed.
-The avilable sensors are listed in the repository in the [`models/sensors`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors) directory
+In each of these eight slots, various perceptive sensors may be installed.
+The available sensors are listed in the repository in the [`models/sensors`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors) directory
 
 To choose a sensor for a payload slot, pass the argument to the spawn launch file:
 
