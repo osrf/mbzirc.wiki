@@ -1,6 +1,6 @@
 ## Release Notes:
 
-**2022-02-25** 
+### 2022-02-25
 * Added Coast environment that features wave model, wind effect, and 7 trajectory following vessels
 * Replaced simple demo world water plane with waves
 * Added dust storms to simple demo and coast environments - needs to be manually triggered
@@ -10,7 +10,7 @@
 * Add Game Logic plugin with scoring system
 * Tagged `v2`
 
-**2022-01-14** 
+### 2022-01-14 
 * Created Simple demo world
 * Added 1 target vessel to the simple demo world
 * Added 2 UAVs models: a quadrotor and a hexrotor with 4 slots for mounting sensors
