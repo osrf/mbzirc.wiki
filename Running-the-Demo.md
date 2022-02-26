@@ -15,12 +15,6 @@ Follow the instructions in the [README.md](https://github.com/osrf/mbzirc) to in
     ros2 launch ros_ign_gazebo ign_gazebo.launch.py ign_args:="-v 4 -r simple_demo.sdf"
     ```
 
-    Note: this is equivalent to:
-
-    ```
-    ign gazebo -v 4 simple_demo.sdf
-    ```
-
     ![simple_demo](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/simple_demo.png)
 
 ## Spawning UAVs
@@ -193,23 +187,9 @@ There are two UAVs available: A quadrotor and a hexrotor.
     ros2 topic pub --once /usv/right/thrust/cmd_thrust std_msgs/msg/Float64 'data: 15'
     ```
 
-    This is equivalent to:
-
-    ```
-    ign topic -t /model/usv/joint/left_engine_propeller_joint/cmd_thrust -m ignition.msgs.Double -p 'data: 15'
-    ign topic -t /model/usv/joint/right_engine_propeller_joint/cmd_thrust -m ignition.msgs.Double -p 'data: 15'
-    ```
-
 1. To rotate the thruster
 
     ```
     ros2 topic pub --once /usv/left/thrust/joint/cmd_pos std_msgs/msg/Float64 'data: -1'
     ros2 topic pub --once /usv/right/thrust/joint/cmd_pos std_msgs/msg/Float64 'data: 1'
-    ```
-
-    This is equivalent to:
-
-    ```
-    ign topic -t /usv/left/thruster/joint/cmd_pos -m ignition.msgs.Double -p 'data: -1'
-    ign topic -t /usv/right/thruster/joint/cmd_pos -m ignition.msgs.Double -p 'data: 1'
     ```
