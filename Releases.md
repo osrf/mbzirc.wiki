@@ -3,7 +3,7 @@
 ### 2022-02-25
 * Added Coast environment that features wave model, wind effect, and 7 trajectory following vessels
 * Replaced simple demo world water plane with waves
-* Added dust storms to simple demo and coast environments - needs to be manually triggered
+* Added dust storms to simple demo and coast environments - need to be manually triggered
 * Added hydrodynamics plugin to the USV and vessels.
 * Added 4 more sensor slots of the UAVs - for a total of 8 sensor slots
 * Added fixed wing UAV with attitude controller - requires additional mechanism for takeoff.
