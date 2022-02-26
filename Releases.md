@@ -6,7 +6,7 @@
 * Added dust storms to simple demo and coast environments - needs to be manually triggered
 * Added hydrodynamics plugin to the USV and vessels.
 * Added 4 more sensor slots of the UAVs - for a total of 8 sensor slots
-* Added fixed wing UAV with attitude controller
+* Added fixed wing UAV with attitude controller - requires additional mechanism for takeoff.
 * Add Game Logic plugin with scoring system
 * Tagged `v2`
 
