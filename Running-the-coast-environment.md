@@ -33,3 +33,64 @@ The starting gate consists of part water and part land. Here are example command
     ```sh
     ros2 launch mbzirc_ign spawn.launch.py name:=hexrotor_1 world:=coast model:=mbzirc_hexrotor type:=uav x:=-1500 y:=3 z:=3.6 R:=0 P:=0 Y:=0  slot0:=mbzirc_3d_lidar
     ```
+
+
+# Target vessel trajectories
+
+There are 7 vessels in the coast environment, named `Vessel A` to `Vessel G`. They move from one waypoint to another in a loop. To change their waypoints, you will need to modify the [coast.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf) world file in the source code.
+
+1. Open the coast.sdf file and find the [TrajectoryFollower](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L396) plugin for the Vessel you would like to change its waypoints. Here is an example:
+
+    ```xml
+          <plugin
+            filename="ignition-gazebo-trajectory-follower-system"
+            name="ignition::gazebo::systems::TrajectoryFollower">
+            <link_name>link</link_name>
+            <loop>true</loop>
+            <waypoints>
+              <waypoint>-1350 20</waypoint>
+              <waypoint>-1400 20</waypoint>
+            </waypoints>
+            <force>45.55</force>
+            <torque>45.55</torque>
+            <range_tolerance>5</range_tolerance>
+            <bearing_tolerance>5</bearing_tolerance>
+            <zero_vel_on_bearing_reached>true</zero_vel_on_bearing_reached>
+      </plugin>
+    ```
+    The vessel will move from its starting position to the first waypoint `(-1350 20)`, then to the second waypoint `(-1400 20)`, and back to its starting point. The process then repeats.
+
+2. You can change the trajectory by adding, removing, or editing a `<waypoint>`. For example, the following updates will make the vessel move in a triangle patter after arriving at the first waypoint:
+
+    ```xml
+            <waypoints>
+              <waypoint>-1350 20</waypoint>
+              <waypoint>-1370 40</waypoint>
+              <waypoint>-1370 0</waypoint>
+              <waypoint>-1350 20</waypoint>
+            </waypoints>
+    ```
+
+By default, the vessels move at a speed of roughly ~1 knot. To change the a vessel's cruising speed, you can update the `<force>` parameter in the `TrajectoryFollower` plugin. Increasing the force should make it go faster while reducing the force will slow it down. The required force for moving a vessel at the specified velocity can be calculated as:
+
+
+```
+    max_velocity_mps = max_velocity_knots * 0.5144 # Knots to m/s
+    force = (x_u + x_uu * max_velocity_mps) * max_velocity_mps 
+```
+
+where `x_u` and `x_uu` are hydrodynamics coefficients. You can find them in the [SimpleHydrodynamics](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L383-L384) plugin for that vessel specified via the `<xU>` and `<xUU>` parameters.
+
+After making the waypoint and velocity changes. You will need to install the workspace for it to take effect:
+
+```
+   colcon build --merge-install --packages-select mbzirc_ign
+```
+
+
+
+
+
+
+
+
