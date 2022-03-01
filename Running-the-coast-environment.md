@@ -39,7 +39,7 @@ The starting gate consists of part water and part land. Here are example command
 
 There are 7 vessels in the coast environment, named `Vessel A` to `Vessel G`. They move from one waypoint to another in a loop. To change their waypoints, you will need to modify the [coast.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf) world file in the source code.
 
-1. Open the coast.sdf file and find the [TrajectoryFollower](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L396) plugin for the Vessel you would like to change its waypoints. Here is an example:
+1. Open the `coast.sdf` file and find the [TrajectoryFollower](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L396) plugin for the Vessel you would like to change its waypoints. Here is an example:
 
     ```xml
           <plugin
@@ -56,11 +56,12 @@ There are 7 vessels in the coast environment, named `Vessel A` to `Vessel G`. Th
             <range_tolerance>5</range_tolerance>
             <bearing_tolerance>5</bearing_tolerance>
             <zero_vel_on_bearing_reached>true</zero_vel_on_bearing_reached>
-      </plugin>
+          </plugin>
     ```
-    The vessel will move from its starting position to the first waypoint `(-1350 20)`, then to the second waypoint `(-1400 20)`, and back to its starting point. The process then repeats.
 
-2. You can change the trajectory by adding, removing, or editing a `<waypoint>`. For example, the following updates will make the vessel move in a triangle patter after arriving at the first waypoint:
+    The waypoints are defined by the `<waypoint>` parameters, which consist of `x` and `y` coordinates. The vessel will move from its starting position to the first waypoint `(-1350 20)`, then to the second waypoint `(-1400 20)`, and back to its starting point. The process then repeats. 
+
+2. You can change the trajectory by adding, removing, or editing the `<waypoint>` parameters. For example, the following updates will make the vessel move in a triangle patter after arriving at the first waypoint:
 
     ```xml
             <waypoints>
