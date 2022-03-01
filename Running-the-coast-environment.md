@@ -35,7 +35,7 @@ The starting gate consists of part water and part land. Here are example command
     ```
 
 
-# Target vessel trajectories
+# Vessel trajectories
 
 There are 7 vessels in the coast environment, named `Vessel A` to `Vessel G`. They move from one waypoint to another in a loop. To change their waypoints, you will need to modify the [coast.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf) world file in the source code.
 
