@@ -35,7 +35,7 @@ To change the sea state in your local simulation files:
 
 ## Dust storm
 
-An Ignition service is provided for triggering dust storms that cover the entire coast environment. The current model of the dust storm lasts for approximately a few minutes. 
+An Ignition service is provided for triggering dust storms that cover the entire coast environment. The current model of the dust storm lasts for a few minutes. 
 
 ```
 # launch the coast environment as usual
