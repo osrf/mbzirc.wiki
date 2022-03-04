@@ -75,7 +75,9 @@ The first option is to set the sea state directly. This uses predefined wave and
 
 ### Setting sea state using historic weather data
 
-The second option is to set sea state using historic weather data. The script parses the `weather_avg_daily.csv` file, which contains daily averages of wave height (m), wave period (s), and wind speed (km/h) in Abu Dhabi over 20 years. Weather data is provided by [meteoblue](https://www.meteoblue.com/en/historyplus)
+The second option is to set sea state using historic weather data. The script parses the `weather_avg_daily.csv` file, which contains daily averages of wave height (m), wave period (s), and wind speed (km/h) in Abu Dhabi over 20 years. Weather data is provided by [meteoblue](https://www.meteoblue.com/en/historyplus).
+
+![meteoblue](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/meteoblue_logo_v1.0.svg)
 
 To set wave and wind parameters based on a date:
 
@@ -86,7 +88,7 @@ To set wave and wind parameters based on a date:
     python3 set_sea_state.py --date 2020-12-20
     ```
 
-    Note: Open `weather_avg_daily.csv` to see the list of dates available.
+    Note: Open `weather_avg_daily.csv` to see the list of dates available. The input date string must match the date value in the first cell of each row in the csv file.
 
     You should see the following output:
 
@@ -110,6 +112,20 @@ To set wave and wind parameters based on a date:
     colcon build --merge-install --cmake-clean-cache --packages-select mbzirc_ign
    ```
     See the [README.md](https://github.com/osrf/mbzirc/blob/main/README.md) file for instructions on building a colcon workspace.
+
+### Wind direction
+
+The `set_sea_state.py` script supports an optional `--wind-dir` to specify the direction of the wind. It accepts a direction vector `[x y z]`, e.g.
+
+```
+# set wind direction to positive +y direction
+python3 set_sea_state.py --date --wind-dir 0 1 0
+
+# set wind direction to [1 1 0] - value does not need to be normalized
+python3 set_sea_state.py --sea-state 1 --wind-dir 1 1 0
+```
+
+This sets the global wind direction for the whole simulation environment. 
 
 ## Dust storm
 
