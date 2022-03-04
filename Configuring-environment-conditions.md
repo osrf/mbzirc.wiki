@@ -35,7 +35,7 @@ To change the sea state in your local simulation files:
 
 ## Dust storm
 
-An Ignition service is provided for triggering dust storms that cover the entire coast environment. The current model of the dust storm lasts for approximately 1 minute. 
+An Ignition service is provided for triggering dust storms that cover the entire coast environment. The current model of the dust storm lasts for approximately a few minutes. 
 
 ```
 # launch the coast environment as usual
@@ -49,3 +49,15 @@ ign topic -t /model/dust_storm/link/link/particle_emitter/dust_storm/cmd -m igni
 
 
 Note that the dust storm appears denser in the simulator's 3D window compared to the what is seen by a camera sensor, e.g. camera images published to ROS topics. This is mainly because the GUI camera (which provides the view displayed in the simulator's 3D window) has different settings than typical camera sensors.
+
+
+## Fog (to be released)
+
+Similar to dust storms, fog can also be triggered by invoking an Ignition service call.
+
+```
+# Invoke the Ignition service to start the fog
+ign topic -t /model/fog/link/link/particle_emitter/fog/cmd -m ignition.msgs.ParticleEmitter -p 'emitting: {data: true}'
+```
+
+![fog](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/fog_coast.png)
