@@ -85,7 +85,7 @@ To set wave and wind parameters based on a date:
 
     ```sh
     # set wave and wind parameters based on a date
-    python3 set_sea_state.py --date 2020-12-20
+    python3 set_sea_state.py --date 20201220T0100
     ```
 
     Note: Open `weather_avg_daily.csv` to see the list of dates available. The input date string must match the date value in the first cell of each row in the csv file.
@@ -93,14 +93,14 @@ To set wave and wind parameters based on a date:
     You should see the following output:
 
     ```
-    Found weather data for date: 2020-12-20
-      Avg wave height (m): 0.1
-      Avg wave period (s): 4.35
-      Avg wind speed (km/h): 13.0
-    Setting sea state by date: 2020-12-20
-        wave gain (avg): 0.521396877350007
-        wave period: 4.35
-        wind linear velocity: [3.61111111 0.         0.        ]
+    Found weather data for date:20201220T0100
+      Avg wave height (m):0.1
+      Avg wave period (s):4.35
+      Avg wind speed (km/h):13.0
+    Setting sea state by date:20201220T0100
+        wave gain (avg):0.521396877350007
+        wave period:4.35
+        wind linear velocity:[3.61111111 0.         0.        ]
     Done setting sea state params
     ```
 
