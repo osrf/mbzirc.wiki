@@ -119,7 +119,7 @@ The `set_sea_state.py` script supports an optional `--wind-dir` to specify the d
 
 ```
 # set wind direction to positive +y direction
-python3 set_sea_state.py --date --wind-dir 0 1 0
+python3 set_sea_state.py --date 20201220T0100 --wind-dir 0 1 0
 
 # set wind direction to [1 1 0] - value does not need to be normalized
 python3 set_sea_state.py --sea-state 1 --wind-dir 1 1 0
