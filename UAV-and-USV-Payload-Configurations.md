@@ -52,7 +52,7 @@ To specify the flight time, pass a `flightTime` argument when spawning the UAV:
 ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav flightTime:=5
 ```
 
-# Configuring USV Platform Payloads
+# Configuring USV Platform Payloads (New, to be released in v3)
 
 Each UAV platfrom (quadrotor and hexrotor) has eight available payload slots as follows:
 
@@ -89,5 +89,6 @@ ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo mode
 
 The base platform of the USV model can be found in the [`mbzirc_ign/models/mbzirc_usv_base`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models) directory. There is a `model.sdf` file containing the description of the USV. Find and uncomment the `debug_link` links then re-install the workspace. Launch the simulation again to see green box visuals showing the location of the sensors:
 
+![usv_sensor_slots](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/usv_sensor_slots.png)
 
 
