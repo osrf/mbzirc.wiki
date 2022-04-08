@@ -29,8 +29,10 @@ There are two UAVs available: A quadrotor and a hexrotor.
 
     ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav x:=1 y:=2 z:=1.05 R:=0 P:=0 Y:=0 slot0:=mbzirc_hd_camera slot1:=mbzirc_rgbd_camera
     ```
+
+    **Note 1**: The name of the vehicle, specified via the `name` arg, must not contain characters other than alphanumerics
     
-    Note: You will likely see some red error messages such as `Could not find the 'robot' element in the xml file`. These are safe to ignore.
+    **Note 2**: You will likely see some red error messages such as `Could not find the 'robot' element in the xml file`. These are safe to ignore.
 
     ![simple_demo](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_quadrotor.png)
 
