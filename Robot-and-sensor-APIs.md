@@ -112,21 +112,3 @@ The gripper has a force torque sensor on each of its fingers. The joint states a
 | Joint states    | `/<ROBOT_NAME>/arm/gripper/joint_states`     | [sensor_msgs/msg/JointState](https://docs.ros2.org/galactic/api/sensor_msgs/msg/JointState.html)    |
 
 
-# Competition Topics
-
-The simulator offers a number of topics to retrieve information and feedback on the competition run, such as run time remaining, current phase, and current score. It also provides 2 important endpoints needed for the identification and intervention phases of the competition: One for streaming live video from the vehicles back to the operator, and another for report target vessels, small objects, and large objects.
-
-| ROS Topic               | Description                     | Message type |
-|-------------------------|---------------------------------|--------------|
-| `/clock` | Current sim time  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
-| `/mbzirc/run_clock` | Count down clock to indicate end of setup phase / run  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
-| `/mbzirc/score` | Current score (time elapsed + penalty)  |[std_msgs/msg/Float32](https://docs.ros2.org/galactic/api/std_msgs/msg/Float32.html) |
-| `/mbzirc/phase` | Current phase  | [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
-| `/mbzirc/target/stream/start` | Endpoint to stream live video imagery to |[sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html) |
-| `/mbzirc/target/stream/report` | Endpoint for reporting targets | ros_ign_interfaces/msg/StringVec |
-| `/mbzirc/target/stream/status` | Status of target stream reports| [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
-
-
-# Ignition Topics and Services
-
-You may notice instructions that reference Ignition topics or services in the tutorials. These are meant for use during local development and testing. These Ignition topics and services will not be available during the competition run.
