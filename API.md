@@ -120,7 +120,6 @@ The simulator offers a number of topics to retrieve information and feedback on 
 |-------------------------|---------------------------------|--------------|
 | `/clock` | Current sim time  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
 | `/mbzirc/run_clock` | Count down clock to indicate end of setup phase / run  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
-| `/mbzirc/run_clock` | Count down clock till end of setup / run  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
 | `/mbzirc/score` | Current score (time elapsed + penalty)  |[std_msgs/msg/Float32](https://docs.ros2.org/galactic/api/std_msgs/msg/Float32.html) |
 | `/mbzirc/phase` | Current phase  | [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
 | `/mbzirc/target/stream/start` | Endpoint to stream live video imagery to |[sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html) |
