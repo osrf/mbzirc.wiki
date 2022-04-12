@@ -91,7 +91,7 @@ Additional perception sensors can be mounted on a number of slots on the UAV and
 
 # Manipulator sensors
 
-A camera is mounted on the wrist of the manipulator.
+A camera is mounted on the wrist of the manipulator. The joint states are also available - note that only the position and velocity fields are populated.
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
@@ -99,15 +99,17 @@ A camera is mounted on the wrist of the manipulator.
 |                 | `/<ROBOT_NAME>/<SLOT>/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)    |
+| Joint states    | `/<ROBOT_NAME>/arm/joint_states`     | [sensor_msgs/msg/JointState](https://docs.ros2.org/galactic/api/sensor_msgs/msg/JointState.html)    |
 
 ## Gripper sensors
 
-The gripper has a force torque sensor on each of its fingers.
+The gripper has a force torque sensor on each of its fingers. The joint states are also available - note that only the position and velocity fields are populated.
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
 | Force Torque    | `/<ROBOT_NAME>/arm/gripper/joint/finger_left/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
 |     | `/<ROBOT_NAME>/arm/gripper/joint/finger_right/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
+| Joint states    | `/<ROBOT_NAME>/arm/gripper/joint_states`     | [sensor_msgs/msg/JointState](https://docs.ros2.org/galactic/api/sensor_msgs/msg/JointState.html)    |
 
 # Ignition Topics and Services
 
