@@ -20,11 +20,58 @@ There are two thrusters on the USV, which are controlled individually. Each thru
 | `/<ROBOT_NAME>/left/thruster/joint/cmd_pos` | Target joint position (± 1.57079 rad) |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 | `/<ROBOT_NAME>/right/thruster/joint/cmd_pos` | Target joint position (± 1.57079 rad) |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 
+# Manipulator
+
+The robot manipulator is mounted on the USV and uses the USV robot namespace in its topic names. It offers 
+a position control interface.
+
+
+| ROS Topic               | Description                     | Message type |
+|-------------------------|---------------------------------|--------------|
+| `/<ROBOT_NAME>/arm/joint/azimuth/cmd_pos` | Target joint position (± 1.0472 rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/arm/joint/shoulder/cmd_pos` | Target joint position (± 1.5708 rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/arm/joint/elbow/cmd_pos` | Target joint position ([-1.5708, 1.4072] rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/arm/joint/pitch/cmd_pos` | Target joint position (± 2.3562 rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/arm/joint/roll/cmd_pos` | Target joint position (± 1.5708 rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/arm/joint/wrist/cmd_pos` | Target joint position (± 6.2832 rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+
+## Finger Gripper
+
+The finger style gripper also provides a position control interface.
+
+| ROS Topic               | Description                     | Message type |
+|-------------------------|---------------------------------|--------------|
+| `/<ROBOT_NAME>/arm/gripper/joint/finger_left/cmd_pos` | Target joint position (rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/arm/gripper/joint/finger_right/cmd_pos` | Target joint position (rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+
+## Suction Gripper
+
+| ROS Topic               | Description                     | Message type |
+|-------------------------|---------------------------------|--------------|
+
+
 # UAV Sensors
 
-Each UAV has a set of base sensors: IMU, Magnetometer and air pressure sensors. Additional perception sensors
-can be mounted on a number of slots on the UAV. The <SLOT> string in the topic names are from `slot0` to `slot<n>`, where
-`n` is the max number of slots on an UAV.
+Each UAV has a set of base sensors: IMU, Magnetometer and air pressure sensors. 
+
+| Sensor type     | ROS topic                                     | Message type              |
+|-----------------|-----------------------------------------------|---------------------------|
+| IMU             | `/<ROBOT_NAME>/imu/data`                      | [sensor_msgs/msg/Imu](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Imu.html)           |
+| Magnetometer    | `/<ROBOT_NAME>/magnetic_field`                | [sensor_msgs/msg/MagneticField](https://docs.ros2.org/galactic/api/sensor_msgs/msg/MagneticField.html) |
+| Pressure sensor | `/<ROBOT_NAME>/air_pressure`                  | [sensor_msgs/msg/FluidPressure](https://docs.ros2.org/galactic/api/sensor_msgs/msg/FluidPressure.html) |
+
+# USV Sensors
+
+The base USV platform has an IMU sensor.
+
+| Sensor type     | ROS topic                                     | Message type              |
+|-----------------|-----------------------------------------------|---------------------------|
+| IMU             | `/<ROBOT_NAME>/imu/data`                      | [sensor_msgs/msg/Imu](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Imu.html)           |
+
+
+# UAV and USV Payload Sensors
+
+Additional perception sensors can be mounted on a number of slots on the UAV and USV. The <SLOT> string in the topic names are from `slot0` to `slot<n>`, where `n` is the max number of slots on a UAV / USV.
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
@@ -40,16 +87,27 @@ can be mounted on a number of slots on the UAV. The <SLOT> string in the topic n
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/points`       | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)         |
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
-| IMU             | `/<ROBOT_NAME>/imu/data`                      | [sensor_msgs/msg/Imu](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Imu.html)           |
-| Magnetometer    | `/<ROBOT_NAME>/magnetic_field`                | [sensor_msgs/msg/MagneticField](https://docs.ros2.org/galactic/api/sensor_msgs/msg/MagneticField.html) |
-| Pressure sensor | `/<ROBOT_NAME>/air_pressure`                  | [sensor_msgs/msg/FluidPressure](https://docs.ros2.org/galactic/api/sensor_msgs/msg/FluidPressure.html) |
 
-# USV Sensors
+
+# Manipulator sensors
+
+A camera is mounted on the wrist of the manipulator.
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
-| IMU             | `/<ROBOT_NAME>/imu/data`                      | [sensor_msgs/msg/Imu](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Imu.html)           |
+| 2D camera       | `/<ROBOT_NAME>/<SLOT>/image_raw`               | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
+|                 | `/<ROBOT_NAME>/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)    |
 
+## Gripper sensors
+
+The gripper has a force torque sensor on each of its fingers.
+
+| Sensor type     | ROS topic                                     | Message type              |
+|-----------------|-----------------------------------------------|---------------------------|
+| Force Torque    | `/<ROBOT_NAME>/arm/gripper/joint/finger_left/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
+|     | `/<ROBOT_NAME>/arm/gripper/joint/finger_right/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
 
 # Ignition Topics and Services
 
