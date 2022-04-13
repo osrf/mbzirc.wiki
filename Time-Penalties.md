@@ -157,7 +157,7 @@ Here are steps to test target reporting:
     ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 24.5, y:26.2, z:2}'
     ```
 
-1. The command below incorrect reports tje small target object by specifying the wrong image position. An `small_object_id_failure_1` event should be triggered and logged in `events.yml`, and the score will increase by 240s.
+1. The command below incorrect reports the small target object by specifying the wrong image position. An `small_object_id_failure_1` event should be triggered and logged in `events.yml`, and the score will increase by 240s.
 
     ```sh
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["small", "10", "10"]}'
@@ -174,3 +174,71 @@ Here are steps to test target reporting:
     ```sh
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["large", "0", "0"]}'
     ```
+
+## Target Retrieval Penalties
+
+### Testing target retrieval
+
+1. launch coast world:
+
+    ```
+    ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
+    ```
+
+1. spawn the USV
+
+    ```
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv type:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0
+    ```
+
+1. Skip target identification and go straight to the end of the target identification phase:
+
+    ```
+    ign service -s /mbzirc/skip_to_phase --reqtype ignition.msgs.StringMsg --reptype ignition.msgs.Boolean --timeout 300 --req 'data: "large_object_id_success"'
+    ```
+
+    You can confirm this by checking the current phase using `ros2 topic echo /mbzirc/phase`
+
+1. Open separate terminals and monitor `events.yml` and `score.yml` logs
+
+    ```
+    tail -f  /tmp/ign/mbzirc/logs/events.yml
+    ```
+
+    ```
+    watch -n 1 -d cat /tmp/ign/mbzirc/logs/score.yml
+    ```
+
+1. Test unsuccessful small object retrieval. Drop `small_box_a` into ocean:
+
+    ```
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "small_box_a", position: {x:-1462, y:-10, z: 2.0}'
+    ```
+
+    Wait a few secs and you should see a `small_object_retrieve_failure_1` event logged in `events.yml` and the score in `score.yml` jumps by 120s
+
+1. Test successful small object retrieval. Drop `small_box_a_duplicate` onto USV:
+
+    ```
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "small_box_a_duplicate", position: {x:-1462, y:-17.85, z: 2.0}'
+    ```
+
+    You should see a `small_object_retrieve_success` event logged in `events.yml` and the score continues to increment by 1s at a time.
+
+
+1. Test unsuccessful large object retrieval. Drop `large_dry_box_a` into ocean:
+
+    ```
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "large_dry_box_a", position: {x:-1461, y:-10, z: 2.0}'
+    ```
+
+    Wait a few secs and you should see a `large_object_retrieve_failure_1` event logged in `events.yml` and the score in `score.yml` jumps by 120s
+
+1. Test successful large object retrieval. Drop `large_dry_box_a_duplicate` onto USV:
+
+    ```
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "large_dry_box_a_duplicate", position: {x:-1462, y:-16.5, z: 2.0}'
+    ```
+
+    You should see a `large_object_retrieve_success` event and a `finished` event logged in `events.yml`. Simulation should now be paused to indicate the end of the run.
+
