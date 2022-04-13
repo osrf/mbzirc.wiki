@@ -3,12 +3,12 @@ The simulator offers a number of topics to retrieve information and feedback on 
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
 | `/clock` | Current sim time  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
-| `/mbzirc/run_clock` | Count down clock to indicate end of setup phase / run  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
+| `/mbzirc/run_clock` | Count down clock for the setup phase and also the entire run, [see Phase](#phase)  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
 | `/mbzirc/score` | Current score (time elapsed + penalty)  |[std_msgs/msg/Float32](https://docs.ros2.org/galactic/api/std_msgs/msg/Float32.html) |
-| `/mbzirc/phase` | Current phase  | [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
-| `/<robot_name>/mbzirc/target/stream/start` | Endpoint to stream live video imagery to |[sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html) |
-| `/<robot_name>/mbzirc/target/stream/report` | Endpoint for reporting targets | ros_ign_interfaces/msg/StringVec |
-| `/mbzirc/target/stream/status` | Status of target stream reports| [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
+| `/mbzirc/phase` | Current phase, [see Phase](#phase)  | [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
+| `/<robot_name>/mbzirc/target/stream/start` | Endpoint to stream live video imagery to, see [Transmitting video stream to operator](#transmitting-video-stream-to-operator) |[sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html) |
+| `/<robot_name>/mbzirc/target/stream/report` | Endpoint for reporting targets, see [Reporting targets in video stream](#reporting-targets-in-video-stream) | ros_ign_interfaces/msg/StringVec |
+| `/mbzirc/target/stream/status` | Status of target stream reports, see [Getting video stream and target report status](#getting-video-stream-and-target-report-status)| [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
 
 
 ## Phase
