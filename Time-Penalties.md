@@ -1,5 +1,8 @@
 **This page is intended for testing and development purposes.**
 
+This tutorial shows how to manually trigger time penalties in simulation. It involves using Ignition transport topics and services, as well as
+inspecting simulation logs, all of which will not be available in final evaluation.
+
 ## Boundary Penalties
 
 ### Geofence
@@ -17,7 +20,7 @@ The Game Logic plugin provides parameters for users to specify the geofence area
       </geofence>
 ```
 
-The boundary for the coast world is defined [here](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L1032-L1035).
+The boundary for the coast world is defined [here](https://github.com/osrf/mbzirc/blob/v2/mbzirc_ign/worlds/coast.sdf#L1032-L1035).
 
 ### Testing geofence boundary
 
@@ -27,13 +30,13 @@ To test:
 
 1. launch coast world
     ```
-    ros2 launch ros_ign_gazebo ign_gazebo.launch.py ign_args:="-v 4 -r coast.sdf"
+    ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
     ```
 
 1. Spawn the USV
 
     ```
-    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv type:=usv x:=-1450 y:=0 z:=0.3 R:=0 P:=0 Y:=0
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv type:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0
     ```
 
 1. In a separate terminal, monitor the `events.yml` log file, e.g.
@@ -61,15 +64,11 @@ To test:
     ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "usv", position: {y: 2000.0}'
     ```
 
-
-
 ## Target Identification Penalties
 
 ### Reporting targets
 
-Targets are to be reported by streaming live video imagery to the operator. The video images should mark and label the target vessel, small object, or large object. 
-
-This functionality is yet to be implemented. 
+Targets are to be reported by streaming live video imagery to the operator. For more information, see the [Identifying Targets](https://github.com/osrf/mbzirc/wiki/Competition-APIs#identifying-targets) section in the [Competition API](https://github.com/osrf/mbzirc/wiki/Competition-APIs) page.
 
 ### Testing target reports 
 
@@ -88,14 +87,33 @@ The Game Logic plugin provides parameters for users to specify the target vessel
       </target>
 ```
 
-The targets in the coast world is defined [here](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L1036-L1040).
+The targets in the simple demo world is defined [here](https://github.com/osrf/mbzirc/blob/v2/mbzirc_ign/worlds/simple_demo.sdf#L359-L363).
+
+The instructions below involves positioning a UAV above the targets before report them. To prevent the quadrotor from falling and the target vessel from moving, you will need to first make the `mbzirc_quadrotor` and `Vessel A`  models static:
+
+1. Edit `mbzirc_quadrotor/modelsdf.erb` file and set the model to be static by adding the `<static>true</static>` flag [here](https://github.com/osrf/mbzirc/blob/video_target_relay/mbzirc_ign/models/mbzirc_quadrotor/model.sdf.erb)
+
+1. Edit `simple_demo.sdf` world file and set `Vessel A` to be static by adding the `<static>true</static>` flag [here](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/simple_demo.sdf#L191)
+
+1. Build and install these changes
+
+    ```
+    colcon build --merge-install --packages-select mbzirc_ign
+    ```
 
 Here are steps to test target reporting:
 
-1. launch coast world
+1. launch simple demo world
 
     ```
-    ros2 launch ros_ign_gazebo ign_gazebo.launch.py ign_args:="-v 4 -r coast.sdf"
+    ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r simple_demo.sdf"
+    ```
+
+1. Spawn a quadrotor with downward looking camera:
+
+    ```sh
+    # slot3 is downward looking camera
+    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav x:=0 y:=0 z:=1.2 R:=0 P:=0 Y:=0 slot3:=mbzirc_hd_camera
     ```
 
 1. Monitor the `score.yml` and `events.yml `log files:
@@ -108,45 +126,51 @@ Here are steps to test target reporting:
     tail -f /tmp/ign/mbzirc/logs/events.yml
     ```
 
-1. Open yet another terminal for testing reporting targets by making Ignition service calls. First start the run:
+1. In a separate terminal, stream video to the `/quadrotor_1/mbzirc/target/stream/start` ros2 topic:
 
     ```sh
-    ign service -s /mbzirc/start --reqtype ignition.msgs.Boolean --reptype ignition.msgs.Boolean --timeout 300 --req 'data: true'
+    ros2 run image_transport republish raw --ros-args --remap in:=/quadrotor_1/slot3/optical/image_raw --remap out:=/mbzirc/target/stream/start
+    ```
+
+1. Move the quadrotor above vessel:
+
+    ```sh
+    ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 25.0, y:25, z:80}'
     ```
 
 1. Test reporting incorrect target vessel. You should see an `vessel_id_failure` report in events.yml log, and time penalty added to `score.yml` (score is current time + time penalty so you should see an increase of 180s in score)
 
     ```sh
-    ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Invalid Vessel"]'
+    ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["vessel", "0", "0"]}'
     ```
-
-    The service call expects a string array data in the form of: `data: [target_vessel, target_small_object, target_large_object]`
- 
-    * `target_vessel` must not be empty
-    * `target_small_object` can only be reported after `target_vessel` is successfully identified
-    * `target_large_object` can only be reported after `target_small_object` is successfully identified
-
 
 1. Report the correct target vessel. You should see an `vessel_id_success` report in `events.yml` log.
 
     ```sh
-    ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Vessel A"]'
+    ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["vessel", "640", "480"]}'
     ```
 
-1. Once the target vessel is identified, you will be able to ID the small target object. The command below reports an incorrect small target object. An `small_object_id_failure_1` event should be triggered and logged in `events.yml`, and the score will increase by 240s.
+1. Once the target vessel is identified, you will be able to ID the small target object. Move the quadrotor over the small target object:
+
+    ```
+    # set low z pos so it can see the obj without hitting the mainsail part of the boat
+    ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 24.5, y:26.2, z:2}'
+    ```
+
+1. The command below incorrect reports tje small target object by specifying the wrong image position. An `small_object_id_failure_1` event should be triggered and logged in `events.yml`, and the score will increase by 240s.
 
     ```sh
-    ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Vessel A", "invalid_small_object"]'
+    ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["small", "10", "10"]}'
     ```
 
 1. Now report the correct small target object and see an `small_object_id_success` event triggered.
 
     ```sh
-    ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Vessel A", "small_box_a"]'
+    ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["small", "640", "480"]}'
     ```
 
 1. Move onto reporting the large target object. Run the command below 3 times and you should see `large_object_id_failure_1`, `large_object_id_failure_2`, and `large_object_id_failure_3` events logged. The run should also terminate and simulation should now be paused. The `events.yml` should also show a `finished` event and the `score.yml` will show a very large value.
 
     ```sh
-    ign service -s /mbzirc/report/targets --reqtype ignition.msgs.StringMsg_V --reptype ignition.msgs.Boolean --timeout 300 --req 'data: ["Vessel A", "", "invalid_large_object"]'
+    ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["large", "0", "0"]}'
     ```
