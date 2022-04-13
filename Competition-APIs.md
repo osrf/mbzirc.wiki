@@ -3,9 +3,9 @@ The simulator offers a number of topics to retrieve information and feedback on 
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
 | `/clock` | Current sim time  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
-| `/mbzirc/run_clock` | Count down clock for the setup phase and also the entire run, [see Phase](#phase)  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
-| `/mbzirc/score` | Current score (time elapsed + penalty)  |[std_msgs/msg/Float32](https://docs.ros2.org/galactic/api/std_msgs/msg/Float32.html) |
-| `/mbzirc/phase` | Current phase, [see Phase](#phase)  | [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
+| `/mbzirc/run_clock` | Count down clock for the setup phase and also the entire run, see [Phase](#phase)  |[rosgraph_msgs/msg/Clock](https://docs.ros2.org/galactic/api/rosgraph_msgs/msg/Clock.html) |
+| `/mbzirc/score` | Current score, see [Score and Time Penalties](#score-and-time-penalties)  |[std_msgs/msg/Float32](https://docs.ros2.org/galactic/api/std_msgs/msg/Float32.html) |
+| `/mbzirc/phase` | Current phase, see [Phase](#phase)  | [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
 | `/<robot_name>/mbzirc/target/stream/start` | Endpoint to stream live video imagery to, see [Transmitting video stream to operator](#transmitting-video-stream-to-operator) |[sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html) |
 | `/<robot_name>/mbzirc/target/stream/report` | Endpoint for reporting targets, see [Reporting targets in video stream](#reporting-targets-in-video-stream) | ros_ign_interfaces/msg/StringVec |
 | `/mbzirc/target/stream/status` | Status of target stream reports, see [Getting video stream and target report status](#getting-video-stream-and-target-report-status)| [std_msgs/msg/String](https://docs.ros2.org/galactic/api/std_msgs/msg/String.html) |
@@ -26,7 +26,7 @@ The `/mbzirc/phase` phase topic provides status on the current phase of the simu
 
 ## Identifying Targets
 
-As per rulebook, the teams should stream live video to the operator who will in turn provide a boolean yes / no response to indicate if identification is successful or not. The following sections illustrate how this is done in simulation.
+As per rulebook, the teams should stream live video to the operator who will in turn provide a boolean true / false response to indicate if identification is successful or not. The following sections illustrate how this interaction is done in simulation.
 
 ### Transmitting video stream to operator
 
@@ -78,6 +78,18 @@ To get feedback on video stream and target reports, you can subscribe to the `/m
 * **vessel_id_success**: The target vessel has been successfully identified.
 * **small_object_id_success**: The small target object has been successfully identified.
 * **large_object_id_success**: The large target object has been successfully identified.
+
+# Score and Time Penalties
+
+The score of a run is the combined value of elapsed time + time penalties in seconds. This value is published to the `/mbzirc/score` topic every second. 
+
+Here are the time penalties from the rule book that are implemented in simulation:
+
+* Failure to identify the target vessel
+* Failure to identify objects for intervention
+* Failure to retrieve or place objects on USV
+* Crossing the demonstration boundary area
+
 
 # Ignition Topics and Services
 
