@@ -111,4 +111,12 @@ The gripper has a force torque sensor on each of its fingers. The joint states a
 |     | `/<ROBOT_NAME>/arm/gripper/joint/finger_right/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
 | Joint states    | `/<ROBOT_NAME>/arm/gripper/joint_states`     | [sensor_msgs/msg/JointState](https://docs.ros2.org/galactic/api/sensor_msgs/msg/JointState.html)    |
 
+# Communication
 
+Each robot has the ability to communicate with another robot or the base station.
+
+
+| ROS Topic               | Description                     | Message type |
+|-------------------------|---------------------------------|--------------|
+| `/<ROBOT_NAME>/tx` | Send data |[ros_ign_interfaces/msg/Dataframe](https://github.com/ignitionrobotics/ros_ign/blob/galactic/ros_ign_interfaces/msg/Dataframe.msg) |
+| `/<ROBOT_NAME>/rx` | Receive data |[ros_ign_interfaces/msg/Dataframe](https://github.com/ignitionrobotics/ros_ign/blob/galactic/ros_ign_interfaces/msg/Dataframe.msg) |
