@@ -46,7 +46,7 @@ To test:
 1. Move the USV out of bounds and see 2 events triggered: `started` and `exceed_boundary_1` in `events.yml`. A time penalty of 300 is also added to the `total_score` (total score is elapsed sim time + penalty).
 
     ```
-    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "usv", position: {y: 2000.0}'
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "usv", position: {y: 1600.0}'
     ```
 
 1. Move the USV back within bounds, e.g. 
@@ -59,8 +59,10 @@ To test:
 1. Move the USV out of bounds again and see 2 more events triggered: `exceed_boundary_2` and `finished`. The 2nd `exceed_boundary` causes termination of the run.
 
     ```
-    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "usv", position: {y: 2000.0}'
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "usv", position: {y: 1600.0}'
     ```
+
+Note that if the USV or any UAVs continue to move beyond the geofence boundary (by ~25m), a 'kill switch' will be activated. The simulation will freeze the vehicle and you will not be able to control it any more.
 
 ## Target Identification Penalties
 
@@ -69,8 +71,6 @@ To test:
 Targets are to be reported by streaming live video imagery to the operator. For more information, see the [Identifying Targets](https://github.com/osrf/mbzirc/wiki/Competition-APIs#identifying-targets) section in the [Competition API](https://github.com/osrf/mbzirc/wiki/Competition-APIs) page.
 
 ### Testing target reports 
-
-The simulator currently provides Ignition services for validating target reports and time penalties. These services are for testing purpose only and will be replaced by the video streaming mechanism later. 
 
 The Game Logic plugin provides parameters for users to specify the target vessel, target small object, and target large object. For example:
 
@@ -84,7 +84,7 @@ The Game Logic plugin provides parameters for users to specify the target vessel
       </target>
 ```
 
-The targets in the simple demo world is defined in the [simple_demo.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/simple_demo.sdf) world file. Search for `<target>`.
+The targets are defined in the world file. For this section, we will use the [simple_demo.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/simple_demo.sdf) world. There 2 small objects and 2 large objects. You will only need to successfully identify one of each.
 
 The instructions below involves positioning a UAV above the targets before report them. To prevent the quadrotor from falling and the target vessel from moving, you will need to first make the `mbzirc_quadrotor` and `Vessel A`  models static:
 
