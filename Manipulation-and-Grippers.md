@@ -41,7 +41,7 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
 
 # UAV with gripper
 
-The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV platform.
+The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV platform. The fixed wing UAV will not be able to fly with grippers attached.
 
 
 1. First launch the coast environment:
