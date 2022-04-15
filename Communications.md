@@ -22,7 +22,7 @@ Note that the message received is a [ros_ign_interfaces/Dataframe](https://githu
 
 ## How to send data
 
-You need to populate an [ros_ign_interfaces/Dataframe](https://github.com/ignitionrobotics/ros_ign/blob/galactic/ros_ign_interfaces/msg/Dataframe.msg) message before publishing. Note that `src_address` must be filled with your own address (your model name). The `dst_address` field should be filled with the name of the destination robot. The `data` field contains the serialized payload of your data. The communication infrastructure does not know anything about what's inside the payload field. It's your responsibility to serialize it at the sender and deserialize it at destination.
+You need to populate a [ros_ign_interfaces/Dataframe](https://github.com/ignitionrobotics/ros_ign/blob/galactic/ros_ign_interfaces/msg/Dataframe.msg) message before publishing. Note that `src_address` must be filled with your own address (your model name). The `dst_address` field should be filled with the name of the destination robot. The `data` field contains the serialized payload of your data. The communication infrastructure does not know anything about what's inside the payload field. It's your responsibility to serialize it at the sender and deserialize it at destination.
 
 When the message is populated, you can publish it on the preconfigured ROS 2 topic `<ROBOT_NAME>/tx`. Here's an example of message publication using the command line with no data (from the perspective of `quadrotor_1`):
 
