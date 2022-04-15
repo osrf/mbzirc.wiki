@@ -4,10 +4,11 @@
 
 Here are some resources to help you get started using the MBZIRC Simulator:
 
-1. [Running the simple demo environment](https://github.com/osrf/mbzirc/wiki/Running-the-Demo) 
-1. [Running the coast environment](https://github.com/osrf/mbzirc/wiki/Running-the-coast-environment) 
+1. Running the environment:
+   1. [Running the simple demo environment](https://github.com/osrf/mbzirc/wiki/Running-the-Demo) 
+   1. [Running the coast environment](https://github.com/osrf/mbzirc/wiki/Running-the-coast-environment) 
 1. [UAV and USV payload configurations](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations) 
-1. API
+1. API:
    1. [Competition API](https://github.com/osrf/mbzirc/wiki/Competition-APIs)
    1. [Robot actuator and sensor APIs](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs)
 1. [Configuring environment conditions](https://github.com/osrf/mbzirc/wiki/Configuring-environment-conditions)
