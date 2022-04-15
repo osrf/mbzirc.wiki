@@ -8,7 +8,7 @@ A robot has the ability to send data to one robot of the team. Next are the main
 
 ## Addresses
 
-Each robot has an address associated that matches its robot name (e.g.: quadrotor_1, quadrotor_2).
+Each robot has an address associated that matches its robot name (e.g.: `quadrotor_1`, `quadrotor_2`).
 
 ## How to receive data
 
