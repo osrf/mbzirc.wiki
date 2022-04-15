@@ -113,7 +113,23 @@ Here are steps to test target reporting:
     ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav x:=0 y:=0 z:=1.2 R:=0 P:=0 Y:=0 slot3:=mbzirc_hd_camera
     ```
 
-1. Monitor the `score.yml` and `events.yml `log files:
+    The UAV should not drop to the ground because it is static.
+
+1. Move the quadrotor above vessel:
+
+    ```sh
+    ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 25.0, y:25, z:80}'
+    ```
+
+1. Open the simulator's Image Display plugin by going to top right 3 dots menu button and search for `Image Display` to open it. You should see the image from the UAV camera on the bottom right corner of the window. The target vessel should be in the center of the image.
+
+1. Before identifying the target, listen to the ros2 stream status topic.
+
+    ```sh
+    ros2 topic echo /mbzirc/target/stream/status
+    ```
+
+1. You can also monitor the `score.yml` and `events.yml `log files:
 
     ```sh
     # Open a separate terminal and monitor score.yml file
@@ -123,38 +139,36 @@ Here are steps to test target reporting:
     tail -f /tmp/ign/mbzirc/logs/events.yml
     ```
 
-1. In a separate terminal, stream video to the `/quadrotor_1/mbzirc/target/stream/start` ros2 topic:
+1. In a separate terminal, stream the video from the quadrotor to the `/quadrotor_1/mbzirc/target/stream/start` ros2 topic:
 
     ```sh
     ros2 run image_transport republish raw --ros-args --remap in:=/quadrotor_1/slot3/optical/image_raw --remap out:=/quadrotor_1/mbzirc/target/stream/start
     ```
 
-1. Move the quadrotor above vessel:
+    You should see a `stream_started` string published to the ros2 stream status topic. You will also see a `stream_start_request` event logged in `events.yml`.
 
-    ```sh
-    ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 25.0, y:25, z:80}'
-    ```
-
-1. Test reporting incorrect target vessel. You should see an `vessel_id_failure` report in events.yml log, and time penalty added to `score.yml` (score is current time + time penalty so you should see an increase of 180s in score)
+1. Test reporting incorrect target vessel. You should see a `vessel_id_failure` string published to the ros2 topic, and a `vessel_id_failure` event in events.yml log. A time penalty should also be added to `score.yml` (score is current time + time penalty so you should see an increase of 180s in score)
 
     ```sh
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["vessel", "0", "0"]}'
     ```
 
-1. Report the correct target vessel. You should see an `vessel_id_success` report in `events.yml` log.
+1. Report the correct target vessel. You should see a `vessel_id_success` string in the ros2 topic and the in `events.yml` log.
 
     ```sh
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["vessel", "640", "480"]}'
     ```
 
-1. Once the target vessel is identified, you will be able to ID the small target object. Move the quadrotor over the small target object:
+    You will need to source your mbzirc workspace for the above command otherwise you may see a `The passed message type is invalid` message.
+
+1. Once the target vessel is identified, you will be able to move onto identifying the small target object. Move the quadrotor over the small target object:
 
     ```
     # set low z pos so it can see the obj without hitting the mainsail part of the boat
     ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 24.5, y:26.2, z:2}'
     ```
 
-1. The command below incorrect reports the small target object by specifying the wrong image position. An `small_object_id_failure_1` event should be triggered and logged in `events.yml`, and the score will increase by 240s.
+1. The command below incorrect reports the small target object by specifying the wrong image position. An `small_object_id_failure_1` event should be triggered and published to the ro2 topic, logged in `events.yml`, and the score will increase by 240s.
 
     ```sh
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["small", "10", "10"]}'
@@ -166,13 +180,26 @@ Here are steps to test target reporting:
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["small", "640", "480"]}'
     ```
 
-1. Move onto reporting the large target object. Run the command below 3 times and you should see `large_object_id_failure_1`, `large_object_id_failure_2`, and `large_object_id_failure_3` events logged. 
+1. Move the quadrotor above the large target object to report it. 
+
+    ```
+    # set low z pos so it can see the obj without hitting the mainsail part of the boat
+    ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 24.56, y:24.62, z:2}'
+    ```
+
+1. You can either report its correct position to finish the run or incorrectly report it 3 times to see `large_object_id_failure_1`, `large_object_id_failure_2`, and `large_object_id_failure_3` events logged. 
 
     ```sh
+    # correct report
+    ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["large", "640", "480"]}'
+    ```
+
+    ```sh
+    # incorrect report
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["large", "0", "0"]}'
     ```
 
-    The run should also terminate and simulation should now be paused. The `events.yml` should also show a `finished` event and the `score.yml` will show a very large value.
+    If you made 3 incorrect reports, the run should terminate and simulation should now be paused. The `events.yml` should also show a `finished` event and the `score.yml` will show a very large value.
 
 
 ## Target Retrieval Penalties
