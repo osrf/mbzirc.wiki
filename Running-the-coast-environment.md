@@ -15,23 +15,23 @@ The starting gate consists of part water and part land. Here are example command
 1. launch the coast environment. This can take up to a minute due to size of the environment.
 
     ```sh
-    ros2 launch ros_ign_gazebo ign_gazebo.launch.py ign_args:="-v 4 -r coast.sdf"
+    ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
     ```
 
 1. Spawn the USV:
 
     ```sh
-    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv type:=usv x:=-1450 y:=0 z:=0.3 R:=0 P:=0 Y:=0
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0
     ```
 1. Spawn a quadrotor with a forward looking camera:
 
     ```sh
-    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_quadrotor type:=uav x:=-1500 y:=0 z:=3.6 R:=0 P:=0 Y:=0 slot0:=mbzirc_hd_camera
+    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_quadrotor x:=-1500 y:=2 z:=4.3 R:=0 P:=0 Y:=0 slot0:=mbzirc_hd_camera
     ```
 1. Spawn a hexrotor with a forward looking 3d lidar:
 
     ```sh
-    ros2 launch mbzirc_ign spawn.launch.py name:=hexrotor_1 world:=coast model:=mbzirc_hexrotor type:=uav x:=-1500 y:=3 z:=3.6 R:=0 P:=0 Y:=0  slot0:=mbzirc_3d_lidar
+    ros2 launch mbzirc_ign spawn.launch.py name:=hexrotor_1 world:=coast model:=mbzirc_hexrotor x:=-1500 y:=-2 z:=4.3 R:=0 P:=0 Y:=0  slot0:=mbzirc_3d_lidar
     ```
 
 
@@ -39,7 +39,7 @@ The starting gate consists of part water and part land. Here are example command
 
 There are 7 vessels in the coast environment, named `Vessel A` to `Vessel G`. They move from one waypoint to another in a loop. To change their waypoints, you will need to modify the [coast.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf) world file in the source code.
 
-1. Open the `coast.sdf` file and find the [TrajectoryFollower](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L396) plugin for the Vessel you would like to change its waypoints. Here is an example:
+1. Open the [coast.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf) world file and find the `TrajectoryFollower` plugin for the Vessel you would like to change its waypoints. Here is an example:
 
     ```xml
           <plugin
@@ -80,18 +80,10 @@ By default, the vessels move at a speed of roughly ~1 knot. To change the a vess
     force = (x_u + x_uu * max_velocity_mps) * max_velocity_mps 
 ```
 
-where `x_u` and `x_uu` are hydrodynamics coefficients. You can find them in the [SimpleHydrodynamics](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf#L383-L384) plugin for that vessel specified via the `<xU>` and `<xUU>` parameters.
+where `x_u` and `x_uu` are hydrodynamics coefficients. You can find them in the `SimpleHydrodynamics` plugin in the [coast.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf) world file for that vessel specified via the `<xU>` and `<xUU>` parameters.
 
 After making the waypoint and velocity changes. You will need to install the workspace for it to take effect:
 
 ```
    colcon build --merge-install --packages-select mbzirc_ign
 ```
-
-
-
-
-
-
-
-
