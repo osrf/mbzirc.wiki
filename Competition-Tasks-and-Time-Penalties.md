@@ -88,9 +88,9 @@ The targets are defined in the world file. For this section, we will use the [si
 
 The instructions below involves positioning a UAV above the targets before report them. To prevent the quadrotor from falling and the target vessel from moving, you will need to first make the `mbzirc_quadrotor` and `Vessel A`  models static:
 
-1. Edit [mbzirc_quadrotor/model.sdf.erb](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/models/mbzirc_quadrotor/model.sdf.erb) file and set the model to be static by set the `<static>false</static>` parameter to `true`.
+1. Edit [mbzirc_quadrotor/model.sdf.erb](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/models/mbzirc_quadrotor/model.sdf.erb) file and set the model to be static by changing the `<static>false</static>` parameter to `true`.
 
-1. Edit [simple_demo.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/simple_demo.sdf) world file and set `Vessel A` to be static by changing the `<static>false</static>` parameter to `true`.
+1. Edit [simple_demo.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/simple_demo.sdf) world file and set `Vessel A` to be static by changing the `<static>false</static>` parameter to `true` (search for `<name>Vessel A</name>`).
 
 1. Build and install these changes
 
