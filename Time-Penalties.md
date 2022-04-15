@@ -20,7 +20,7 @@ The Game Logic plugin provides parameters for users to specify the geofence area
       </geofence>
 ```
 
-The boundary for the coast world is defined [here](https://github.com/osrf/mbzirc/blob/v2/mbzirc_ign/worlds/coast.sdf#L1032-L1035).
+The boundary for the coast world is defined in the [coast.sdf](https://github.com/osrf/mbzirc/blob/v2/mbzirc_ign/worlds/coast.sdf) world file. Search for `<geofence>`.
 
 ### Testing geofence boundary
 
@@ -78,16 +78,15 @@ The Game Logic plugin provides parameters for users to specify the target vessel
 
 ```xml
       <target>
-        <!-- Name of target vessel -->
         <vessel>Vessel A</vessel>
-        <!-- Name of target small object -->
-        <small_object>small_box_a</small_object>
-        <!-- Name of target large object -->
-        <large_object>large_box_a</large_object>
+        <small_object>small_blue_box_a</small_object>
+        <small_object>small_blue_box_a_duplicate</small_object>
+        <large_object>large_dry_box_a</large_object>
+        <large_object>large_dry_box_a_duplicate</large_object>
       </target>
 ```
 
-The targets in the simple demo world is defined [here](https://github.com/osrf/mbzirc/blob/v2/mbzirc_ign/worlds/simple_demo.sdf#L359-L363).
+The targets in the simple demo world is defined in the [simple_demo.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/simple_demo.sdf) world file. Search for `<target>`.
 
 The instructions below involves positioning a UAV above the targets before report them. To prevent the quadrotor from falling and the target vessel from moving, you will need to first make the `mbzirc_quadrotor` and `Vessel A`  models static:
 
@@ -129,7 +128,7 @@ Here are steps to test target reporting:
 1. In a separate terminal, stream video to the `/quadrotor_1/mbzirc/target/stream/start` ros2 topic:
 
     ```sh
-    ros2 run image_transport republish raw --ros-args --remap in:=/quadrotor_1/slot3/optical/image_raw --remap out:=/mbzirc/target/stream/start
+    ros2 run image_transport republish raw --ros-args --remap in:=/quadrotor_1/slot3/optical/image_raw --remap out:=/quadrotor_1/mbzirc/target/stream/start
     ```
 
 1. Move the quadrotor above vessel:
