@@ -90,6 +90,7 @@ Here are the time penalties from the rule book that are implemented in simulatio
 * Failure to retrieve or place objects on USV
 * Crossing the demonstration boundary area
 
+See the [Competition Tasks and Time Penalties](https://github.com/osrf/mbzirc/wiki/Competition-Tasks-and-Time-Penalties) page for a tutorial on how to test and trigger different time penalties.
 
 # Ignition Topics and Services
 
