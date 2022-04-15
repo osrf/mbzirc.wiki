@@ -1,8 +1,6 @@
 **This page is intended for testing and development purposes.**
 
-This tutorial shows how to manually trigger time penalties in simulation. It involves using Ignition transport topics and services, as well as
-inspecting simulation logs, all of which will not be available in final evaluation.
-
+This tutorial shows how to manually trigger time penalties in simulation. It involves using Ignition transport topics and services, as well as inspecting simulation logs (`events.yml` and `score.yml`), all of which will not be available in final evaluation. You should only use ROS2 topics for controlling robots and getting data and competition feedback in your code.
 ## Boundary Penalties
 
 ### Geofence
@@ -90,9 +88,9 @@ The targets in the simple demo world is defined in the [simple_demo.sdf](https:/
 
 The instructions below involves positioning a UAV above the targets before report them. To prevent the quadrotor from falling and the target vessel from moving, you will need to first make the `mbzirc_quadrotor` and `Vessel A`  models static:
 
-1. Edit `mbzirc_quadrotor/modelsdf.erb` file and set the model to be static by adding the `<static>true</static>` flag [here](https://github.com/osrf/mbzirc/blob/video_target_relay/mbzirc_ign/models/mbzirc_quadrotor/model.sdf.erb)
+1. Edit [mbzirc_quadrotor/model.sdf.erb](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/models/mbzirc_quadrotor/model.sdf.erb) file and set the model to be static by set the `<static>false</static>` parameter to `true`.
 
-1. Edit `simple_demo.sdf` world file and set `Vessel A` to be static by adding the `<static>true</static>` flag [here](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/simple_demo.sdf#L191)
+1. Edit [simple_demo.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/simple_demo.sdf) world file and set `Vessel A` to be static by changing the `<static>false</static>` parameter to `true`.
 
 1. Build and install these changes
 
@@ -168,11 +166,14 @@ Here are steps to test target reporting:
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["small", "640", "480"]}'
     ```
 
-1. Move onto reporting the large target object. Run the command below 3 times and you should see `large_object_id_failure_1`, `large_object_id_failure_2`, and `large_object_id_failure_3` events logged. The run should also terminate and simulation should now be paused. The `events.yml` should also show a `finished` event and the `score.yml` will show a very large value.
+1. Move onto reporting the large target object. Run the command below 3 times and you should see `large_object_id_failure_1`, `large_object_id_failure_2`, and `large_object_id_failure_3` events logged. 
 
     ```sh
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["large", "0", "0"]}'
     ```
+
+    The run should also terminate and simulation should now be paused. The `events.yml` should also show a `finished` event and the `score.yml` will show a very large value.
+
 
 ## Target Retrieval Penalties
 
