@@ -1,0 +1,65 @@
+# USV with arm and gripper
+
+The USV supports one robot manipulator mounted on its platform. The arm provided is Oberon7 (based on the [Schilling Orion7P](https://www.innova.no/e/products/rov-equipment/schilling-robotics-orion-7p-and-7r/) manipulator)
+
+1. First launch the coast environment:
+
+    ```
+    ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
+    ```
+
+    The world may take a minute to load.
+
+1. Spawn the USV with the Oberon7 arm and Oberon7 gripper at the location of the dock by the start gate
+
+    ```
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0  arm:=mbzirc_oberon7_arm gripper:=mbzirc_oberon7_gripper
+    ```
+
+    Note the the new `arm` and `gripper` arguments in the spawn script. 
+    * `arm`: Currently only `mbzirc_oberon7_arm` is supported. 
+    * `gripper`: Available grippers are: `mbzirc_oberon7_gripper` and `mbzirc_suction_gripper`
+
+    The robot and the arm may take some time to load. The arm will slowly lift up once the simulation resumes after loading.
+
+1. Now try publishing messages to move the arm and gripper. For example:
+
+    ```
+    # arm
+    ros2 topic pub --once /usv/arm/joint/azimuth/cmd_pos std_msgs/msg/Float64 'data: 0.5'
+    ros2 topic pub --once /usv/arm/joint/shoulder/cmd_pos std_msgs/msg/Float64 'data: 0.5'
+    ros2 topic pub --once /usv/arm/joint/elbow/cmd_pos std_msgs/msg/Float64 'data: 0.5'
+    ros2 topic pub --once /usv/arm/joint/roll/cmd_pos std_msgs/msg/Float64 'data: 0.5'
+    ros2 topic pub --once /usv/arm/joint/pitch/cmd_pos std_msgs/msg/Float64 'data: 0.5'
+    ros2 topic pub --once /usv/arm/joint/wrist/cmd_pos std_msgs/msg/Float64 'data: 0.5'
+    # gripper
+    ros2 topic pub --once /usv/arm/gripper/joint/finger_left/cmd_pos std_msgs/msg/Float64 'data: 0.5'
+    ros2 topic pub --once /usv/arm/gripper/joint/finger_right/cmd_pos std_msgs/msg/Float64 'data: 0.5'
+    ```
+
+    The arm and gripper are joint position controllers. See the [Manipulator](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#manipulator) section in the [Robots and sensor APIs](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs) page for a list of APIs.
+
+# UAV with gripper
+
+The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV platform.
+
+
+1. First launch the coast environment:
+
+    ```
+    ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
+    ```
+
+    The world may take a minute to load.
+
+1. Spawn a quadrotor with the suction gripper at the start gate
+
+    ```
+    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_suction_gripper x:=-1500 y:=-2 z:=4.5 R:=0 P:=0 Y:=0  gripper:=mbzirc_oberon7_gripper
+    ```
+
+1. Spawn a hexdrotor with the Oberon7 gripper next to the quadrotor
+
+    ```
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1500 y:=-2 z:=4.5 R:=0 P:=0 Y:=0  arm:=mbzirc_oberon7_arm gripper:=mbzirc_oberon7_gripper
+    ```
