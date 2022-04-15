@@ -3,11 +3,20 @@ The MBZIRC simulator provides a set of ROS2 topics for controlling robots and re
 
 # Unmanned Aerial Vehicles (UAVs)
 
-UAVs are velocity controlled using `Twist` messages. The velocities are expressed in the body frame of the UAVs.
+The quadrotor and hexrotor UAVs are velocity controlled using `Twist` messages. The velocities are expressed in the body frame of the UAVs.
 
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
 | `/<ROBOT_NAME>/cmd_vel` | Target velocity (m/s) |[geometry_msgs/msg/Twist](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Twist.html) |
+
+The fixed wing UAV has a service call for take off and uses attitude controller.
+
+| ROS Service / Topic             | Description                     | Message type |
+|-------------------------|---------------------------------|--------------|
+| `/<ROBOT_NAME>/cmd/tol` | Take-off service. Only `min_pitch` and `altitude` fields are supported |[mavros_msgs/CommandTOL](http://docs.ros.org/en/api/mavros_msgs/html/srv/CommandTOL.html) |
+| `/<ROBOT_NAME>/cmd/attitude` | Attitude control. Only `orientation` and `thrust` fields are supported |[mavros_msgs/AttitudeTarget](http://docs.ros.org/en/api/mavros_msgs/html/msg/AttitudeTarget.html) |
+
+See the [Fixed Wing UAV](https://github.com/osrf/mbzirc/wiki/Fixed-Wing-UAV) page for instructions on how to control a fixed wing UAV.
 
 # Unmanned Surface Vehicle (USV)
 
@@ -39,16 +48,33 @@ a position control interface.
 
 The finger style gripper also provides a position control interface.
 
+For USV arm gripper:
+
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
 | `/<ROBOT_NAME>/arm/gripper/joint/finger_left/cmd_pos` | Target joint position (rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 | `/<ROBOT_NAME>/arm/gripper/joint/finger_right/cmd_pos` | Target joint position (rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 
-## Suction Gripper
+For UAV gripper:
 
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
+| `/<ROBOT_NAME>/gripper/joint/finger_left/cmd_pos` | Target joint position (rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/gripper/joint/finger_right/cmd_pos` | Target joint position (rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 
+## Suction Gripper
+
+For USV arm gripper:
+
+| ROS Topic               | Description                     | Message type |
+|-------------------------|---------------------------------|--------------|
+| `/<ROBOT_NAME>/arm/gripper/suction_on` | True/False to enable/disable suction  |[std_msgs/msg/Bool](https://docs.ros2.org/galactic/api/std_msgs/msg/Bool.html) |
+
+For UAV gripper:
+
+| ROS Topic               | Description                     | Message type |
+|-------------------------|---------------------------------|--------------|
+| `/<ROBOT_NAME>/gripper/suction_on` | True/False to enable/disable suction  |[std_msgs/msg/Bool](https://docs.ros2.org/galactic/api/std_msgs/msg/Bool.html) |
 
 # UAV Sensors
 
@@ -100,6 +126,8 @@ A camera is mounted on the wrist of the manipulator. The joint states are also a
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)    |
 | Joint states    | `/<ROBOT_NAME>/arm/joint_states`     | [sensor_msgs/msg/JointState](https://docs.ros2.org/galactic/api/sensor_msgs/msg/JointState.html)    |
+| Force Torque    | `/<ROBOT_NAME>/arm/wrist/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
+
 
 ## Gripper sensors
 
