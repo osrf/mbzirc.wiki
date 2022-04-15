@@ -34,7 +34,7 @@ To test:
 1. Spawn the USV
 
     ```
-    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv type:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0
     ```
 
 1. In a separate terminal, monitor the `events.yml` log file, e.g.
@@ -215,16 +215,24 @@ Here are steps to test target reporting:
 1. spawn the USV
 
     ```
-    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv type:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0
     ```
 
-1. Skip target identification and go straight to the end of the target identification phase:
+1. For testing, we can skip target identification and go straight to the end of the target identification phase:
 
     ```
     ign service -s /mbzirc/skip_to_phase --reqtype ignition.msgs.StringMsg --reptype ignition.msgs.Boolean --timeout 300 --req 'data: "large_object_id_success"'
     ```
 
     You can confirm this by checking the current phase using `ros2 topic echo /mbzirc/phase`
+
+1. We will also need to detach all the objects on the target vessel.
+
+    ```
+    ign topic -t "/Vessel_B/detach" -m ignition.msgs.Empty -p "unused: true"
+    ```
+
+    Note that in a normal run, this happens automatically when the vessel is identified.
 
 1. Open separate terminals and monitor `events.yml` and `score.yml` logs
 
@@ -239,32 +247,32 @@ Here are steps to test target reporting:
 1. Test unsuccessful small object retrieval. Drop `small_box_a` into ocean:
 
     ```
-    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "small_box_a", position: {x:-1462, y:-10, z: 2.0}'
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "small_case_b", position: {x:-1462, y:-10, z: 2.0}'
     ```
 
     Wait a few secs and you should see a `small_object_retrieve_failure_1` event logged in `events.yml` and the score in `score.yml` jumps by 120s
 
-1. Test successful small object retrieval. Drop `small_box_a_duplicate` onto USV:
+1. Test successful small object retrieval. Drop `small_case_b_duplicate` onto USV:
 
     ```
-    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "small_box_a_duplicate", position: {x:-1462, y:-17.85, z: 2.0}'
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "small_case_b_duplicate", position: {x:-1462, y:-17.85, z: 2.0}'
     ```
 
     You should see a `small_object_retrieve_success` event logged in `events.yml` and the score continues to increment by 1s at a time.
 
 
-1. Test unsuccessful large object retrieval. Drop `large_dry_box_a` into ocean:
+1. Test unsuccessful large object retrieval. Drop `large_grey_box_b` into ocean:
 
     ```
-    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "large_dry_box_a", position: {x:-1461, y:-10, z: 2.0}'
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "large_grey_box_b", position: {x:-1461, y:-10, z: 2.0}'
     ```
 
     Wait a few secs and you should see a `large_object_retrieve_failure_1` event logged in `events.yml` and the score in `score.yml` jumps by 120s
 
-1. Test successful large object retrieval. Drop `large_dry_box_a_duplicate` onto USV:
+1. Test successful large object retrieval. Drop `large_grey_box_b_duplicate` onto USV:
 
     ```
-    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "large_dry_box_a_duplicate", position: {x:-1462, y:-16.5, z: 2.0}'
+    ign service -s /world/coast/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "large_grey_box_b_duplicate", position: {x:-1462, y:-16.5, z: 2.0}'
     ```
 
     You should see a `large_object_retrieve_success` event and a `finished` event logged in `events.yml`. Simulation should now be paused to indicate the end of the run.
