@@ -1,15 +1,19 @@
 By default, the MBZIRC simulator comes with support for fixed wing UAVs. There is one fixed wing model available and it may be controlled using an attitude controller.
 
 ## Spawning a fixed-wing UAV
+
 First, lets start the coast world.
 ```
-ign gazebo coast.sdf
+ros2 launch mbzirc_ros competition_local.py ign_args:="-v 4 -r coast.sdf"
 ```
+
 Next we will be spawning the fixed wing on the runway.
+
 ```
 ros2 launch mbzirc_ign spawn.launch.py name:=zephyr world:=coast model:=mbzirc_fixed_wing type:=uav x:=-1500 y:=0 z:=5
 ```
 This should spawn a fixed-wing UAV on the runway.
+
 
 ## Controlling the UAV
 
