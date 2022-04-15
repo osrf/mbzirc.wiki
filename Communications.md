@@ -12,7 +12,7 @@ Each robot has an address associated that matches its robot name (e.g.: quadroto
 
 ## How to receive data
 
-Data is received via a regular ROS topic. For each robot, the topic `<ROBOT_NAME>/rx` has been preconfigured to receive data. You only need to subscribe to this topic to receive any messages sent to you by other robot. Here's an example to receive messages using the command line (from the perspective of `quadrotor_2`):
+Data is received via a regular ROS 2 topic. For each robot, the topic `<ROBOT_NAME>/rx` has been preconfigured to receive data. You only need to subscribe to this topic to receive any messages sent to you by other robot. Here's an example to receive messages using the command line (from the perspective of `quadrotor_2`):
 
 ```
 ros2 topic echo /quadrotor_2/rx
@@ -24,7 +24,7 @@ Note that the message received is a [ros_ign_interfaces/Dataframe](https://githu
 
 You need to populate an [ros_ign_interfaces/Dataframe](https://github.com/ignitionrobotics/ros_ign/blob/galactic/ros_ign_interfaces/msg/Dataframe.msg) message before publishing. Note that `src_address` must be filled with your own address (your model name). The `dst_address` field should be filled with the name of the destination robot. The `data` field contains the serialized payload of your data. The communication infrastructure does not know anything about what's inside the payload field. It's your responsibility to serialize it at the sender and deserialize it at destination.
 
-When the message is populated, you can publish it on the preconfigured topic `<ROBOT_NAME>/tx`. Here's an example of message publication using the command line with no data (from the perspective of `quadrotor_1`):
+When the message is populated, you can publish it on the preconfigured ROS 2 topic `<ROBOT_NAME>/tx`. Here's an example of message publication using the command line with no data (from the perspective of `quadrotor_1`):
 
 ```
 ros2 topic pub quadrotor_1/tx ros_ign_interfaces/Dataframe '{src_address: "quadrotor_1", dst_address: "quadrotor_2"}'
