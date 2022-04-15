@@ -4,7 +4,7 @@ By default, the MBZIRC simulator comes with support for fixed wing UAVs. There i
 
 First, lets start the coast world.
 ```
-ros2 launch mbzirc_ros competition_local.py ign_args:="-v 4 -r coast.sdf"
+ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
 ```
 
 Next we will be spawning the fixed wing on the runway.
