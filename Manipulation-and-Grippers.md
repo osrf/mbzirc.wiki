@@ -39,6 +39,12 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
 
     The arm and gripper are joint position controllers. See the [Manipulator](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#manipulator) section in the [Robots and sensor APIs](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs) page for a list of APIs.
 
+1. The arm comes with a camera mounted on its wrist facing the gripper. You can see images using `rqt_image_view`
+
+    ```
+    ros2 run rqt_image_view rqt_image_view /usv/arm/wrist/optical/image_raw
+    ```
+
 # UAV with gripper
 
 The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV platform. The fixed wing UAV will not be able to fly with grippers attached.
@@ -55,15 +61,13 @@ The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV pl
 1. Spawn a quadrotor with the suction gripper at the start gate
 
     ```
-    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_quadrotor x:=-1500 y:=-1 z:=4.7 R:=0 P:=0 Y:=0 gripper:=mbzirc_suction_gripper
+    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_quadrotor x:=-1500 y:=-1 z:=4.3 R:=0 P:=0 Y:=0 gripper:=mbzirc_suction_gripper
     ```
 
 1. Spawn a hexdrotor with the Oberon7 gripper next to the quadrotor
 
     ```
-    ros2 launch mbzirc_ign spawn.launch.py name:=hexrotor_1 world:=coast model:=mbzirc_hexrotor x:=-1500 y:=1 z:=4.7 R:=0 P:=0 Y:=0 gripper:=mbzirc_oberon7_gripper
+    ros2 launch mbzirc_ign spawn.launch.py name:=hexrotor_1 world:=coast model:=mbzirc_hexrotor x:=-1500 y:=1 z:=4.3 R:=0 P:=0 Y:=0 gripper:=mbzirc_oberon7_gripper
     ```
-
-
 
 Note that the UAVs with grippers have stronger motors and different controller parameters so they can take off with heavier mass and grasp objects ~1kg. Their flight behavior will be different from UAVs without a gripper. You will also notice that a UAV with gripper lifts off with an item in its gripper, it will become less stable.
