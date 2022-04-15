@@ -57,6 +57,7 @@ There are two multirotor UAVs available: A quadrotor and a hexrotor.
     You will see the topics printed out in the console:
 
     ```
+    /clock
     /mbzirc/phase
     /mbzirc/run_clock
     /mbzirc/score
