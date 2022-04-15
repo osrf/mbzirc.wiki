@@ -12,6 +12,7 @@ Here are some resources to help you get started using the MBZIRC Simulator:
    1. [Competition API](https://github.com/osrf/mbzirc/wiki/Competition-APIs)
    1. [Robot actuator and sensor APIs](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs)
 1. [Configuring environment conditions](https://github.com/osrf/mbzirc/wiki/Configuring-environment-conditions)
+1. [Communications](https://github.com/osrf/mbzirc/wiki/Communications)
 1. [Bridging to ROS1](https://github.com/osrf/mbzirc/wiki/Bridging-to-ROS1)
 
 # Other Resources
