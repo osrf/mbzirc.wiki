@@ -25,7 +25,7 @@ ros2 service call /zephyr/cmd/tol mavros_msgs/CommandTOL "{min_pitch: 0.2, yaw: 
 The controller uses the `mavros_msgs/CommandTOL` interface, however note that only `min_pitch` and `altitude` are controlled. The latitude, longitude and yaw fields are ignored. This is due to the GPS-denied nature of the competition and the fact that yaw and roll are coupled in the current model.
 
 ### Steady state flight
-The built in controller listens on `{vehicle_name}/cmd/attitude` for `mavros_msgs/AttitudeTarget` messages to perform attitude control. Note that only Pitch and Roll are controlled. Yaw is a secondary side effect of roll in the current fixed wing model and thus not controlled (roll the aircraft to achieve a desired yaw rate). An example of sucvh control would be as follows:
+The built in controller listens on `{vehicle_name}/cmd/attitude` for `mavros_msgs/AttitudeTarget` messages to perform attitude control. Note that only Pitch and Roll are controlled. Yaw is a secondary side effect of roll in the current fixed wing model and thus not controlled (roll the aircraft to achieve a desired yaw rate). An example of such control would be as follows:
 ```
 ros2 topic pub /zephyr/cmd/attitude mavros_msgs/AttitudeTarget "{orientation: {w: 0.7071, x: -0.7071}, thrust: 1000}"
 ```
