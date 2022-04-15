@@ -55,11 +55,15 @@ The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV pl
 1. Spawn a quadrotor with the suction gripper at the start gate
 
     ```
-    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_suction_gripper x:=-1500 y:=-2 z:=4.5 R:=0 P:=0 Y:=0  gripper:=mbzirc_oberon7_gripper
+    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_quadrotor x:=-1500 y:=-1 z:=4.7 R:=0 P:=0 Y:=0 gripper:=mbzirc_suction_gripper
     ```
 
 1. Spawn a hexdrotor with the Oberon7 gripper next to the quadrotor
 
     ```
-    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1500 y:=-2 z:=4.5 R:=0 P:=0 Y:=0  arm:=mbzirc_oberon7_arm gripper:=mbzirc_oberon7_gripper
+    ros2 launch mbzirc_ign spawn.launch.py name:=hexrotor_1 world:=coast model:=mbzirc_hexrotor x:=-1500 y:=1 z:=4.7 R:=0 P:=0 Y:=0 gripper:=mbzirc_oberon7_gripper
     ```
+
+
+
+Note that the UAVs with grippers have stronger motors and different controller parameters so they can take off with heavier mass and grasp objects ~1kg. Their flight behavior will be different from UAVs without a gripper. You will also notice that a UAV with gripper lifts off with an item in its gripper, it will become less stable.
