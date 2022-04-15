@@ -9,7 +9,7 @@ The quadrotor and hexrotor UAVs are velocity controlled using `Twist` messages. 
 |-------------------------|---------------------------------|--------------|
 | `/<ROBOT_NAME>/cmd_vel` | Target velocity (m/s) |[geometry_msgs/msg/Twist](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Twist.html) |
 
-The fixed wing UAV has a service call for take off and uses attitude controller.
+The fixed wing UAV has a service call for take-off and uses attitude controller.
 
 | ROS Service / Topic             | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
@@ -143,8 +143,9 @@ The gripper has a force torque sensor on each of its fingers. The joint states a
 
 Each robot has the ability to communicate with another robot or the base station.
 
-
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
 | `/<ROBOT_NAME>/tx` | Send data |[ros_ign_interfaces/msg/Dataframe](https://github.com/ignitionrobotics/ros_ign/blob/galactic/ros_ign_interfaces/msg/Dataframe.msg) |
 | `/<ROBOT_NAME>/rx` | Receive data |[ros_ign_interfaces/msg/Dataframe](https://github.com/ignitionrobotics/ros_ign/blob/galactic/ros_ign_interfaces/msg/Dataframe.msg) |
+
+See the [Communication](https://github.com/osrf/mbzirc/wiki/Communications) page for instructions on how to send and receive messages between robots.
