@@ -16,6 +16,19 @@
 * Added kill switch - triggered when robots move beyond 2nd geofence
 * Tagged `v3`
 * [Docker image](https://hub.docker.com/layers/203293007/osrf/mbzirc/mbzirc_sim_2022-04-16_0047/images/sha256-9d9611c9e42de733d0ba885d030b86e5c0c126827e53a4bf419392bd9f38b9bf?context=repo)
+* Ignition library dependencies:
+    * ignition-gazebo 6.9.0
+    * ignition-gui 6.4.0
+    * ignition-sensors 6.3.0
+    * ignition-rendering 6.3.1
+    * ignition-physics 5.1.0
+    * ignition-math 6.10.0
+    * ignition-transport 11.0.0
+    * ignition-msgs 8.4.0
+    * ignition-fuel-tool 7.0.0
+    * ignition-utils 1.4.0
+    * ignition-cmake 2.12.1
+    * sdformat 12.4.0
 
 ### 2022-02-25
 * Added Coast environment that features wave model, wind effect, and 7 trajectory following vessels
