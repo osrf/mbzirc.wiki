@@ -13,7 +13,7 @@
 * Implemented time penalties for target retrieval failure
 * Added fog in simple demo and coast environments - need to be manually triggered
 * Provided scripts for configuring wave and wind parameters based on historic weather data
-* Added kill switch trigger for out-of-bounds robots
+* Added kill switch - triggered when robots move beyond 2nd geofence
 * Tagged `v3`
 
 ### 2022-02-25
