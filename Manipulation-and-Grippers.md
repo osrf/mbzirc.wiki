@@ -6,7 +6,7 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
 
 1. First launch the coast environment:
 
-    ```
+    ```sh
     ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
     ```
 
@@ -14,7 +14,7 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
 
 1. Spawn the USV with the Oberon7 arm and Oberon7 gripper at the location of the dock by the start gate
 
-    ```
+    ```sh
     ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0  arm:=mbzirc_oberon7_arm gripper:=mbzirc_oberon7_gripper
     ```
 
@@ -26,7 +26,7 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
 
 1. Now try publishing messages to move the arm and gripper. For example:
 
-    ```
+    ```sh
     # arm
     ros2 topic pub --once /usv/arm/joint/azimuth/cmd_pos std_msgs/msg/Float64 'data: 0.5'
     ros2 topic pub --once /usv/arm/joint/shoulder/cmd_pos std_msgs/msg/Float64 'data: 0.5'
@@ -44,7 +44,7 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
 
 1. You can access the arm and gripper joint states to get feedback.
 
-    ```
+    ```sh
     # arm joint states
     ros2 topic echo /usv/arm/joint_states
 
@@ -54,7 +54,7 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
 
 1. The arm wrist also has a force-torque sensor that lets you get force and torque feedback. If you're using the Oberon7 finger gripper, there is also a force-torque sensor on each finger.
 
-    ```
+    ```sh
     # arm wrist force and torque feedback
     ros2 topic echo /usv/arm/wrist/joint/wrench
 
@@ -65,7 +65,7 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
 
 1. The arm comes with a camera mounted on its wrist facing the gripper. You can see images using `rqt_image_view`
 
-    ```
+    ```sh
     ros2 run rqt_image_view rqt_image_view /usv/arm/wrist/optical/image_raw
     ```
 
@@ -78,7 +78,7 @@ The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV pl
 
 1. First launch the coast environment:
 
-    ```
+    ```sh
     ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
     ```
 
@@ -86,13 +86,13 @@ The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV pl
 
 1. Spawn a quadrotor with the suction gripper at the start gate
 
-    ```
+    ```sh
     ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_quadrotor x:=-1500 y:=-1 z:=4.3 R:=0 P:=0 Y:=0 gripper:=mbzirc_suction_gripper
     ```
 
 1. Spawn a hexdrotor with the Oberon7 gripper next to the quadrotor
 
-    ```
+    ```sh
     ros2 launch mbzirc_ign spawn.launch.py name:=hexrotor_1 world:=coast model:=mbzirc_hexrotor x:=-1500 y:=1 z:=4.3 R:=0 P:=0 Y:=0 gripper:=mbzirc_oberon7_gripper
     ```
 
