@@ -15,6 +15,7 @@
 * Provided scripts for configuring wave and wind parameters based on historic weather data
 * Added kill switch - triggered when robots move beyond 2nd geofence
 * Tagged `v3`
+* [Docker image](https://hub.docker.com/layers/203293007/osrf/mbzirc/mbzirc_sim_2022-04-16_0047/images/sha256-9d9611c9e42de733d0ba885d030b86e5c0c126827e53a4bf419392bd9f38b9bf?context=repo)
 
 ### 2022-02-25
 * Added Coast environment that features wave model, wind effect, and 7 trajectory following vessels
@@ -25,6 +26,7 @@
 * Added fixed wing UAV with attitude controller - requires additional mechanism for takeoff.
 * Add Game Logic plugin with scoring system
 * Tagged `v2`
+* [Docker image](https://hub.docker.com/layers/mbzirc/osrf/mbzirc/mbzirc_sim_2022-02-15_2355/images/sha256-ffb8b26ccb1c2c87418f1c5a00b7920074125f7a613b27e2dea1726682f5adb4?context=explore)
 
 ### 2022-01-14 
 * Created Simple demo world
@@ -32,6 +34,7 @@
 * Added 2 UAVs models: a quadrotor and a hexrotor with 4 slots for mounting sensors
 * Added a USV model
 * Tagged `v1`
+* [Docker image](https://hub.docker.com/layers/mbzirc/osrf/mbzirc/mbzirc_sim_2022-01-14_2346/images/sha256-4393afa4c1eb25cb9aad4d0116ad471afb62cafc3ed6bd31d5e8ef1d384e6ba1?context=explore)
 
 ## Running Docker
 
