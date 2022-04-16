@@ -29,3 +29,5 @@ The built in controller listens on `{vehicle_name}/cmd/attitude` for `mavros_msg
 ```
 ros2 topic pub /zephyr/cmd/attitude mavros_msgs/AttitudeTarget "{orientation: {w: 0.7071, x: -0.7071}, thrust: 1000}"
 ```
+
+![fixed wing takeoff](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/fixed_wing_takeoff.gif)
