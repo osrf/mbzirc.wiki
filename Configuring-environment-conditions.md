@@ -6,8 +6,8 @@ The magnitude of waves in the simulation environment can be changed to simulate 
 
 A convenient script is provided in the source code to help set various parameter for changing the sea state of the simulation environment. 
 Two conditions are affected by changing the sea state:
-* wave amplitudes
-* wind magnitude
+* wave amplitudes (m)
+* wind magnitude (m/s)
 
 To change the sea state in your local simulation files:
 
@@ -41,10 +41,10 @@ The magnitude of waves in the simulation environment can be changed to simulate 
 
 A convenient script is provided in the source code to help set various parameter for changing the sea state of the simulation environment. 
 Four parameters are affected by changing the sea state:
-* wave amplitude
-* wave period
-* wind magnitude
-* wind direction
+* wave amplitude (m)
+* wave period (s)
+* wind magnitude (m/s)
+* wind direction 
 
 The script provides two options for configuring environment condition.
 
