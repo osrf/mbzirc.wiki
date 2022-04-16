@@ -12,7 +12,7 @@ The entire coast environment is 6km by 6km. The competition area is roughly 10km
 The starting gate consists of part water and part land. Here are example commands for spawning the the UAVs and USV.
 
 
-1. launch the coast environment. This can take up to a minute due to size of the environment.
+1. launch the coast environment. This can take up to a minute due to size of the environment. The first time this world is launched, it will also download 3D models from the [mbzirc collection on Fuel](https://app.ignitionrobotics.org/OpenRobotics/fuel/collections/mbzirc)
 
     ```sh
     ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
