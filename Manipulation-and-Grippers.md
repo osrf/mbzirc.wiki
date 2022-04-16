@@ -1,5 +1,7 @@
 # USV with arm and gripper
 
+![USV with arm](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_usv_with_arm.png)
+
 The USV supports one robot manipulator mounted on its platform. The arm provided is Oberon7 (based on the [Schilling Orion7P](https://www.innova.no/e/products/rov-equipment/schilling-robotics-orion-7p-and-7r/) manipulator)
 
 1. First launch the coast environment:
@@ -46,6 +48,8 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
     ```
 
 # UAV with gripper
+
+![UAV with gripper](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_uav_with_gripper.png)
 
 The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV platform. The fixed wing UAV will not be able to fly with grippers attached.
 
