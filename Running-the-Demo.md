@@ -6,14 +6,14 @@ This tutorial shows basic instructions on how to launch a simulation world, spaw
 
 1. Source the setup file if the simulator is built from source.
 
-    ```
+    ```sh
     cd ~/mbzirc_ws
     source install/setup.bash
     ```
 
 1. Launch simple demo world. The first time a world is launched, the simulator will download 3D models from the [mbzirc collection on Fuel](https://app.ignitionrobotics.org/OpenRobotics/fuel/collections/mbzirc) so make sure you have internet access. The downloaded resources are stored as a local cache directory: `<HOME>/.ignition/fuel/fuel.ignitionrobotics.org/openrobotics/models`
 
-    ```
+    ```sh
     ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r simple_demo.sdf"
     ```
 
@@ -25,7 +25,7 @@ There are two multirotor UAVs available: A quadrotor and a hexrotor.
 
 1. In a separate terminal, spawn a quadrotor UAV
 
-    ```
+    ```sh
     # remember to source the setup.bash
     source install/setup.bash
 
@@ -50,7 +50,7 @@ There are two multirotor UAVs available: A quadrotor and a hexrotor.
 
 1. In another terminal, you can take a look at the ROS2 topics available
 
-    ```
+    ```sh
     ros2 topic list
     ```
 
@@ -92,7 +92,7 @@ There are two multirotor UAVs available: A quadrotor and a hexrotor.
 
 1. Make sure data are published, e.g. try echoing the IMU topic
 
-    ```
+    ```sh
     ros2 topic echo /quadrotor_1/imu/data
     ```
 
@@ -152,7 +152,7 @@ There are two multirotor UAVs available: A quadrotor and a hexrotor.
 
 1. Launch `rqt_image_view` to see the front (slot 0) camera stream from the UAV
 
-    ```
+    ```sh
     ros2 run rqt_image_view rqt_image_view
     ```
 
@@ -162,7 +162,7 @@ There are two multirotor UAVs available: A quadrotor and a hexrotor.
 
 1. Launch `rviz` too see point cloud data from the rear (slot 1) RGBD camera
 
-    ```
+    ```sh
     ros2 run rviz2 rviz2
     ```
 
@@ -175,19 +175,19 @@ There are two multirotor UAVs available: A quadrotor and a hexrotor.
 
 1. Publish a twist command with linear +z velocity to make the UAV take off
 
-    ```
+    ```sh
     ros2 topic pub --once /quadrotor_1/cmd_vel geometry_msgs/msg/Twist '{linear: {x: 0.0,y: 0.0, z: 0.5}, angular: {x: 0.0, y: 0.0, z: 0.0}}'
     ```
 
 1. Publish zero velocity twist command to make the UAV hover in the air
 
-    ```
+    ```sh
     ros2 topic pub --once /quadrotor_1/cmd_vel geometry_msgs/msg/Twist '{linear: {x: 0.0,y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}'
     ```
 
 1. View the TF tree
 
-    ```
+    ```sh
     # this generates frames.pdf
     ros2 run tf2_tools view_frames
 
@@ -201,7 +201,7 @@ There are two multirotor UAVs available: A quadrotor and a hexrotor.
 
 1. In a separate terminal, spawn a USV
 
-    ```
+    ```sh
     # remember to source the setup.bash
     source install/setup.bash
 
@@ -211,14 +211,15 @@ There are two multirotor UAVs available: A quadrotor and a hexrotor.
     ![simple_demo](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_usv.png)
 
 1. To move the propeller
-    ```
+
+    ```sh
     ros2 topic pub --once /usv/left/thrust/cmd_thrust std_msgs/msg/Float64 'data: 15'
     ros2 topic pub --once /usv/right/thrust/cmd_thrust std_msgs/msg/Float64 'data: 15'
     ```
 
 1. To rotate the thruster
 
-    ```
+    ```sh
     ros2 topic pub --once /usv/left/thrust/joint/cmd_pos std_msgs/msg/Float64 'data: -1'
     ros2 topic pub --once /usv/right/thrust/joint/cmd_pos std_msgs/msg/Float64 'data: 1'
     ```
