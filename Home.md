@@ -9,7 +9,7 @@ Here are some resources to help you get started using the MBZIRC Simulator:
 * [Running the coast environment](https://github.com/osrf/mbzirc/wiki/Running-the-coast-environment) 
 
 ## APIs
-* [Competition API](https://github.com/osrf/mbzirc/wiki/Competition-APIs)
+* [Competition APIs](https://github.com/osrf/mbzirc/wiki/Competition-APIs)
 * [Robot actuator and sensor APIs](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs)
 
 ## Configurations
