@@ -14,7 +14,7 @@
     * A: These are safe to ignore.
 
 1. **My simulator loads outdated 3D models of vessels / items / environment objects.**
-    * A: The simulator keeps a cache of 3d assets and model description on local disk downloaded from [Fuel](https://app.ignitionrobotics.org/OpenRobotics/fuel/collections/mbzirc). When upgrading to a new release version, it is recommended that you clear your Fuel cache:
+    * A: The simulator keeps a cache of 3d assets and model description downloaded from [Fuel](https://app.ignitionrobotics.org/OpenRobotics/fuel/collections/mbzirc) on local disk. Try clearing your Fuel cache to force the simulator to download new versions of the MBZIRC 3D models:
 
         ```sh
         rm -r ~/.ignition/fuel/fuel.ignitionrobotics.org/openrobotics/models
