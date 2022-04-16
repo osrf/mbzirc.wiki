@@ -11,7 +11,7 @@ This tutorial shows basic instructions on how to launch a simulation world, spaw
     source install/setup.bash
     ```
 
-1. Launch simple demo world. The first time a world is launched, the simulator will download 3D models from the [mbzirc collection on Fuel](https://app.ignitionrobotics.org/OpenRobotics/fuel/collections/mbzirc). Make sure you have internet access.
+1. Launch simple demo world. The first time a world is launched, the simulator will download 3D models from the [mbzirc collection on Fuel](https://app.ignitionrobotics.org/OpenRobotics/fuel/collections/mbzirc) so make sure you have internet access. The downloaded resources are stored as a local cache directory: `<HOME>/.ignition/fuel/fuel.ignitionrobotics.org/openrobotics/models`
 
     ```
     ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r simple_demo.sdf"
