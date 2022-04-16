@@ -34,12 +34,34 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
     ros2 topic pub --once /usv/arm/joint/roll/cmd_pos std_msgs/msg/Float64 'data: 0.5'
     ros2 topic pub --once /usv/arm/joint/pitch/cmd_pos std_msgs/msg/Float64 'data: 0.5'
     ros2 topic pub --once /usv/arm/joint/wrist/cmd_pos std_msgs/msg/Float64 'data: 0.5'
+
     # gripper
     ros2 topic pub --once /usv/arm/gripper/joint/finger_left/cmd_pos std_msgs/msg/Float64 'data: 0.5'
     ros2 topic pub --once /usv/arm/gripper/joint/finger_right/cmd_pos std_msgs/msg/Float64 'data: 0.5'
     ```
 
     The arm and gripper are joint position controllers. See the [Manipulator](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#manipulator) section in the [Robots and sensor APIs](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs) page for a list of APIs.
+
+1. You can access the arm and gripper joint states to get feedback.
+
+    ```
+    # arm joint states
+    ros2 topic echo /usv/arm/joint_states
+
+    # gripper joint states
+    ros2 topic echo /usv/arm/gripper/joint_states
+    ```
+
+1. The arm wrist also has a force-torque sensor that lets you get force and torque feedback. If you're using the Oberon7 finger gripper, there is also a force-torque sensor on each finger.
+
+    ```
+    # arm wrist force and torque feedback
+    ros2 topic echo /usv/arm/wrist/joint/wrench
+
+    # gripper finger force and torque feedback
+    ros2 topic /usv/arm/gripper/joint/finger_right/wrench
+    ros2 topic /usv/arm/gripper/joint/finger_left/wrench
+    ```
 
 1. The arm comes with a camera mounted on its wrist facing the gripper. You can see images using `rqt_image_view`
 
