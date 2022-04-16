@@ -1,5 +1,21 @@
 ## Release Notes:
 
+### 2022-04-15
+* Added Oberon7 manipulator
+* Added Oberon7 gripper and suction gripper
+* Added 4 sensor slots to USV
+* Enabled multicopter UAVs to have grippers attached
+* Added start gate and dock to the coast environment
+* Added API for fixed wing UAV to take-off from runway in start gate
+* Integrated RF based inter-robot communication model
+* Added support for vessel identification over video stream
+* Extended game logic plugin to validate targets in video stream
+* Implemented time penalties for target retrieval failure
+* Added fog in simple demo and coast environments - need to be manually triggered
+* Provided scripts for configuring wave and wind parameters based on historic weather data
+* Added kill switch trigger for out-of-bounds robots
+* Tagged `v3`
+
 ### 2022-02-25
 * Added Coast environment that features wave model, wind effect, and 7 trajectory following vessels
 * Replaced simple demo world water plane with waves
