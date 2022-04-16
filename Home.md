@@ -4,7 +4,7 @@
 
 Here are some resources to help you get started using the MBZIRC Simulator:
 
-## Running the simulation environment:
+## Running the simulation environment
 * [Running the simple demo environment](https://github.com/osrf/mbzirc/wiki/Running-the-Demo) 
 * [Running the coast environment](https://github.com/osrf/mbzirc/wiki/Running-the-coast-environment) 
 
