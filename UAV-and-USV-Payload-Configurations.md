@@ -87,7 +87,7 @@ ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo mode
 
 ### Visualizing sensor slot locations
 
-The base platform of the USV model can be found in the [`mbzirc_ign/models/mbzirc_usv_base`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models) directory. There is a `model.sdf` file containing the description of the USV. Find and uncomment the `debug_link` links then re-install the workspace. Launch the simulation again to see green box visuals showing the location of the sensors:
+The base platform of the USV model can be found in the [`mbzirc_ign/models/mbzirc_usv_base`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/mbzirc_usv_base) directory. There is a `model.sdf` file containing the description of the USV. Find and uncomment the `debug_link` links then re-install the workspace. Launch the simulation again to see green box visuals showing the location of the sensors:
 
 ![usv_sensor_slots](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/usv_sensor_slots.png)
 
