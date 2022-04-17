@@ -20,7 +20,7 @@ This should spawn a fixed-wing UAV on the runway.
 ### Take-Off
 The built-in controller has a service for you to get the plane to take off. To call it call the following ROS service:
 ```
-ros2 service call /zephyr/cmd/tol mavros_msgs/CommandTOL "{min_pitch: 0.2, yaw: 0.0, attitude: 0.0, longitude: 0.0, altitude: 40.0}"
+ros2 service call /zephyr/cmd/tol mavros_msgs/CommandTOL "{min_pitch: 0.2, altitude: 40.0}"
 ```
 The controller uses the `mavros_msgs/CommandTOL` interface, however note that only `min_pitch` and `altitude` are controlled. The latitude, longitude and yaw fields are ignored. This is due to the GPS-denied nature of the competition and the fact that yaw and roll are coupled in the current model.
 
