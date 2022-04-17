@@ -25,7 +25,7 @@
 
 1. **The system does not shutdown properly and there are some processes running after shutdown / crash.**
 
-    * A: This is a known issue. Please make sure all processes are killed / terminated before launching another simulation run. Here are some example commands to forcefully kill any leftover processes. Note: only run them only if you know what these commands do:
+    * A: This is a known issue. Please make sure all processes are killed / terminated before launching another simulation run. Here are some example commands to forcefully kill any leftover processes. Note: run them only if you know what these commands do:
 
         ```sh
         # kill proceses launched by the simulator
