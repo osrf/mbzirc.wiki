@@ -52,9 +52,9 @@ To specify the flight time, pass a `flightTime` argument when spawning the UAV:
 ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=mbzirc_quadrotor type:=uav flightTime:=5
 ```
 
-# Configuring USV Platform Payloads (New, to be released in v3)
+# Configuring USV Platform Payloads
 
-Each UAV platfrom (quadrotor and hexrotor) has eight available payload slots as follows:
+The USV platform four available payload slots as follows:
 
 1. `slot0`: front
 2. `slot1`: rear
