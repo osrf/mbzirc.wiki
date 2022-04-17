@@ -21,7 +21,7 @@
         ```
 
 1. **I get different vehicle behavior or see different camera sensor data from what's described in the tutorials**
-    * A: If you are building from source, make sure you you are using the latest mzbirc release branch. Check that the Ignition libraries and `ros_ign` package is up-to-date if building from source. Try clearing your Fuel cache (see above). You can also compare the behavior with the one from the latest released Docker image. If problem persists, please ticket an issue using the issue tracker.
+    * A: If you are building from source, make sure you you are using the latest release branch, `v[N]`, where `N` is the release version. Check that the Ignition libraries and `ros_ign` package is up-to-date if building from source. Try clearing your Fuel cache (see above). You can also compare the behavior with the one from the latest released Docker image. If problem persists, please ticket an issue using the issue tracker.
 
 1. **The system does not shutdown properly and there are some processes running after shutdown / crash.**
 
