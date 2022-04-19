@@ -11,7 +11,7 @@
     [ign gazebo-1] [GUI] [Err] [Model.hh:73] Unable to unserialize sdf::Model    
     ```
 
-    * A: These are safe to ignore.
+    * A: These are safe to ignore as they do not affect mbzirc simulation. Details are captured in this [issue](https://github.com/ignitionrobotics/ign-gazebo/issues/1071).
 
 1. **My simulator loads outdated 3D models of vessels / items / environment objects.**
     * A: The simulator keeps a cache of 3d assets and model description downloaded from [Fuel](https://app.ignitionrobotics.org/OpenRobotics/fuel/collections/mbzirc) on local disk. Try clearing your Fuel cache to force the simulator to download new versions of the MBZIRC 3D models:
