@@ -1,6 +1,3 @@
-**This is work in progress and is subject to change in the next releases. Please do not use the information provided in the simulation environment until unless officially announced by the organizers of MBZIRC**
-
-
 The Mohamed Bin Zayed International Robotics Challenge (MBZIRC), organised by ASPIRE (www.aspireuae.ae), will be held in the UAE capital, Abu Dhabi, in 2023, where tech innovators will participate to accelerate innovation in marine safety and security solutions to take home more than US$3 million in prize money. The current episode, MBZIRC Maritime Grand Challenge, is focused on maritime safety and security.
 
 The Challenge is open to international universities, research institutions, companies and individual innovators from all over the world. It will involve a heterogeneous collaboration among unmanned aerial vehicles and unmanned surface vehicles, to perform complex navigation and manipulation tasks in a GNSS-denied environment.
