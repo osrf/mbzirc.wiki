@@ -4,6 +4,7 @@ The Challenge is open to international universities, research institutions, comp
 
 For detailed information about the MBZIRC Maritime Grand Challenge, visit www.mbzirc.com.
 
+This simulator will be enhanced with additional features throughout the simulation phase of the MBZIRC Maritime Grand Challenge.
 
 # Get started
 
