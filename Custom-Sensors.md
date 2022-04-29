@@ -21,7 +21,7 @@ For any new sensor models to be included in the MBZIRC simulator, you will need 
 1. First we added a [point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar) directory to [mbzirc_ign/customization](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations).
 1. The [mbzirc_ign/customizations/CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/CMakeLists.txt) is updated to include our new `point_lidar` directory.
 1. A [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/CMakeLists.txt) is added in the new `point_lidar` directory to let the simulator know what files to install
-1. The actual model description files need to be placed in the [mbzirc_ign/customizations/point_lidar/models/sensors](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors) subdirectory. Note: the `models/sensors` directory structure is necessary as the simulator will look into this path for sensors. In our example, we call the model [mbzirc_point_lidar].(https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors/mbzirc_point_lidar)
+1. The actual model description files need to be placed in the [mbzirc_ign/customizations/point_lidar/models/sensors](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors) subdirectory. Note: the `models/sensors` directory structure is necessary as the simulator will look into this path for sensors. In our example, we call the model [mbzirc_point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors/mbzirc_point_lidar)
 1. There are files in the model description directory:
     * [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors/mbzirc_point_lidar/model.sdf): Model description in SDF format.
     * [model.config](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors/mbzirc_point_lidar/model.config): Meta information about the model in XML format.
@@ -184,7 +184,7 @@ The steps are as follows:
     * The Ignition topic is passed in using a ROS parameter. We will specify this parameter in our launch file.
     * The ROS topic is hardcoded to `radar/scan`. We will remap this topic in our launch file.
 
-1. A [mbzirc_ros/customizations/naive_radar/CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ros/customizations/naive_radar/CMakeLists.txt) is added to build the bridge executable.
+1. A [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ros/customizations/naive_radar/CMakeLists.txt) is added to build the bridge executable.
 
 1. Finally, the launch file needs to be updated so that this custom sensor bridge node is launched when a robot with the custom sensor is spawned into the world. To do this, we update [mbzirc_ign/src/mbzirc_ign/model.py](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/src/mbzirc_ign/model.py) which is used by our launch file for spawning models. For any new custom bridges, here are the steps:
     1. Navigate to the `custom_payload()` function in `model.py`.
