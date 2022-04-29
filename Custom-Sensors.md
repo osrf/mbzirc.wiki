@@ -2,9 +2,10 @@
 
 # Custom sensors
 
-This page provides documentation on two ways of supporting custom sensors in the MBZIRC simulator:
+This page provides documentation on a few ways of supporting custom sensors in the MBZIRC simulator:
 * [Customize sensor parameters](#cusomizing-sensor-parameters)
 * [Create a new custom sensor implementation](#creating-custom-sensor-implementation)
+* [Adapt existing sensor to simulate a custom one](#adapting-existing-sensor)
 
 ## Customizing sensor parameters
 
@@ -87,7 +88,6 @@ ros2 topic echo /quadrotor_1/slot3/scan
 The MBZIRC simulator provides two camera models: `mbzirc_hd_camera`, and `mbzirc_vga_camera`, both simulated using the `camera` sensor type. They can be found in the [mbzirc_ign/models/sensors](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors) directory. The description of the parameters can be found in the [sdformat specification page for a sensor element](http://sdformat.org/spec?ver=1.9&elem=sensor)
 
 The steps for customizing camera parameters are very similar to the steps for customizing lidar parameters. Follow the steps described in the single point lidar model example and change the camera parameters in your `model.sdf` to the values that match your custom camera sensor.  Common use cases include updating the camera Field-Of-View (`<horizontal_fov>`), resolution (<image><width> and `<image><height>`), and sensor range (`<clip><far>`) parameters. Note that configuration of the `<distortion>` parameters is not supported yet. After all the customizations are complete, build and install the colcon workspace for it to take effect. 
-
 
 ## Creating custom sensor implementation
 
@@ -205,3 +205,102 @@ ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-146
 # verify data are published to the ros2 topic
 ros2 topic echo /usv/slot0/radar/scan
 ```
+
+## Adapting existing sensor
+
+The previous section demonstrated how to create a custom sensor implementation from the ground up and gave an example of how you can implement a naive radar sensor model. However, before venturing into implementing a completely new sensor from the ground up, check to see if you are able to adapt an existing sensor model to generate data that is similar to those produced by your custom sensor. Another approach for creating a naive radar model would be to use a spinning lidar. For example: 
+
+1. Create a new planar (or 3d) lidar model with a `<min_angle>` and `<max_angle>` that matches the beam width of the radar.
+1. Set up the model in the `model.sdf` so that the sensor is on a separate link from the main body link and connect them using a `revolute` joint along the z axis. 
+1. Attach a `JointController` system to the model for rotating the sensor.
+1. Attach a `JointStatePublisher` system to publish joint angles of the revolute joint.
+
+Here's what the `model.sdf` looks like:
+
+<details><summary>model.sdf</summary>
+
+```xml
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="mbzirc_naive_spinning_radar">
+    <link name="base_link">
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>8.33e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>8.33e-06</iyy>
+          <iyz>0</iyz>
+          <izz>8.33e-06</izz>
+        </inertia>
+      </inertial>
+    </link>
+    <link name="sensor_link">
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>8.33e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>8.33e-06</iyy>
+          <iyz>0</iyz>
+          <izz>8.33e-06</izz>
+        </inertia>
+      </inertial>
+      <sensor name="lidar" type="gpu_ray">
+        <pose>0 0 0 1.57079 0 0</pose>
+        <update_rate>30</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>256</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.17</min_angle>
+              <max_angle>0.17</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>1</min>
+            <max>1000</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </link>
+    <joint name="sensor_joint" type="revolute">
+      <pose>0 0 0 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>sensor_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <!-- Joint Controller - velocity control -->
+    <plugin
+        filename="ignition-gazebo-joint-controller-system"
+        name="ignition::gazebo::systems::JointController">
+      <joint_name>sensor_joint</joint_name>
+      <!-- velocity in rad/sec -->
+      <initial_velocity>6.283185</initial_velocity>
+    </plugin>
+    <!-- Joint state publisher -->
+    <plugin
+        filename="libignition-gazebo-joint-state-publisher-system.so"
+        name="ignition::gazebo::systems::JointStatePublisher">
+      <joint_name>sensor_joint</joint_name>
+    </plugin>
+    <frame name="mount_point"/>
+  </model>
+</sdf>
+```
+</details>
+
+With this setup, you will now have a spinning lidar that outputs range data (by the lidar) and azimuth data (by the joint state). For any non-infinite range returns (lidar hits), you should also be able to compute its elevation by looking at the index of the lidar ray and and the angle increment size from the lidar scan message. You will then just need to bridge these data from Ignition to ROS following Step 3 shown in the [Creating custom sensor implementation](#creating-custom-sensor-implementation) section and publish a radar message to a ROS topic.
+
+
