@@ -1,4 +1,4 @@
-Customization tutorial template
+**This page is in a draft state**
 
 # Custom sensors
 
