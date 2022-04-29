@@ -1,23 +1,21 @@
 **This page is in a draft state**
 
-# Custom sensors
-
 This page provides documentation on 3 ways of integrating a custom sensor in the MBZIRC simulator:
 * [Customize sensor parameters](#customizing-sensor-parameters)
 * [Create a new custom sensor implementation](#creating-custom-sensor-implementation)
 * [Adapt existing sensor to simulate a custom one](#adapting-existing-sensor)
 
-## Customizing sensor parameters
+# Customizing sensor parameters
 
 The first method is to customize parameters of existing sensors. If your custom sensor operates in a similar manner to one of the existing sensors available in the MBZIRC simulator, we recommend choosing this approach as opposed to implementing an entirely new one. For example, if you have a Time-Of-Flight sensor, you can consider simulating this using a lidar sensor.
 
-### Customizing lidars
+## Customizing lidars
 
 The MBZIRC simulator provides 2 lidar models: 2D planar and 3D lidars. They can be found in the [mbzirc_ign/models/sensors](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors) directory. The two lidar models are simulated using the same sensor type called `gpu_ray` but with different parameters. You can take a look at the `model.sdf` file in one of the lidar models to see its parameters. The description of the parameters can be found in the [sdformat specification page for a sensor element](http://sdformat.org/spec?ver=1.9&elem=sensor)
 
 For any new sensor models to be included in the MBZIRC simulator, you will need to add the new model to the [mbzirc_ign/customization](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations) directory. We will illustrate the process of adding a new sensor with custom parameters using an example point lidar model:
 
-**Point Lidar Example**
+### Point Lidar Example
 
 1. First we added a [point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar) directory to [mbzirc_ign/customization](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations).
 1. The [mbzirc_ign/customizations/CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/CMakeLists.txt) is updated to include our new `point_lidar` directory.
@@ -68,7 +66,7 @@ For any new sensor models to be included in the MBZIRC simulator, you will need 
 1. We then update our launch file to let it know that `mbzirc_point_lidar` is a lidar sensor so it can bring up an Ignition to ROS bridge whenever a robot with this sensor is spawned into the world. Open [mbzirc_ign/src/mbzirc_ign/payload_bridges.py](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/src/mbzirc_ign/payload_bridges.py) and see that `mbzirc_point_lidar` is added in the `lidar_models()` function.
 
 
-**Testing the custom sensor model**
+### Testing the custom sensor model
 
 Launch simulation and test spawning a vehicle with a point lidar, e.g.
 
@@ -83,20 +81,20 @@ ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbz
 ros2 topic echo /quadrotor_1/slot3/scan
 ```
 
-### Customizing cameras
+## Customizing cameras
 
 The MBZIRC simulator provides two camera models: `mbzirc_hd_camera`, and `mbzirc_vga_camera`, both simulated using the `camera` sensor type. They can be found in the [mbzirc_ign/models/sensors](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors) directory. The description of the parameters can be found in the [sdformat specification page for a sensor element](http://sdformat.org/spec?ver=1.9&elem=sensor)
 
 The steps for customizing camera parameters are very similar to the steps for customizing lidar parameters. Follow the steps described in the single point lidar model example and change the camera parameters in your `model.sdf` to the values that match your custom camera sensor.  Common use cases include updating the camera Field-Of-View (`<horizontal_fov>`), resolution (<image><width> and `<image><height>`), and sensor range (`<clip><far>`) parameters. Note that configuration of the `<distortion>` parameters is not supported yet. After all the customizations are complete, build and install the colcon workspace for it to take effect. 
 
-## Creating custom sensor implementation
+# Creating custom sensor implementation
 
 The second method of creating a custom sensor device is to implement a new one from the ground up. There are 3 main steps:
 1. Implement the sensor
 2. Add a model description of the sensor
 3. Create an Ignition to ROS bridge for the sensor data
 
-### Example sensor system
+## Example sensor system
 
 We have created a Naive Radar system as an example to show the process of integrating a new custom sensor into the MBZIRC simulator. Note that this is a naive implementation of a radar model and serves as an example. It does not simulate radio wave propagation and interferences. There is also no spinning mechanism for the radar - the range and bearing output corresponds to a single point in time. No Doppler velocity or signal strength data are generated.
 
@@ -107,7 +105,7 @@ Here is the directory structure in `naive_radar`
 * `src` - Source files of the custom Naive Radar system
 * `models/sensors`: model description of the Naive Radar sensor
 
-**Step 1: Implement the sensor**
+### Step 1: Implement the sensor
 
 The first step involves creating a new System (plugin) for the base simulator Ignition Gazebo. The core of Ignition Gazebo is built on the Entity-Component-System (ECS) architecture. To have any custom code running on the simulator, you’ll need to write an Ignition Gazebo System, which gets compiled into a shared library and loaded by the simulator at run time. Within a System, you have access to ground truth data such as the pose of entities poses and other physics data that are necessary to simulate and generate sensor data. Note that Systems can be very powerful, therefore custom sensor implementation will need to be carefully audited before being accepted into the simulator. For more information on creating a System for Ignition Gazebo, see the Ignition Gazebo [tutorial](https://gazebosim.org/api/gazebo/2.10/createsystemplugins.html).
 
@@ -128,7 +126,7 @@ A couple of things to point out:
 
 Finally, we add a [mbzirc_ign/customizations/naive_radar/CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/CMakeLists.txt) with commands to build the sensor system and also install the model description files to be shown next in Step 2.
 
-**Step 2: Add a model description of the sensor**
+### Step 2: Add a model description of the sensor
 
 The process of adding a model description is similar what is done in the [Customizing lidars](#customizing-lidars) section. Each sensor needs to have a model description that must be placed in the `mbzirc_ign/customizations/<custom_sensor>/models/sensors` directory. In this example, we have a [mbzirc_naive_radar](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/models/sensors/mbzirc_naive_radar) model with the following files:
 * [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/models/sensors/mbzirc_naive_radar/model.sdf): Model description of the custom radar. This is where we attach the Naive Radar System to the model and specify its parameters:
@@ -162,7 +160,7 @@ The process of adding a model description is similar what is done in the [Custom
 
 * [model.config](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/models/sensors/mbzirc_naive_radar/model.config): Meta information about the model in XML format..
 
-**Step 3: Create an Ignition to ROS bridge for the sensor data**
+### Step 3: Create an Ignition to ROS bridge for the sensor data
 
 The last step is to add a bridge for the sensor data to be published to ROS topics. Recall that in our custom sensor implementation, we published data to Ignition topics instead of ROS topics. This is by design as we will only be allowing communication through Ignition between the simulator machine and the bridge container in the robot machine. Therefore we will need to republish messages from Ignition to ROS. 
 
@@ -191,7 +189,7 @@ The steps are as follows:
     1. Add a check for the name of the custom sensor model, i.e. the name of the directory of the custom sensor model placed in `mbzirc_ign/models/sensors/`, which in this example is `mbzirc_naive_radar`.
     1. Create and append a ROS node that runs the bridge executable. In this example, the executable is `naive_radar_bridge`. We also specify the Ignition topic published by the custom sensor system, and remap the ROS topic. If you are unsure what the Ignition topic name format is, you can print it out in your the custom sensor system. 
 
-**Testing the custom sensor model**
+### Testing the custom sensor model
 
 Launch simulation and test spawning a vehicle with a naive radar, e.g.
 
@@ -206,7 +204,7 @@ ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-146
 ros2 topic echo /usv/slot0/radar/scan
 ```
 
-## Adapting existing sensor
+# Adapting existing sensor
 
 The previous section demonstrated how to create a custom sensor implementation from the ground up and gave an example of how you can implement a naive radar sensor model. However, before venturing into implementing a completely new sensor from the ground up, check to see if you are able to adapt an existing sensor model to generate data that is similar to those produced by your custom sensor. Another approach for creating a naive radar model would be to use a spinning lidar. For example: 
 
@@ -301,6 +299,6 @@ Here's what the `model.sdf` looks like:
 ```
 </details>
 
-With this setup, you will now have a spinning lidar that outputs range data (by the lidar) and azimuth data (by the joint state). For any non-infinite range returns (lidar hits), you should also be able to compute its elevation by looking at the index of the lidar ray and and the angle increment size from the lidar scan message. You will then just need to bridge these data from Ignition to ROS following Step 3 shown in the [Creating custom sensor implementation](#creating-custom-sensor-implementation) section and publish a radar message to a ROS topic.
+With this setup, you will now have a spinning lidar that outputs range data (by the lidar) and azimuth data (by the joint state). For any non-infinite range returns (lidar hits), you should also be able to compute its elevation by looking at the index of the lidar ray and and the angle increment size from the lidar scan message. You will then just need to bridge these data from Ignition to ROS following [Step 3](#step-3-create-an-ignition-to-ros-bridge-for-the-sensor-data) in the [Creating custom sensor implementation section](#creating-custom-sensor-implementation-section) section and publish a radar message to a ROS topic.
 
 
