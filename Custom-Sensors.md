@@ -19,7 +19,10 @@ For any new sensor models to be included in the MBZIRC simulator, you will need 
 
 1. First we added a [point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar) directory to [mbzirc_ign/customization](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations).
 1. The [mbzirc_ign/customizations/CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/CMakeLists.txt) is updated to include our new `point_lidar` directory.
-1. A [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/CMakeLists.txt) is added in the new `point_lidar` directory to let the simulator know what files to install
+1. A [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/CMakeLists.txt) is added in the new `point_lidar` directory to let the simulator know what files to install.
+
+    *Note that the `install` calls are currently commented out for example sensor models.
+
 1. The actual model description files need to be placed in the [mbzirc_ign/customizations/point_lidar/models/sensors](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors) subdirectory. Note: the `models/sensors` directory structure is necessary as the simulator will look into this path for sensors. In our example, we call the model [mbzirc_point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors/mbzirc_point_lidar)
 1. There are files in the model description directory:
     * [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors/mbzirc_point_lidar/model.sdf): Model description in SDF format.
@@ -63,23 +66,31 @@ For any new sensor models to be included in the MBZIRC simulator, you will need 
 
 1. A [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/CMakeLists.txt) needs to be added with instructions to install the new sensor model description.
 
+    *Note that the `install` calls are currently commented out for example sensor models.
+
 1. We then update our launch file to let it know that `mbzirc_point_lidar` is a lidar sensor so it can bring up an Ignition to ROS bridge whenever a robot with this sensor is spawned into the world. Open [mbzirc_ign/src/mbzirc_ign/payload_bridges.py](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/src/mbzirc_ign/payload_bridges.py) and see that `mbzirc_point_lidar` is added in the `lidar_models()` function.
 
 
 ### Testing the custom sensor model
 
-Launch simulation and test spawning a vehicle with a point lidar, e.g.
+1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/CMakeLists.txt) and rebuild your workspace.
 
-```sh
-# launch coast world
-ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
+    ```sh
+    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros
+    ```
 
-# spawn a quadrotor with a point lidar in slot3 (downward looking sensor)
-ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_quadrotor x:=-1500 y:=2 z:=4.3 R:=0 P:=0 Y:=0 slot3:=mbzirc_point_lidar
+1. Launch simulation and test spawning a vehicle with a point lidar, e.g.
 
-# verify data are published to the ros2 topic
-ros2 topic echo /quadrotor_1/slot3/scan
-```
+    ```sh
+    # launch coast world
+    ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
+
+    # spawn a quadrotor with a point lidar in slot3 (downward looking sensor)
+    ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=coast model:=mbzirc_quadrotor x:=-1500 y:=2 z:=4.3 R:=0 P:=0 Y:=0 slot3:=mbzirc_point_lidar
+
+    # verify data are published to the ros2 topic
+    ros2 topic echo /quadrotor_1/slot3/scan
+    ```
 
 ## Customizing cameras
 
@@ -191,18 +202,24 @@ The steps are as follows:
 
 ### Testing the custom sensor model
 
-Launch simulation and test spawning a vehicle with a naive radar, e.g.
+1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/CMakeLists.txt) and rebuild your workspace.
 
-```sh
-# launch coast world
-ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
+    ```sh
+    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros
+    ```
 
-# spawn the USV with a naive radar in slot0
-ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0 slot0:=mbzirc_naive_radar
+1. Launch simulation and test spawning a vehicle with a naive radar, e.g.
 
-# verify data are published to the ros2 topic
-ros2 topic echo /usv/slot0/radar/scan
-```
+    ```sh
+    # launch coast world
+    ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
+
+    # spawn the USV with a naive radar in slot0
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0 slot0:=mbzirc_naive_radar
+
+    # verify data are published to the ros2 topic
+    ros2 topic echo /usv/slot0/radar/scan
+    ```
 
 # Adapting existing sensor
 
@@ -213,92 +230,29 @@ The previous section demonstrated how to create a custom sensor implementation f
 1. Attach a `JointController` system to the model for rotating the sensor.
 1. Attach a `JointStatePublisher` system to publish joint angles of the revolute joint.
 
-Here's what the `model.sdf` looks like:
+Here is what the [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_spinning_radar/models/sensors/mbzirc_naive_spinning_radar/model.sdf) looks like.
 
-<details><summary>model.sdf</summary>
-
-```xml
-<?xml version="1.0"?>
-<sdf version="1.9">
-  <model name="mbzirc_naive_spinning_radar">
-    <link name="base_link">
-      <inertial>
-        <mass>0.005</mass>
-        <inertia>
-          <ixx>8.33e-06</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>8.33e-06</iyy>
-          <iyz>0</iyz>
-          <izz>8.33e-06</izz>
-        </inertia>
-      </inertial>
-    </link>
-    <link name="sensor_link">
-      <inertial>
-        <mass>0.005</mass>
-        <inertia>
-          <ixx>8.33e-06</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>8.33e-06</iyy>
-          <iyz>0</iyz>
-          <izz>8.33e-06</izz>
-        </inertia>
-      </inertial>
-      <sensor name="lidar" type="gpu_ray">
-        <pose>0 0 0 1.57079 0 0</pose>
-        <update_rate>30</update_rate>
-        <lidar>
-          <scan>
-            <horizontal>
-              <samples>256</samples>
-              <resolution>1</resolution>
-              <min_angle>-0.17</min_angle>
-              <max_angle>0.17</max_angle>
-            </horizontal>
-          </scan>
-          <range>
-            <min>1</min>
-            <max>1000</max>
-            <resolution>0.01</resolution>
-          </range>
-          <noise>
-            <type>gaussian</type>
-            <mean>0</mean>
-            <stddev>0.01</stddev>
-          </noise>
-        </lidar>
-      </sensor>
-    </link>
-    <joint name="sensor_joint" type="revolute">
-      <pose>0 0 0 0 0 0</pose>
-      <parent>base_link</parent>
-      <child>sensor_link</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-      </axis>
-    </joint>
-    <!-- Joint Controller - velocity control -->
-    <plugin
-        filename="ignition-gazebo-joint-controller-system"
-        name="ignition::gazebo::systems::JointController">
-      <joint_name>sensor_joint</joint_name>
-      <!-- velocity in rad/sec -->
-      <initial_velocity>6.283185</initial_velocity>
-    </plugin>
-    <!-- Joint state publisher -->
-    <plugin
-        filename="libignition-gazebo-joint-state-publisher-system.so"
-        name="ignition::gazebo::systems::JointStatePublisher">
-      <joint_name>sensor_joint</joint_name>
-    </plugin>
-    <frame name="mount_point"/>
-  </model>
-</sdf>
-```
-</details>
 
 With this setup, you will now have a spinning lidar that outputs range data (by the lidar) and azimuth data (by the joint state). For any non-infinite range returns (lidar hits), you should also be able to compute its elevation by looking at the index of the lidar ray and and the angle increment size from the lidar scan message. You will then just need to bridge these data from Ignition to ROS following [Step 3](#step-3-create-an-ignition-to-ros-bridge-for-the-sensor-data) in the [Creating custom sensor implementation section](#creating-custom-sensor-implementation-section) section and publish a radar message to a ROS topic.
 
+### Testing the custom sensor model
+
+1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_spinning_radar/CMakeLists.txt) and rebuild your workspace.
+
+    ```sh
+    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros
+    ```
+
+1. Launch simulation and test spawning a vehicle with a naive spinning radar, e.g.
+
+    ```sh
+    # launch coast world
+    ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
+
+    # spawn the USV with a naive radar in slot0
+    ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0 slot0:=mbzirc_naive_spinning_radar
+
+    # verify data are published to the ros2 topic
+    ros2 topic echo /usv/slot0/radar/scan
+    ```
 
