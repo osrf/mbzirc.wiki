@@ -76,7 +76,7 @@ For any new sensor models to be included in the MBZIRC simulator, you will need 
 1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/CMakeLists.txt) and rebuild your workspace.
 
     ```sh
-    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros
+    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros --cmake-clean-cache
     ```
 
 1. Launch simulation and test spawning a vehicle with a point lidar, e.g.
@@ -91,6 +91,9 @@ For any new sensor models to be included in the MBZIRC simulator, you will need 
     # verify data are published to the ros2 topic
     ros2 topic echo /quadrotor_1/slot3/scan
     ```
+
+    Here is a screenshot of the simulator with point lidar sensor data visualization:
+    ![point_lidar](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_point_lidar.png)
 
 ## Customizing cameras
 
@@ -240,7 +243,7 @@ With this setup, you will now have a spinning lidar that outputs range data (by 
 1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_spinning_radar/CMakeLists.txt) and rebuild your workspace.
 
     ```sh
-    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros
+    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros --cmake-clean-cache
     ```
 
 1. Launch simulation and test spawning a vehicle with a naive spinning radar, e.g.
@@ -256,3 +259,5 @@ With this setup, you will now have a spinning lidar that outputs range data (by 
     ros2 topic echo /usv/slot0/radar/scan
     ```
 
+    Here is a screenshot of the simulator with naive spinning radar data visualization:
+    ![naive_spinning_radar](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_naive_spinning_radar.png)
