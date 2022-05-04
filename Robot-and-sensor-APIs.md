@@ -101,7 +101,7 @@ Additional perception sensors can be mounted on a number of slots on the UAV and
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
-| Planar Lidar    | `/<ROBOT_NAME>/<SLOT>/front_scan`                    | [sensor_msgs/msg/LaserScan](https://docs.ros2.org/galactic/api/sensor_msgs/msg/LaserScan.html)     |
+| Planar Lidar    | `/<ROBOT_NAME>/<SLOT>/scan`                    | [sensor_msgs/msg/LaserScan](https://docs.ros2.org/galactic/api/sensor_msgs/msg/LaserScan.html)     |
 | 3D Lidar        | `/<ROBOT_NAME>/<SLOT>/points`                        | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)   |
 | 2D camera       | `/<ROBOT_NAME>/<SLOT>/image_raw`               | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
 |                 | `/<ROBOT_NAME>/<SLOT>/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
