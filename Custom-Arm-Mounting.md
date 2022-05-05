@@ -39,5 +39,4 @@ Note that the parameter `arm_slot` should match the name of an existing arm slot
 
 ## Upstream your new arm mounting slot
 
-If your team is allowed to permanently create a new arm mounting slot, feel free to create a pull request including your changes in 
- `mbzirc_ign/models/mbzirc_usv_base/model.sdf` containing the new arm slot. We'll review it and merge it after checking the arm slot pose.
+Any new arm mounting slots added will involve updating the `mbzirc_ign/models/mbzirc_usv_base/model.sdf` file. These changes will need to be reviewed and audited before being accepted into the MBZIRC simulator.
