@@ -39,4 +39,4 @@ Note that the parameter `arm_slot` should match the name of an existing arm slot
 
 ## Upstream your new arm mounting slot
 
-Any new arm mounting slots added will involve updating the `mbzirc_ign/models/mbzirc_usv_base/model.sdf` file. These changes will need to be reviewed and audited before being accepted into the MBZIRC simulator.
+Any new arm mounting slots added will involve updating the `mbzirc_ign/models/mbzirc_usv_base/model.sdf` file. These changes will need to be reviewed first before being accepted into the MBZIRC simulator.
