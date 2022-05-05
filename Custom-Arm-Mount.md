@@ -1,5 +1,3 @@
-**This page is in a draft state**
-
 This page provides documentation on how to create a custom mounting mechanism to attach the robot arm to the USV.
 
 # Create a new mounting slot
