@@ -35,7 +35,7 @@ Here is a screenshot of the simulator with the arm attached to the new mounting 
 ![custom_arm_slot](https://user-images.githubusercontent.com/1440739/166945284-09d1f294-27ce-46ce-a03e-61fe42f36524.png)
 
 
-Note that the parameter `arm_slot` should match the name of an existing arm slot. If this parameter is not present, it defaults to `arm_slot_0`.
+Note that the parameter `arm_slot` should match the index of an existing arm slot. If this parameter is not present, it defaults to `0`.
 
 ## Upstream your new arm mounting slot
 
