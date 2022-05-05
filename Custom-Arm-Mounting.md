@@ -22,16 +22,18 @@ Open `mbzirc_ign/models/mbzirc_usv_base/model.sdf` and add your new mounting slo
 
 Launch simulation and test spawning a USV with an arm attached to `arm_slot_1`.
 
-    ```sh
+```sh
     # launch coast world
     ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
 
     # spawn the USV with an arm attached to `arm_slot_1`
     ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0 arm:=mbzirc_oberon7_arm gripper:=mbzirc_oberon7_gripper arm_slot:=1
-    ```
+```
 
-    Here is a screenshot of the simulator with the arm attached to the new mounting slot:
-    ![custom_arm_slot](https://user-images.githubusercontent.com/1440739/166944079-1af812e5-9be5-42b4-8e29-246e5158f010.png)
+Here is a screenshot of the simulator with the arm attached to the new mounting slot:
+    
+![custom_arm_slot](https://user-images.githubusercontent.com/1440739/166945284-09d1f294-27ce-46ce-a03e-61fe42f36524.png)
+
 
 Note that the parameter `arm_slot` should match the name of an existing arm slot. If this parameter is not present, it defaults to `arm_slot_0`.
 
