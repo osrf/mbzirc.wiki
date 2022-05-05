@@ -24,7 +24,7 @@ For any new sensor models to be included in the MBZIRC simulator, you will need 
 
 1. The actual model description files need to be placed in the [mbzirc_custom/mbzirc_point_lidar/models/sensors](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_custom/mbzirc_point_lidar/models/sensors) subdirectory. 
 
-    * Note: the `models/sensors` directory structure is necessary as the simulator will look into this path for sensors. In our example, model is [mbzirc_point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_custom/mbzirc_point_lidar/models/sensors/mbzirc_point_lidar), which is the same as the package name.
+    * Note: the `models/sensors` directory structure is necessary as the simulator will look into this path for sensors. In our example, the model name is [mbzirc_point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_custom/mbzirc_point_lidar/models/sensors/mbzirc_point_lidar) which is the same as the package name.
 
 1. There are files in the model description directory:
     * [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_point_lidar/models/sensors/mbzirc_point_lidar/model.sdf): Model description in SDF format.
@@ -116,7 +116,7 @@ Custom sensor implementations should live in a new package in the [mbzirc_custom
 
 Here is the directory structure in `mbzirc_naive_radar`
 
-* `src` - Source files of the custom Naive Radar system
+* `src`: Source files of the custom Naive Radar system
 * `models/sensors`: model description of the Naive Radar sensor
 * `launch`: a launch file for spawning the IGN to ROS bridge process
 
@@ -140,7 +140,7 @@ A couple of things to point out:
 *  Ignition does not have a radar message type. So we are using a `Ignition::msgs::Float_V ` message type as a workaround, which packs the range, azimuth, and elevation data into a float array
 * The Ignition topic is auto generated based on the model’s scoped name. This is so that we can have a unique topic name for each sensor.
 
-Finally, we need a [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/CMakeLists.txt) with commands to build the sensor system. You will also notice that the `CMakelists.txt` also have commands to  install the model description files to be shown next in Step 2, and build and install the bridge in Step 3.
+Finally, we need a [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/CMakeLists.txt) with commands to build the sensor system. You will notice that the `CMakelists.txt` also has commands to install model description files to be shown next in Step 2, and build and install a bridge executable in Step 3.
 
 ### Step 2: Add a model description of the sensor
 
@@ -182,7 +182,7 @@ The last step is to add a bridge for the sensor data to be published to ROS topi
 
 One difference with the steps shown in the [Customizing lidars](#customizing-lidars) section is that our example radar implementation publishes messages of a type that is not supported by `ros_ign_bridge`, see a list of supported types [here](https://github.com/ignitionrobotics/ros_ign/tree/galactic/ros_ign_bridge). So we will create a custom bridge process to do the conversion.
 
-1. The custom sensor bridge is implemented in [mbzirc_custom/mbzirc_naive_radar/src/naive_radar_bridge.cc](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/src/naive_radar_bridge.cc). It is a ROS node that gets launched whenever a robot is spawned into the simulation. Its main tasks are the following:
+1. The custom sensor bridge is implemented in [naive_radar_bridge.cc](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/src/naive_radar_bridge.cc). It is a ROS node that gets launched whenever a robot is spawned into the simulation. Its main tasks are the following:
     * Periodically checks for ROS subscribers, and if found, subscribe to the Ignition topic.
     * Converts the Ignition message to ROS message on callback.
     * Publishes the ROS message to ROS topic.
@@ -229,7 +229,7 @@ The previous section demonstrated how to create a custom sensor implementation f
 Here is what the [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_spinning_radar/models/sensors/mbzirc_naive_spinning_radar/model.sdf) looks like.
 
 
-With this setup, you will now have a spinning lidar that outputs range data (by the lidar) and azimuth data (by the joint state). For any non-infinite range returns (lidar hits), you should also be able to compute its elevation by looking at the index of the lidar ray and and the angle increment size from the lidar scan message. You will then just need to bridge these data from Ignition to ROS following [Step 3](#step-3-create-an-ignition-to-ros-bridge-for-the-sensor-data) in the [Creating custom sensor implementation section](#creating-custom-sensor-implementation-section) section and publish a radar message to a ROS topic.
+With this setup, you will now have a spinning lidar that outputs range data (by the lidar) and azimuth data (by the joint state). For any non-infinite range returns (lidar hits), you should also be able to compute its elevation by looking at the index of the lidar ray and and the angle increment size from the lidar scan message. You will then just need to bridge these data from Ignition to ROS following [Step 3](#step-3-create-an-ignition-to-ros-bridge-for-the-sensor-data) in the [Creating custom sensor implementation section](#creating-custom-sensor-implementation-section) section and publish a radar message to a ROS topic. **This example does not include a custom bridge process.** 
 
 ### Testing the custom sensor model
 
@@ -249,9 +249,6 @@ With this setup, you will now have a spinning lidar that outputs range data (by 
 
     # spawn the USV with a naive radar in slot0
     ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0 slot0:=mbzirc_naive_spinning_radar
-
-    # verify data are published to the ros2 topic
-    ros2 topic echo /usv/slot0/radar/scan
     ```
 
     Here is a screenshot of the simulator with naive spinning radar data visualization:
