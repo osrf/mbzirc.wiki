@@ -13,20 +13,22 @@ The first method is to customize parameters of existing sensors. If your custom 
 
 The MBZIRC simulator provides 2 lidar models: 2D planar and 3D lidars. They can be found in the [mbzirc_ign/models/sensors](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors) directory. The two lidar models are simulated using the same sensor type called `gpu_ray` but with different parameters. You can take a look at the `model.sdf` file in one of the lidar models to see its parameters. The description of the parameters can be found in the [sdformat specification page for a sensor element](http://sdformat.org/spec?ver=1.9&elem=sensor)
 
-For any new sensor models to be included in the MBZIRC simulator, you will need to add the new model to the [mbzirc_ign/customization](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations) directory. We will illustrate the process of adding a new sensor with custom parameters using an example point lidar model:
+For any new sensor models to be included in the MBZIRC simulator, you will need to add a new package with the model to the [mbzirc_custom](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom) directory. We will illustrate the process of adding a new sensor with custom parameters using an example point lidar model:
 
 ### Point Lidar Example
 
-1. First we added a [point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar) directory to [mbzirc_ign/customization](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations).
-1. The [mbzirc_ign/customizations/CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/CMakeLists.txt) is updated to include our new `point_lidar` directory.
-1. A [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/CMakeLists.txt) is added in the new `point_lidar` directory to let the simulator know what files to install.
+1. First, we have a [mzbzirc_point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_custom/mbzirc_point_lidar) package in the [mbzirc_custom](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom) directory.
+1. The [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_point_lidar/CMakeLists.txt) has a command to install the model in this package.
 
-    *Note that the `install` calls are currently commented out for example sensor models.
+    * Note that the `install` calls are currently commented out for example sensor models.
 
-1. The actual model description files need to be placed in the [mbzirc_ign/customizations/point_lidar/models/sensors](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors) subdirectory. Note: the `models/sensors` directory structure is necessary as the simulator will look into this path for sensors. In our example, we call the model [mbzirc_point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors/mbzirc_point_lidar)
+1. The actual model description files need to be placed in the [mbzirc_custom/mbzirc_point_lidar/models/sensors](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_custom/mbzirc_point_lidar/models/sensors) subdirectory. 
+
+    * Note: the `models/sensors` directory structure is necessary as the simulator will look into this path for sensors. In our example, model is [mbzirc_point_lidar](https://github.com/osrf/mbzirc/tree/example_sensor/mbzirc_custom/mbzirc_point_lidar/models/sensors/mbzirc_point_lidar), which is the same as the package name.
+
 1. There are files in the model description directory:
-    * [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors/mbzirc_point_lidar/model.sdf): Model description in SDF format.
-    * [model.config](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/models/sensors/mbzirc_point_lidar/model.config): Meta information about the model in XML format.
+    * [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_point_lidar/models/sensors/mbzirc_point_lidar/model.sdf): Model description in SDF format.
+    * [model.config](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_point_lidar/models/sensors/mbzirc_point_lidar/model.config): Meta information about the model in XML format.
 
     You can copy these model description files from either [mbzirc_planar_lidar](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors/mbzirc_planar_lidar) or [mbzirc_3d_lidar](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors/mbzirc_3d_lidar). Make sure to update the fields in `model.confg` and customize the sensor parameters in `model.sdf`.
 
@@ -64,20 +66,18 @@ For any new sensor models to be included in the MBZIRC simulator, you will need 
     * The max range distance is updated to 40m
     * The update rate is set to 20Hz
 
-1. A [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/CMakeLists.txt) needs to be added with instructions to install the new sensor model description.
-
-    *Note that the `install` calls are currently commented out for example sensor models.
-
-1. We then update our launch file to let it know that `mbzirc_point_lidar` is a lidar sensor so it can bring up an Ignition to ROS bridge whenever a robot with this sensor is spawned into the world. Open [mbzirc_ign/src/mbzirc_ign/payload_bridges.py](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/src/mbzirc_ign/payload_bridges.py) and see that `mbzirc_point_lidar` is added in the `lidar_models()` function.
-
+1. The last step is to bridge the lidar data from Ignition to ROS. Because the simulator's launch script does not know our custom sensor package is a lidar model, it does not know how to bridge the data generated. Therefore, we will need to provide it with a custom launch file for bridging the lidar scan and point cloud data. The simulator will look for a `launch/bridge.launch.py` file in all custom sensor packages, and if it exists, the launch file will be invoked as part of the process for spawning a robot into simulation. In our example, we have a [launch/bridge.launch.py](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_point_lidar/launch/bridge.launch.py) file for bringing up the lidar bridge node process.
+    * In the `bridge.launch.py` file, you will notice that it uses a few convenient functions from the `mbzirc_ign` python module for creating a node with the lidar scan and point cloud bridges. You can find a list of supported bridge message types in [payload_bridges.py](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/src/mbzirc_ign/payload_bridges.py).
 
 ### Testing the custom sensor model
 
-1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/point_lidar/CMakeLists.txt) and rebuild your workspace.
+1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_point_lidar/CMakeLists.txt) and rebuild your workspace.
 
     ```sh
-    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros --cmake-clean-cache
+    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_point_lidar --cmake-clean-cache
     ```
+
+    * Note: If you are adding your own custom package, make sure to source your `<colcon_ws>/install/setup.bash` after the package is created so the workspace can pick up the new package.
 
 1. Launch simulation and test spawning a vehicle with a point lidar, e.g.
 
@@ -112,20 +112,22 @@ The second method of creating a custom sensor device is to implement a new one f
 
 We have created a Naive Radar system as an example to show the process of integrating a new custom sensor into the MBZIRC simulator. Note that this is a naive implementation of a radar model and serves as an example. It does not simulate radio wave propagation and interferences. There is also no spinning mechanism for the radar - the range and bearing output corresponds to a single point in time. No Doppler velocity or signal strength data are generated.
 
-Custom sensor implementations should be placed in the [mbzirc_ign/customization](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations) directory. In this example, we placed our files in the [naive_radar](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar) directory. Be sure to include your new sensor in the [mbzirc_ign/cusomization/CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/CMakeLists.txt).
+Custom sensor implementations should live in a new package in the [mbzirc_custom](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom) directory. In this example, our implementation is in the [mbzirc_naive_radar](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar) package.
 
-Here is the directory structure in `naive_radar`
+Here is the directory structure in `mbzirc_naive_radar`
 
 * `src` - Source files of the custom Naive Radar system
 * `models/sensors`: model description of the Naive Radar sensor
+* `launch`: a launch file for spawning the IGN to ROS bridge process
+
 
 ### Step 1: Implement the sensor
 
 The first step involves creating a new System (plugin) for the base simulator Ignition Gazebo. The core of Ignition Gazebo is built on the Entity-Component-System (ECS) architecture. To have any custom code running on the simulator, you’ll need to write an Ignition Gazebo System, which gets compiled into a shared library and loaded by the simulator at run time. Within a System, you have access to ground truth data such as the pose of entities poses and other physics data that are necessary to simulate and generate sensor data. Note that Systems can be very powerful, therefore custom sensor implementation will need to be carefully audited before being accepted into the simulator. For more information on creating a System for Ignition Gazebo, see the Ignition Gazebo [tutorial](https://gazebosim.org/api/gazebo/2.10/createsystemplugins.html).
 
-Let's take a look at the Naive Radar system implementation in [mbzirc_ign/customizations/naive_radar/src/NaiveRadar.cc](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/src/NaiveRadar.cc). Here are some of the key functions.
+Let's take a look at the Naive Radar system implementation in [mbzirc_custom/mbzirc_naive_radar/src/NaiveRadar.cc](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/src/NaiveRadar.cc). Here are some of the key functions.
 
-`Configure`: Parses parameters passed to it by the model description file. The parameters are defined in the [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/models/sensors/mbzirc_naive_radar/model.sdf) file which will be shown in Step 2.
+`Configure`: Parses parameters passed to it by the model description file. The parameters are defined in the [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/models/sensors/mbzirc_naive_radar/model.sdf) file which will be shown in Step 2.
 
 `PostUpdate`: This function does the majority of the work for generating radar data. It does the following:
 * Throttles the computation based on input `update_rate` parameter.
@@ -138,12 +140,12 @@ A couple of things to point out:
 *  Ignition does not have a radar message type. So we are using a `Ignition::msgs::Float_V ` message type as a workaround, which packs the range, azimuth, and elevation data into a float array
 * The Ignition topic is auto generated based on the model’s scoped name. This is so that we can have a unique topic name for each sensor.
 
-Finally, we add a [mbzirc_ign/customizations/naive_radar/CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/CMakeLists.txt) with commands to build the sensor system and also install the model description files to be shown next in Step 2.
+Finally, we need a [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/CMakeLists.txt) with commands to build the sensor system. You will also notice that the `CMakelists.txt` also have commands to  install the model description files to be shown next in Step 2, and build and install the bridge in Step 3.
 
 ### Step 2: Add a model description of the sensor
 
-The process of adding a model description is similar what is done in the [Customizing lidars](#customizing-lidars) section. Each sensor needs to have a model description that must be placed in the `mbzirc_ign/customizations/<custom_sensor>/models/sensors` directory. In this example, we have a [mbzirc_naive_radar](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/models/sensors/mbzirc_naive_radar) model with the following files:
-* [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/models/sensors/mbzirc_naive_radar/model.sdf): Model description of the custom radar. This is where we attach the Naive Radar System to the model and specify its parameters:
+The process of adding a model description is similar what is done in the [Customizing lidars](#customizing-lidars) section. Each sensor needs to have a model description that must be placed in the `mbzirc_custom/<custom_sensor_package>/models/sensors` directory. In this example, we have a [mbzirc_naive_radar](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/models/sensors/mbzirc_naive_radar) model with the following files:
+* [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/models/sensors/mbzirc_naive_radar/model.sdf): Model description of the custom radar. This is where we attach the Naive Radar System to the model and specify its parameters:
 
     ```xml
     <plugin
@@ -172,7 +174,7 @@ The process of adding a model description is similar what is done in the [Custom
     </plugin>
     ```    
 
-* [model.config](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/models/sensors/mbzirc_naive_radar/model.config): Meta information about the model in XML format..
+* [model.config](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/models/sensors/mbzirc_naive_radar/model.config): Meta information about the model in XML format..
 
 ### Step 3: Create an Ignition to ROS bridge for the sensor data
 
@@ -180,36 +182,27 @@ The last step is to add a bridge for the sensor data to be published to ROS topi
 
 One difference with the steps shown in the [Customizing lidars](#customizing-lidars) section is that our example radar implementation publishes messages of a type that is not supported by `ros_ign_bridge`, see a list of supported types [here](https://github.com/ignitionrobotics/ros_ign/tree/galactic/ros_ign_bridge). So we will create a custom bridge process to do the conversion.
 
-The steps are as follows:
-
-1. Custom sensor bridges should be placed in the [mbzirc_ros/customizations](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ros/customizations/) directory. Here we added a [naive_radar](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar) directory that contains our bridge code. 
-
-1. The `naive_radar` directory is added to the [mbzirc_ros/customizations/CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ros/customizations/CMakeLists.txt).
-
-1. The custom sensor bridge is implemented in [mbzirc_ros/customizations/naive_radar/src/naive_radar_bridge.cc](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ros/customizations/naive_radar/src/naive_radar_bridge.cc). It is a ROS node that gets launched whenever a robot is spawned into the simulation. Its main tasks are the following:
+1. The custom sensor bridge is implemented in [mbzirc_custom/mbzirc_naive_radar/src/naive_radar_bridge.cc](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/src/naive_radar_bridge.cc). It is a ROS node that gets launched whenever a robot is spawned into the simulation. Its main tasks are the following:
     * Periodically checks for ROS subscribers, and if found, subscribe to the Ignition topic.
     * Converts the Ignition message to ROS message on callback.
     * Publishes the ROS message to ROS topic.
 
     A few of things to point out:
-    * Recall again that in the custom sensor implementation, we packed data to a float array message because there is no corresponding radar data type available in Ignition. On the ROS side, there is however a [radar_msgs](https://github.com/ros-perception/radar_msgs) package available so we are able to populate a `radar_msgs::msg::RadarScan` message in ROS. We just need to make sure the new `radar_msgs` package dependency is added to [mbzirc_ros/package.xml](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ros/package.xml) file 
+    * Recall again that in the custom sensor implementation, we packed data to a float array message because there is no corresponding radar data type available in Ignition. On the ROS side, there is however a [radar_msgs](https://github.com/ros-perception/radar_msgs) package available so we are able to populate a `radar_msgs::msg::RadarScan` message in ROS. We just need to make sure the new `radar_msgs` package dependency is added to the [package.xml](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/package.xml) file .
     * The Ignition topic is passed in using a ROS parameter. We will specify this parameter in our launch file.
     * The ROS topic is hardcoded to `radar/scan`. We will remap this topic in our launch file.
 
-1. A [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ros/customizations/naive_radar/CMakeLists.txt) is added to build the bridge executable.
-
-1. Finally, the launch file needs to be updated so that this custom sensor bridge node is launched when a robot with the custom sensor is spawned into the world. To do this, we update [mbzirc_ign/src/mbzirc_ign/model.py](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/src/mbzirc_ign/model.py) which is used by our launch file for spawning models. For any new custom bridges, here are the steps:
-    1. Navigate to the `custom_payload()` function in `model.py`.
-    1. Add a check for the name of the custom sensor model, i.e. the name of the directory of the custom sensor model placed in `mbzirc_ign/models/sensors/`, which in this example is `mbzirc_naive_radar`.
-    1. Create and append a ROS node that runs the bridge executable. In this example, the executable is `naive_radar_bridge`. We also specify the Ignition topic published by the custom sensor system, and remap the ROS topic. If you are unsure what the Ignition topic name format is, you can print it out in your the custom sensor system. 
+1. Finally, the simulator will look for a `launch/bridge.launch.py` file in all custom sensor packages, and if it exists, the launch file will be invoked as part of the process for spawning a robot into simulation. In our example, we have a [launch/bridge.launch.py](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/launch/bridge.launch.py) file for bringing up the bridge node process.
 
 ### Testing the custom sensor model
 
-1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_radar/CMakeLists.txt) and rebuild your workspace.
+1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/CMakeLists.txt) and rebuild your workspace.
 
     ```sh
-    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros
+    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_naive_radar
     ```
+
+    * Note: If you are adding your own custom package, make sure to source your `<colcon_ws>/install/setup.bash` after the package is created so the workspace can pick up the new package.
 
 1. Launch simulation and test spawning a vehicle with a naive radar, e.g.
 
@@ -233,18 +226,20 @@ The previous section demonstrated how to create a custom sensor implementation f
 1. Attach a `JointController` system to the model for rotating the sensor.
 1. Attach a `JointStatePublisher` system to publish joint angles of the revolute joint.
 
-Here is what the [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_spinning_radar/models/sensors/mbzirc_naive_spinning_radar/model.sdf) looks like.
+Here is what the [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_spinning_radar/models/sensors/mbzirc_naive_spinning_radar/model.sdf) looks like.
 
 
 With this setup, you will now have a spinning lidar that outputs range data (by the lidar) and azimuth data (by the joint state). For any non-infinite range returns (lidar hits), you should also be able to compute its elevation by looking at the index of the lidar ray and and the angle increment size from the lidar scan message. You will then just need to bridge these data from Ignition to ROS following [Step 3](#step-3-create-an-ignition-to-ros-bridge-for-the-sensor-data) in the [Creating custom sensor implementation section](#creating-custom-sensor-implementation-section) section and publish a radar message to a ROS topic.
 
 ### Testing the custom sensor model
 
-1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_ign/customizations/naive_spinning_radar/CMakeLists.txt) and rebuild your workspace.
+1. To test this custom sensor model, uncomment the `install` commands in the [CMakeLists.txt](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_spinning_radar/CMakeLists.txt) and rebuild your workspace.
 
     ```sh
-    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_ign mbzirc_ros --cmake-clean-cache
+    IGNITION_VERSION=fortress colcon build --merge-install --packages-select mbzirc_naive_spinning_radar --cmake-clean-cache
     ```
+
+    * Note: If you are adding your own custom package, make sure to source your `<colcon_ws>/install/setup.bash` after the package is created so the workspace can pick up the new package.
 
 1. Launch simulation and test spawning a vehicle with a naive spinning radar, e.g.
 
