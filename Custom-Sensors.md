@@ -125,7 +125,7 @@ Here is the directory structure in `mbzirc_naive_radar`
 
 The first step involves creating a new System (plugin) for the base simulator Ignition Gazebo. The core of Ignition Gazebo is built on the Entity-Component-System (ECS) architecture. To have any custom code running on the simulator, you’ll need to write an Ignition Gazebo System, which gets compiled into a shared library and loaded by the simulator at run time. Within a System, you have access to ground truth data such as the pose of entities poses and other physics data that are necessary to simulate and generate sensor data. Note that Systems can be very powerful, therefore custom sensor implementation will need to be carefully audited before being accepted into the simulator. For more information on creating a System for Ignition Gazebo, see the Ignition Gazebo [tutorial](https://gazebosim.org/api/gazebo/2.10/createsystemplugins.html).
 
-Let's take a look at the Naive Radar system implementation in [mbzirc_custom/mbzirc_naive_radar/src/NaiveRadar.cc](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/src/NaiveRadar.cc). Here are some of the key functions.
+Let's take a look at the Naive Radar system implementation in [NaiveRadar.cc](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/src/NaiveRadar.cc). Here are some of the key functions.
 
 `Configure`: Parses parameters passed to it by the model description file. The parameters are defined in the [model.sdf](https://github.com/osrf/mbzirc/blob/example_sensor/mbzirc_custom/mbzirc_naive_radar/models/sensors/mbzirc_naive_radar/model.sdf) file which will be shown in Step 2.
 
@@ -247,7 +247,7 @@ With this setup, you will now have a spinning lidar that outputs range data (by 
     # launch coast world
     ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
 
-    # spawn the USV with a naive radar in slot0
+    # spawn the USV with a naive spinning radar in slot0
     ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0 slot0:=mbzirc_naive_spinning_radar
     ```
 
