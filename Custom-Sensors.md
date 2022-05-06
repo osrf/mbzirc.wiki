@@ -1,9 +1,19 @@
 **This page is in a draft state**
 
-This page provides documentation on 3 ways of integrating a custom sensor in the MBZIRC simulator:
+This page provides documentation on 3 methods of integrating a custom sensor in the MBZIRC simulator:
 * [Customize sensor parameters](#customizing-sensor-parameters)
 * [Create a new custom sensor implementation](#creating-custom-sensor-implementation)
 * [Adapt existing sensor to simulate a custom one](#adapting-existing-sensor)
+
+Before diving into the different methods, here is an overview of the components in the simulator related to custom sensor integration:
+
+![mbzirc_custom_sensor](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_custom_sensor.png)
+
+* **Model Description**: Description of the sensor model, including visual, collision, joint, and sensor properties.
+* **Custom Sensor System**: A plugin for the simulator that custom sensor implementation lives. It is responsible for modeling, generating and publishing sensor data.
+* **Custom Sensor Bridge**: Bridges Ignition data published by the simulator (from the custom sensor system) to ROS.
+
+Throughout this page, we will show your how to create or adapt model descriptions, implement custom sensors, and add new bridges for your sensor data.
 
 # Customizing sensor parameters
 
