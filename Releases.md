@@ -57,5 +57,6 @@ https://hub.docker.com/repository/docker/osrf/mbzirc
 Use the [run.bash](https://github.com/osrf/mbzirc/blob/main/docker/run.bash) script to launch a docker container of a released image, e.g. to launch the latest release (requires [nvidia-docker2](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html))
 
 ```
+cd <path_to_mbzirc>/docker
 bash run.bash osrf/mbzirc:mbzirc_sim_latest /bin/bash
 ```
