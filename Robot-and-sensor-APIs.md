@@ -132,7 +132,7 @@ A camera is mounted on the wrist of the manipulator. The joint states are also a
 
 ## Finger Gripper sensors
 
-The gripper has a force torque sensor on each of its fingers. The joint states are also available - note that only the position and velocity fields are populated. If the gripper is attached to the arm on the USV, there will be an `arm` string in the topic name.
+The gripper has a force torque sensor on each of its fingers. The joint states are also available - note that only the position and velocity fields are populated. The topic name will include the `arm` string if the gripper is attached to the arm on the USV.
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
@@ -142,7 +142,7 @@ The gripper has a force torque sensor on each of its fingers. The joint states a
 
 ## Suction Gripper sensors
 
-The suction gripper provides feedback on contacts at different parts of the suction surface. True means contacts detected, false means no contacts. If the gripper is attached to the arm on the USV, there will be an `arm` string in the topic name.
+The suction gripper provides feedback on contacts at different parts of the suction surface. True means contacts detected, false means no contacts. The topic name will include the `arm` string if the gripper is attached to the arm on the USV.
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
