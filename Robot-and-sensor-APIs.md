@@ -37,7 +37,7 @@ a position control interface.
 
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
-| `/<ROBOT_NAME>/arm/joint/azimuth/cmd_pos` | Target joint position (± 1.0472 rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
+| `/<ROBOT_NAME>/arm/joint/azimuth/cmd_pos` | Target joint position (± 2.0944 rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 | `/<ROBOT_NAME>/arm/joint/shoulder/cmd_pos` | Target joint position (± 1.5708 rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 | `/<ROBOT_NAME>/arm/joint/elbow/cmd_pos` | Target joint position ([-1.5708, 1.4072] rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 | `/<ROBOT_NAME>/arm/joint/pitch/cmd_pos` | Target joint position (± 2.3562 rad)  |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
@@ -69,6 +69,7 @@ For USV arm gripper:
 | ROS Topic               | Description                     | Message type |
 |-------------------------|---------------------------------|--------------|
 | `/<ROBOT_NAME>/arm/gripper/suction_on` | True/False to enable/disable suction  |[std_msgs/msg/Bool](https://docs.ros2.org/galactic/api/std_msgs/msg/Bool.html) |
+
 
 For UAV gripper:
 
@@ -129,15 +130,27 @@ A camera is mounted on the wrist of the manipulator. The joint states are also a
 | Force Torque    | `/<ROBOT_NAME>/arm/wrist/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
 
 
-## Gripper sensors
+## Finger Gripper sensors
 
-The gripper has a force torque sensor on each of its fingers. The joint states are also available - note that only the position and velocity fields are populated.
+The gripper has a force torque sensor on each of its fingers. The joint states are also available - note that only the position and velocity fields are populated. If the gripper is attached to the arm on the USV, there will be an `arm` string in the topic name.
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
-| Force Torque    | `/<ROBOT_NAME>/arm/gripper/joint/finger_left/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
-|     | `/<ROBOT_NAME>/arm/gripper/joint/finger_right/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
-| Joint states    | `/<ROBOT_NAME>/arm/gripper/joint_states`     | [sensor_msgs/msg/JointState](https://docs.ros2.org/galactic/api/sensor_msgs/msg/JointState.html)    |
+| Force Torque    | `/<ROBOT_NAME>/<arm>/gripper/joint/finger_left/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
+|     | `/<ROBOT_NAME>/<arm>/gripper/joint/finger_right/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
+| Joint states    | `/<ROBOT_NAME>/<arm>/gripper/joint_states`     | [sensor_msgs/msg/JointState](https://docs.ros2.org/galactic/api/sensor_msgs/msg/JointState.html)    |
+
+## Suction Gripper sensors
+
+The suction gripper provides feedback on contacts at different parts of the suction surface. True means contacts detected, false means no contacts. If the gripper is attached to the arm on the USV, there will be an `arm` string in the topic name.
+
+| Sensor type     | ROS topic                                     | Message type              |
+|-----------------|-----------------------------------------------|---------------------------|
+| Contact | `/<ROBOT_NAME>/<arm>/gripper/contacts/bottom` | [std_msgs/msg/Bool](https://docs.ros2.org/galactic/api/std_msgs/msg/Bool.html) |
+|  | `/<ROBOT_NAME>/<arm>/gripper/contacts/center` | [std_msgs/msg/Bool](https://docs.ros2.org/galactic/api/std_msgs/msg/Bool.html) |
+|  | `/<ROBOT_NAME>/<arm>/gripper/contacts/left` | [std_msgs/msg/Bool](https://docs.ros2.org/galactic/api/std_msgs/msg/Bool.html) |
+|  | `/<ROBOT_NAME>/<arm>/gripper/contacts/right` | [std_msgs/msg/Bool](https://docs.ros2.org/galactic/api/std_msgs/msg/Bool.html) |
+|  | `/<ROBOT_NAME>/<arm>/gripper/contacts/top` | [std_msgs/msg/Bool](https://docs.ros2.org/galactic/api/std_msgs/msg/Bool.html) |
 
 # Communication
 
