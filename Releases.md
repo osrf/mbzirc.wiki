@@ -1,5 +1,28 @@
 ## Release Notes:
 
+### 2022-05-13 (building)
+* Added custom sensor examples
+* Updated USV geometry, arm position, and tweaked base rotation limits
+* Fixed vessel rocking behavior
+* Updated suction gripper to require better surface contact for successful suction
+* Omit water from lidar returns
+* Disable vehicle sensors when battery is drained
+* Tagged `v3_1`
+* [Docker image](https://hub.docker.com/layers/mbzirc/osrf/mbzirc/mbzirc_sim_2022-05-14_0444/images/sha256-8b12a110dbf71b8dc2a50aad535d39616a510c5977e86527d079513c24a2ef6b?context=explore)
+* Ignition library dependencies:
+    * ignition-gazebo 6.9.0
+    * ignition-gui 6.4.0
+    * ignition-sensors 6.4.0
+    * ignition-rendering 6.4.0
+    * ignition-physics 5.1.0
+    * ignition-math 6.10.0
+    * ignition-transport 11.0.0
+    * ignition-msgs 8.4.0
+    * ignition-fuel-tool 7.0.0
+    * ignition-utils 1.4.0
+    * ignition-cmake 2.12.1
+    * sdformat 12.5.0
+
 ### 2022-04-15
 * Added Oberon7 manipulator
 * Added Oberon7 gripper and suction gripper
