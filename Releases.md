@@ -1,6 +1,6 @@
 ## Release Notes:
 
-### 2022-05-13 (building)
+### 2022-05-13
 * Added custom sensor examples
 * Updated USV geometry, arm position, and tweaked base rotation limits
 * Fixed vessel rocking behavior
