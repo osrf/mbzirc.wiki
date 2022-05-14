@@ -78,6 +78,9 @@ To get feedback on video stream and target reports, you can subscribe to the `/m
 * **vessel_id_success**: The target vessel has been successfully identified.
 * **small_object_id_success**: The small target object has been successfully identified.
 * **large_object_id_success**: The large target object has been successfully identified.
+* **vessel_id_failure**: The target vessel identification was incorrect.
+* **small_object_id_failure**: The small target object identification was incorrect.
+* **large_object_id_failure**: The large target object identification was incorrect.
 
 # Score and Time Penalties
 
