@@ -28,6 +28,10 @@ Here are some resources to help you get started using the MBZIRC Simulator:
 * [Controlling a fixed wing UAV](https://github.com/osrf/mbzirc/wiki/Fixed-Wing-UAV)
 * [Bridging to ROS1](https://github.com/osrf/mbzirc/wiki/Bridging-to-ROS1)
 
+## Customizations
+* [Custom sensors](https://github.com/osrf/mbzirc/wiki/Custom-Sensors)
+* [Custom arm mount](https://github.com/osrf/mbzirc/wiki/Custom-arm-mount)
+
 # Other Resources
 
 * [Releases](https://github.com/osrf/mbzirc/wiki/Releases)
