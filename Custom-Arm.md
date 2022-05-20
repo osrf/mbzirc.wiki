@@ -190,3 +190,5 @@ There is one bridge for the joint states topic, and one bridge for each joint po
     ros2 topic pub --once /usv/arm/joint/joint_1/cmd_pos std_msgs/msg/Float64 'data: 1.0'
     ros2 topic pub --once /usv/arm/joint/joint_2/cmd_pos std_msgs/msg/Float64 'data: 1.0'
     ```
+
+![mbzirc_simple_arm](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_simple_arm.png)
