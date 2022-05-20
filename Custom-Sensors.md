@@ -1,5 +1,3 @@
-**This page is in a draft state**
-
 This page provides documentation on 3 methods of integrating a custom sensor in the MBZIRC simulator:
 * [Customize sensor parameters](#customizing-sensor-parameters)
 * [Create a new custom sensor implementation](#creating-custom-sensor-implementation)
