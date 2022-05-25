@@ -56,7 +56,9 @@ ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo mode
 
 The USV platform four available payload slots as follows:
 
-1. `slot0`: front
+1. `slot0`: fr## Configuring via YAML files
+
+In addition to the command-line spawner, configurationont
 2. `slot1`: rear
 3. `slot2`: left
 4. `slot3`: right
@@ -90,5 +92,101 @@ ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo mode
 The base platform of the USV model can be found in the [`mbzirc_ign/models/mbzirc_usv_base`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/mbzirc_usv_base) directory. There is a `model.sdf` file containing the description of the USV. Find and uncomment the `debug_link` links then re-install the workspace. Launch the simulation again to see green box visuals showing the location of the sensors:
 
 ![usv_sensor_slots](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/usv_sensor_slots.png)
+
+
+## Configuring Platforms via YAML
+
+In addition to using the `spawn.launch.py` with command line arguments, it is possible to store vehicle configurations in YAML files for easier integration with version control systems.
+
+Vehicle configurations may be stored for individual USV or UAV configurations or for groups of vehicles that need to be spawned at the same time.
+
+### Configuring a UAV via YAML
+
+The same configurations as the command line are exposed, but in `YAML` format.
+An example configuration is described below:
+[`mbzirc_ign/config/coast/quadrotor.yaml`]
+
+```
+---
+# The name of the model once spawned
+model_name: 'quadrotor_1'
+# The type of model to spawn (eg quadrotor, hexrotor, usv)
+model_type: 'mbzirc_quadrotor'
+# Battery duration
+flight_time: 20
+# Starting position in xyz meters and rpy radians
+position:
+  xyz: [-1500, 2, 4.3]
+  rpy: [0, 0, 0]
+# Enumerate payloads (slot0, slot1, etc)
+payload:
+  slot0:
+    sensor: 'mbzirc_hd_camera'
+    # Note that payload mounting is in degrees
+    rpy: [0, 0, 0]
+```
+
+### Configuring a USV via YAML
+
+The same configurations as the command line are exposed, but in `YAML` format.
+An example configuration is described below:
+[`mbzirc_ign/config/coast/usv.yaml`]
+
+```
+---
+# The name of the model once spawned
+model_name: 'usv'
+# The type of model to spawn (eg quadrotor, hexrotor, usv)
+model_type: 'usv'
+# Starting position in xyz meters and rpy radians
+position:
+  xyz: [-1462, -16.5, 0.3]
+  rpy: [0, 0, 0]
+# Arm to mount to the vessel
+arm: mbzirc_oberon7_arm
+# Gripper to mount to the arm
+gripper: mbzirc_oberon7_gripper
+# Mounting location for the arm
+arm_slot: 0
+payload:
+  slot0:
+    sensor: 'mbzirc_vga_camera'
+    rpy: [0, 0, 0]
+  slot1:
+    sensor: 'mbzirc_planar_lidar'
+    rpy: [0, 0, 0]
+```
+
+### Configuring a group of vehicles via YAML
+
+To specify multiple vehicles, make use of the YAML array syntax:
+[`mbzirc_ign/config/coast/config_team.yaml`]
+```
+---
+# Example coast configuration from:
+# https://github.com/osrf/mbzirc/wiki/Running-the-coast-environment
+- model_name: 'usv'
+  model_type: 'usv'
+  ... <SNIP>
+
+- model_name: 'quadrotor_1'
+  model_type: 'mbzirc_quadrotor'
+  ... <SNIP>
+
+- model_name: 'hexrotor_1'
+  model_type: 'mbzirc_hexrotor'
+  ... <SNIP>
+```
+
+### Spawning YAML configurations
+
+To spawn a YAML configuration, rather than using `spawn.launch.py`, use `spawn_config.launch.py`:
+
+```
+# Spawning a USV
+ros2 launch mbzirc_ign spawn_config.launch.py world:=coast config_file:=`ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/config/coast/usv.yaml
+# Spawning a Team
+ros2 launch mbzirc_ign spawn_config.launch.py world:=coast config_file:=`ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/config/coast/config_team.yaml
+```
 
 
