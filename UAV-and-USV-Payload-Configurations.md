@@ -155,7 +155,7 @@ payload:
     rpy: [0, 0, 0]
 ```
 
-### Configuring a group of vehicles via YAML
+### Configuring a group of vehicles via YAML (to be released)
 
 To specify multiple vehicles, make use of the YAML array syntax:
 [`mbzirc_ign/config/coast/config_team.yaml`]
