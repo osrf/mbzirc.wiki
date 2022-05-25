@@ -56,9 +56,7 @@ ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo mode
 
 The USV platform four available payload slots as follows:
 
-1. `slot0`: fr## Configuring via YAML files
-
-In addition to the command-line spawner, configurationont
+1. `slot0`: front
 2. `slot1`: rear
 3. `slot2`: left
 4. `slot3`: right
