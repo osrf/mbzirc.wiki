@@ -118,14 +118,24 @@ Additional perception sensors can be mounted on a number of slots on the UAV and
 
 # Manipulator sensors
 
-A camera is mounted on the wrist of the manipulator. The joint states are also available - note that only the position and velocity fields are populated.
+Only one sensor payload can be mounted on the wrist of the manipulator so the <SLOT> string in the topic names is `slot0` (to be released). 
+
+The joint states of the arm are also available - note that only the position and velocity fields are populated.
 
 | Sensor type     | ROS topic                                     | Message type              |
 |-----------------|-----------------------------------------------|---------------------------|
-| 2D camera       | `/<ROBOT_NAME>/<SLOT>/image_raw`               | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
-|                 | `/<ROBOT_NAME>/<SLOT>/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
-|                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
-|                 | `/<ROBOT_NAME>/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)    |
+| Planar Lidar    | `/<ROBOT_NAME>/arm/<SLOT>/scan`                    | [sensor_msgs/msg/LaserScan](https://docs.ros2.org/galactic/api/sensor_msgs/msg/LaserScan.html)     |
+| 3D Lidar        | `/<ROBOT_NAME>/arm/<SLOT>/points`                        | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)   |
+| 2D camera       | `/<ROBOT_NAME>/arm/<SLOT>/image_raw`               | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
+|                 | `/<ROBOT_NAME>/arm/<SLOT>/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
+|                 | `/<ROBOT_NAME>/arm/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
+|                 | `/<ROBOT_NAME>/arm/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)    |
+| RGBD camera     | `/<ROBOT_NAME>/arm/<SLOT>/points`     | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)   |
+|                 | `/<ROBOT_NAME>/arm/<SLOT>/camera_info`             | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
+|                 | `/<ROBOT_NAME>/arm/<SLOT>/image_raw`               | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
+|                 | `/<ROBOT_NAME>/arm/<SLOT>/optical/points`       | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)         |
+|                 | `/<ROBOT_NAME>/arm/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
+|                 | `/<ROBOT_NAME>/arm/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
 | Joint states    | `/<ROBOT_NAME>/arm/joint_states`     | [sensor_msgs/msg/JointState](https://docs.ros2.org/galactic/api/sensor_msgs/msg/JointState.html)    |
 | Force Torque    | `/<ROBOT_NAME>/arm/wrist/wrench`               | [geometry_msgs/msg/Wrench](https://docs.ros2.org/galactic/api/geometry_msgs/msg/Wrench.html)         |
 
