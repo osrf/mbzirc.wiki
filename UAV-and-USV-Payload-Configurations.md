@@ -99,6 +99,14 @@ The base platform of the USV model can be found in the [`mbzirc_ign/models/mbzir
 ![usv_sensor_slots](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/usv_sensor_slots.png)
 
 
+## Configuring arm sensor payload on the USV (to be released)
+
+The arm on the USV has one sensor slot on the wrist. To configure the sensor to mount on the arm, specify using the `arm_payload_slot0` argument when spawning the USV:
+
+```
+ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=coast model:=usv x:=-1462 y:=-16.5 z:=0.3 R:=0 P:=0 Y:=0 arm:=mbzirc_oberon7_arm arm_payload_slot0:=mbzirc_hd_camera arm_payload_slot0_rpy:='0 -5 0'
+```
+
 ## Configuring Platforms via YAML
 
 In addition to using the `spawn.launch.py` with command line arguments, it is possible to store vehicle configurations in YAML files. Vehicle configurations may be stored for individual USV or UAV configurations or for groups of vehicles that need to be spawned at the same time.
@@ -107,7 +115,7 @@ In addition to using the `spawn.launch.py` with command line arguments, it is po
 
 The same configurations as the command line are exposed, but in `YAML` format.
 An example configuration is described below:
-[mbzirc_ign/config/coast/quadrotor.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/quadrotor.yaml)
+[`mbzirc_ign/config/coast/quadrotor.yaml`](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/quadrotor.yaml)
 
 ```yaml
 ---
@@ -133,7 +141,7 @@ payload:
 
 The same configurations as the command line are exposed, but in `YAML` format.
 An example configuration is described below:
-[mbzirc_ign/config/coast/usv.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/usv.yaml)
+[`mbzirc_ign/config/coast/usv.yaml`](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/usv.yaml)
 
 ```yaml
 ---
@@ -160,12 +168,12 @@ payload:
     rpy: [0, 0, 0]
 ```
 
-An example USV config file with arm sensor payload configuration can be found in [mbzirc_ign/config/single_usv_with_arm_gripper_config.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/single_usv_with_arm_gripper_config.yaml).
+An example USV config file with arm sensor payload configuration can be found in [`mbzirc_ign/config/single_usv_with_arm_gripper_config.yaml`](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/single_usv_with_arm_gripper_config.yaml).
 
 ### Configuring a group of vehicles via YAML (to be released)
 
 To specify multiple vehicles, make use of the YAML array syntax:
-[mbzirc_ign/config/coast/config_team.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/config_team.yaml)
+[`mbzirc_ign/config/coast/config_team.yaml`](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/config_team.yaml)
 
 ```yaml
 ---
