@@ -94,17 +94,15 @@ The base platform of the USV model can be found in the [`mbzirc_ign/models/mbzir
 
 ## Configuring Platforms via YAML
 
-In addition to using the `spawn.launch.py` with command line arguments, it is possible to store vehicle configurations in YAML files for easier integration with version control systems.
-
-Vehicle configurations may be stored for individual USV or UAV configurations or for groups of vehicles that need to be spawned at the same time.
+In addition to using the `spawn.launch.py` with command line arguments, it is possible to store vehicle configurations in YAML files. Vehicle configurations may be stored for individual USV or UAV configurations or for groups of vehicles that need to be spawned at the same time.
 
 ### Configuring a UAV via YAML
 
 The same configurations as the command line are exposed, but in `YAML` format.
 An example configuration is described below:
-[`mbzirc_ign/config/coast/quadrotor.yaml`]
+[mbzirc_ign/config/coast/quadrotor.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/quadrotor.yaml)
 
-```
+```yaml
 ---
 # The name of the model once spawned
 model_name: 'quadrotor_1'
@@ -128,9 +126,9 @@ payload:
 
 The same configurations as the command line are exposed, but in `YAML` format.
 An example configuration is described below:
-[`mbzirc_ign/config/coast/usv.yaml`]
+[mbzirc_ign/config/coast/usv.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/usv.yaml)
 
-```
+```yaml
 ---
 # The name of the model once spawned
 model_name: 'usv'
@@ -155,11 +153,14 @@ payload:
     rpy: [0, 0, 0]
 ```
 
+An example USV config file with arm sensor payload configuration can be found in [mbzirc_ign/config/single_usv_with_arm_gripper_config.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/single_usv_with_arm_gripper_config.yaml).
+
 ### Configuring a group of vehicles via YAML (to be released)
 
 To specify multiple vehicles, make use of the YAML array syntax:
-[`mbzirc_ign/config/coast/config_team.yaml`]
-```
+[mbzirc_ign/config/coast/config_team.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/config_team.yaml)
+
+```yaml
 ---
 # Example coast configuration from:
 # https://github.com/osrf/mbzirc/wiki/Running-the-coast-environment
@@ -178,13 +179,20 @@ To specify multiple vehicles, make use of the YAML array syntax:
 
 ### Spawning YAML configurations
 
-To spawn a YAML configuration, rather than using `spawn.launch.py`, use `spawn_config.launch.py`:
+To launch simulation with vehicle YAML configuration, rather than using `spawn.launch.py`, you can use `spawn_config.launch.py`:
 
+```sh
+# Launch coast environment and spawn a USV
+ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
+ros2 launch mbzirc_ign competition.launch.py world:=coast config_file:=`ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/config/coast/usv.yaml
 ```
-# Spawning a USV
-ros2 launch mbzirc_ign spawn_config.launch.py world:=coast config_file:=`ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/config/coast/usv.yaml
-# Spawning a Team
-ros2 launch mbzirc_ign spawn_config.launch.py world:=coast config_file:=`ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/config/coast/config_team.yaml
+
+We also provide a `competition.launch.py` file that takes care of launching the simulation and spawning the vehicles at the same time:
+
+
+```sh
+# Launch coast environment and spawning a Team
+ros2 launch mbzirc_ign competition.launch.py world:=coast config_file:=`ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/config/coast/config_team.yaml
 ```
 
 
