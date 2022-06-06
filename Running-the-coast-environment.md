@@ -35,6 +35,13 @@ The starting gate consists of part water and part land. Here are example command
     ```
 
 
+You can also put your vehicle and sensor configurations into a single yaml config file and let the simulation launch the environment and spawn the all the vehicles for you. See below for an example of launching the coast environment with the [config_team.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/config_team.yaml) configuration file. Note: remember to change the path to your `mbzirc` directory
+
+
+```sh
+ros2 launch mbzirc_ign competition.launch.py world:=coast config_file:=<path_to_mbzirc>/mbzirc_ign/config/coast/config_team.yaml
+```
+
 # Vessel trajectories
 
 There are 7 vessels in the coast environment, named `Vessel A` to `Vessel G`. They move from one waypoint to another in a loop. To change their waypoints, you will need to modify the [coast.sdf](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/worlds/coast.sdf) world file in the source code.
