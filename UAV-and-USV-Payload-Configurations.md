@@ -61,12 +61,19 @@ The USV platform four available payload slots as follows:
 3. `slot2`: left
 4. `slot3`: right
 
+To be released:
+
+5. `slot4`: front left
+6. `slot5`: rear left
+7. `slot6`: front right
+8. `slot7`: rear right
+
 In each of these four slots, various perceptive sensors may be installed.
 The available sensors are listed in the repository in the [`mbzirc_ign/models/sensors`](https://github.com/osrf/mbzirc/tree/main/mbzirc_ign/models/sensors) directory
 
 To choose a sensor for a payload slot, pass the argument to the spawn launch file:
 
-```
+```sh
 ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=simple_demo model:=usv type:=usv x:=15 y:=0 z:=0.3 R:=0 P:=0 Y:=0 \
   slot0:=mbzirc_hd_camera \
   slot1:=mbzirc_vga_camera \
@@ -75,7 +82,7 @@ ros2 launch mbzirc_ign spawn.launch.py name:=usv world:=simple_demo model:=usv t
 
 To modify the orientation of the payload sensor, pass the desired mounting position in degrees (note the quotation marks)
 
-```
+```sh
 ros2 launch mbzirc_ign spawn.launch.py name:=quadrotor_1 world:=simple_demo model:=usv type:=usv x:=15 y:=0 z:=0.3 R:=0 P:=0 Y:=0 \
   slot0:=mbzirc_hd_camera \
   slot0_rpy:="0 -5 0" \
