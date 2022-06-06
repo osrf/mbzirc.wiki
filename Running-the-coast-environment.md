@@ -35,7 +35,7 @@ The starting gate consists of part water and part land. Here are example command
     ```
 
 
-You can also put your vehicle and sensor configurations into a single yaml config file and let the simulation launch the environment and spawn the all the vehicles for you. See below for an example of launching the coast environment with the [config_team.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/config_team.yaml) configuration file.your `mbzirc` directory
+You can also put your vehicle and sensor configurations into a single yaml config file and let the simulation launch the environment and spawn the all the vehicles for you, see [Configuring platforms via yaml](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-platforms-via-yaml). Below is an example of launching the coast environment with the [config_team.yaml](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/config_team.yaml) configuration file.
 
 
 ```sh
