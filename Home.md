@@ -31,6 +31,7 @@ Here are some resources to help you get started using the MBZIRC Simulator:
 ## Customizations
 * [Custom sensors](https://github.com/osrf/mbzirc/wiki/Custom-Sensors)
 * [Custom arm mount](https://github.com/osrf/mbzirc/wiki/Custom-arm-mount)
+* [Custom arm](https://github.com/osrf/mbzirc/wiki/Custom-Arm)
 
 # Other Resources
 
