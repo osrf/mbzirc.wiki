@@ -35,6 +35,3 @@ Here is a screenshot of the simulator with the arm attached to the new mounting 
 
 Note that the parameter `arm_slot` should match the index of an existing arm slot. If this parameter is not present, it defaults to `0`.
 
-## Upstream your new arm mounting slot
-
-Any new arm mounting slots added will involve updating the `mbzirc_ign/models/mbzirc_usv_base/model.sdf` file. These changes will need to be reviewed first before being accepted into the MBZIRC simulator.
