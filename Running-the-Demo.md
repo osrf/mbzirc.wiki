@@ -11,7 +11,7 @@ This tutorial shows basic instructions on how to launch a simulation world, spaw
     source install/setup.bash
     ```
 
-1. Launch simple demo world. The first time a world is launched, the simulator will download 3D models from the [mbzirc collection on Fuel](https://app.ignitionrobotics.org/OpenRobotics/fuel/collections/mbzirc) so make sure you have internet access. The downloaded resources are stored as a local cache directory: `<HOME>/.ignition/fuel/fuel.ignitionrobotics.org/openrobotics/models`
+1. Launch simple demo world. The first time a world is launched, the simulator will download 3D models from the [mbzirc collection on Fuel](https://app.ignitionrobotics.org/OpenRobotics/fuel/collections/mbzirc) so make sure you have internet access. The downloaded resources are stored in a local cache directory: `<HOME>/.ignition/fuel/fuel.ignitionrobotics.org/openrobotics/models`
 
     ```sh
     ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r simple_demo.sdf"
@@ -21,7 +21,7 @@ This tutorial shows basic instructions on how to launch a simulation world, spaw
 
 ## Spawning UAVs
 
-There are two multirotor UAVs available: A quadrotor and a hexrotor.
+There are two multirotor UAVs available: A quadrotor and a hexrotor. You can launch the simulation and spawn these UAVs individually or you can let the simulator take care of spawning all the vehicles for you, see the [Configure Platforms via YAML](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-platforms-via-yaml) documentation. For the rest of this tutorial we will show how to spawn the vehicles individually via cmd line. 
 
 1. In a separate terminal, spawn a quadrotor UAV
 
