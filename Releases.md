@@ -2,7 +2,6 @@
 
 ### 2022-xx-xx (to be released)
 * Bumped communications tx power from 20 to 25 dBm to increase comms range slightly
-* Added `rssi` field to comms Dataframe message.
 * Support configuring arm sensor payload. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-arm-sensor-payload-on-the-usv-to-be-released).
 * Added 4 more USV sensor payload slots: front left, rear left, front right, rear right. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-usv-platform-payloads).
 * Updated thruster joint rotation limits to match specification
