@@ -2,12 +2,15 @@
 
 ### 2022-xx-xx (to be released)
 * Bumped communications tx power from 20 to 25 dBm to increase comms range slightly
-* Added rssi field to comms Dataframe message. (Requires upstream ign-gazebo6 release)
+* Added `rssi` field to comms Dataframe message. (Requires upstream ign-gazebo6 release)
 * Support configuring arm sensor payload. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-arm-sensor-payload-on-the-usv-to-be-released).
 * Added 4 more USV sensor payload slots: front left, rear left, front right, rear right. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-usv-platform-payloads).
 * Updated thruster joint rotation limits to match specification
 * Added single entry point for launching simulation and spawning an array of vehicles. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#spawning-yaml-configurations).
 * Added USV hardware interface APIs. [Doc](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#usv-hardware-interface).
+* Added example team solution with simple UAV and USV controllers in a new [`mbzirc_seed`]
+(https://github.com/osrf/mbzirc/tree/main/mbzirc_seed) package
+* Added Docker files for cloud simulation
 * Reduced size of vessels B, C, D and G
     * Clear local cache to trigger downloading updated models:
         ```
