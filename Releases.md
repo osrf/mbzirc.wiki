@@ -7,6 +7,7 @@
 * Added 4 more USV sensor payload slots: front left, rear left, front right, rear right. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-usv-platform-payloads).
 * Updated thruster joint rotation limits to match specification
 * Added single entry point for launching simulation and spawning an array of vehicles. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#spawning-yaml-configurations).
+* Added USV hardware interface APIs. [Doc](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#usv-hardware-interface).
 * Reduced size of vessels B, C, D and G
     * Clear local cache to trigger downloading updated models:
         ```
