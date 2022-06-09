@@ -29,6 +29,15 @@ There are two thrusters on the USV, which are controlled individually. Each thru
 | `/<ROBOT_NAME>/left/thruster/joint/cmd_pos` | Target joint position (± 1.57079 rad) |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 | `/<ROBOT_NAME>/right/thruster/joint/cmd_pos` | Target joint position (± 1.57079 rad) |[std_msgs/msg/Float64](https://docs.ros2.org/galactic/api/std_msgs/msg/Float64.html) |
 
+## USV Hardware Interface
+
+The simulator also offers 2 additional APIs that match the interfaces from the physical catamaran
+
+| ROS Topic               | Description                     | Message type |
+|-------------------------|---------------------------------|--------------|
+| `/cat/cmd_thrusters` | Actuates the voltage which feeds the motor. The input values are in the range of [-1000, 1000]. This must contains only 2 entries: the first for the left thruster and the second for the right thruster.  |[std_msgs/msg/Int16MultiArray](https://docs.ros2.org/galactic/api/std_msgs/msg/Int16MultiArray.html) |
+| `/cat/cmd_pod` |  Controls the angular position of the whole pod. The input values represents the desired angular position of each pod, expressed in hundreds of degrees, in the range of [-9000, 9000]. This must contains only 2 entries: the first for the left thruster and the second for the right thruster. |[std_msgs/msg/Int16MultiArray](https://docs.ros2.org/galactic/api/std_msgs/msg/Int16MultiArray.html) |
+
 # Manipulator
 
 The robot manipulator is mounted on the USV and uses the USV robot namespace in its topic names. It offers 
