@@ -8,8 +8,7 @@
 * Updated thruster joint rotation limits to match specification
 * Added single entry point for launching simulation and spawning an array of vehicles. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#spawning-yaml-configurations).
 * Added USV hardware interface APIs. [Doc](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#usv-hardware-interface).
-* Added example team solution with simple UAV and USV controllers in a new [`mbzirc_seed`]
-(https://github.com/osrf/mbzirc/tree/main/mbzirc_seed) package
+* Added example team solution with simple UAV and USV controllers in a new [`mbzirc_seed`](https://github.com/osrf/mbzirc/tree/main/mbzirc_seed) package.
 * Added Docker files for cloud simulation
 * Reduced size of vessels B, C, D and G
     * Clear local cache to trigger downloading updated models:
