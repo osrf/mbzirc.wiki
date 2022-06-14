@@ -9,8 +9,7 @@ Final evaluation will be run on cloud machines on AWS. Here is the set-up:
 
 * The simulator will be run in a container in its own dedicated machine instance.
 * Other separate machines instances will be launched to run the submitted team solutions.
-    * We will also be running multiple team solutions on one machine instance.
-        * For example, UAV1 and UAV2 may run on the same machine instance.
+    * Multiple team solutions will be run on one machine instance. For example, UAV1 and UAV2 may run on the same machine instance.
 * The team solution communicates to the simulator over a bridge container which will be co-located in the same machine instance as the team solution container.
 
 We will use [g3.4xlarge](https://aws.amazon.com/ec2/instance-types/g3/) instance type for all machine instances. Simulation will run headless (no GUI) on the cloud machines.
