@@ -1,0 +1,29 @@
+**This page is in a draft state**
+
+
+# Simulation infrastructure
+
+Final evaluation will be run on cloud machines on AWS. Here is the set-up:
+
+![communication infra](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_infra.png)
+
+* The simulator will be run in a container in its own dedicated machine instance.
+* Other separate machines instances will be launched to run the submitted team solutions.
+    * We will also be running multiple team solutions on one machine instance.
+        * For example, UAV1 and UAV2 may run on the same machine instance.
+* The team solution communicates to the simulator over a bridge container which will be co-located in the same machine instance as the team solution container.
+
+We will use [g3.4xlarge](https://aws.amazon.com/ec2/instance-types/g3/) instance type for all machine instances. Simulation will run headless (no GUI) on the cloud machines.
+
+
+# Submission
+
+Submission should include:
+* One solution docker image
+    * Only one solution image should be submitted. The same solution will be used for all vehicles. An argument will be passed to the container to indicate the vehicle it is associated with.
+* One [yaml configuration file](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-a-group-of-vehicles-via-yaml-to-be-released) containing all vehicles and sensor payloads to be spawned into simulation.
+
+Scripts will be provided for teams to upload their solution.
+
+
+
