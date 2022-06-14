@@ -1,9 +1,11 @@
 **This page is in a draft state**
 
+The page provides information on the infrastructure setup will be using for final evaluation. It also includes details on team solution submission.
+
 
 # Simulation infrastructure
 
-Final evaluation will be run on cloud machines on AWS. Here is the set-up:
+Final evaluation will be run on cloud machines on [AWS EC2](https://aws.amazon.com/ec2/). Here is the set-up:
 
 ![communication infra](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_infra.png)
 
@@ -14,6 +16,7 @@ Final evaluation will be run on cloud machines on AWS. Here is the set-up:
 
 We will use [g3.4xlarge](https://aws.amazon.com/ec2/instance-types/g3/) instance type for all machine instances. Simulation will run headless (no GUI) on the cloud machines.
 
+For practice before final evaluation, you can either reproduce our infrastructure setup locally or on AWS EC2. We recommend testing with the same instance type on AWS as we can not guarantee that the simulation will run properly on a different cloud provider.
 
 # Submission
 
@@ -23,6 +26,8 @@ Submission should include:
 * One [yaml configuration file](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-a-group-of-vehicles-via-yaml-to-be-released) containing all vehicles and sensor payloads to be spawned into simulation.
 
 Scripts will be provided for teams to upload their solution.
+
+**We will be providing more information and instructions on preparing team solution docker image for submission soon**
 
 
 
