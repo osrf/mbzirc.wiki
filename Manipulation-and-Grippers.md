@@ -63,12 +63,6 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
     ros2 topic /usv/arm/gripper/joint/finger_left/wrench
     ```
 
-1. The arm comes with a camera mounted on its wrist facing the gripper. You can see images using `rqt_image_view`
-
-    ```sh
-    ros2 run rqt_image_view rqt_image_view /usv/arm/wrist/optical/image_raw
-    ```
-
 # UAV with gripper
 
 ![UAV with gripper](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_uav_with_gripper.png)
@@ -94,6 +88,13 @@ The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV pl
 
     ```sh
     ros2 launch mbzirc_ign spawn.launch.py name:=hexrotor_1 world:=coast model:=mbzirc_hexrotor x:=-1500 y:=1 z:=4.3 R:=0 P:=0 Y:=0 gripper:=mbzirc_oberon7_gripper
+    ```
+
+
+1. Once you are able to fly and land the a UAV with suction gripper onto a target object, you can enable suction by running:
+
+    ```sh
+    ros2 topic pub --once /quadrotor_1/gripper/suction_on std_msgs/msg/Bool 'data: true'  
     ```
 
 Note that the UAVs with grippers have stronger motors and different controller parameters so they can take off with heavier mass and grasp objects ~1kg. Their flight behavior will be different from UAVs without a gripper. You will also notice that a UAV with gripper lifts off with an item in its gripper, it will become less stable.
