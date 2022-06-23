@@ -27,6 +27,8 @@ We will demonstrate how the setup works with the example [`mbzirc_seed`](https:/
 
     Once launched, the gazebo window should pop up. After a while, simulation should start running and the 2 quadrotors and 1 USV will be moving.
 
+    ![mbzirc_seed_coast](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_seed_coast.png)
+
 
 1. To bring down all the containers, run
 
