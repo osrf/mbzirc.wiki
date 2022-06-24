@@ -5,7 +5,7 @@ The final evaluation runs will be done on Open Robotics's cloud simulation platf
 The script is located in the `mbzirc/docker/compose`. Please see the [`README.md`](https://github.com/osrf/mbzirc/blob/45dfa418297fd4e759c5d8ee4ebb5d3e75bad224/docker/compose/README.md) file for usage instructions. 
 
 You will need the following in order to launch a simulation with Docker Compose:
-1. Solution Docker image
+1. [Solution Docker image](https://github.com/osrf/mbzirc/wiki/Preparing-Solution-Docker-Image)
 1. [Team configuration file](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-a-group-of-vehicles-via-yaml-to-be-released)
 
 
