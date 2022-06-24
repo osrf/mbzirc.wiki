@@ -158,7 +158,7 @@ Large objects on the other hand are too heavy for UAVs to lift. The second world
 1. Execute another demo script, [`mbzirc_ign multi_uav_demo.py `](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/launch/multi_uav_drag_demo.launch.py), that enables suction and sends velocity commands to the quadrotors to drag the large object.
 
     ```sh
-    ros2 run mbzirc_ign multi_uav_demo.py -x 5 -y -5 -z 5  
+    ros2 run mbzirc_ign multi_uav_demo.py -x -5 -y -5 -z 5  
     ```
 
     Because there is a slight slope on this vessel's deck, the object tends to slide downhill a bit. So give it an initial negative x velocity command to counter the sliding motion.
