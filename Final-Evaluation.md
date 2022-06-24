@@ -16,7 +16,7 @@ Final evaluation will be run on cloud machines on [AWS EC2](https://aws.amazon.c
 
 We will use [g3.4xlarge](https://aws.amazon.com/ec2/instance-types/g3/) instance type for all machine instances. Simulation will run headless (no GUI) on the cloud machines.
 
-For practice before final evaluation, you can either reproduce our infrastructure setup locally or on AWS EC2. We recommend testing with the same instance type on AWS as we can not guarantee that the simulation will run properly on a different cloud provider.
+For practice before final evaluation, you can either reproduce our infrastructure setup locally or on AWS EC2. Take a look at the [Simulation setup using Docker Compose](https://github.com/osrf/mbzirc/wiki/Simulation-setup-using-Docker-Compose) page on how to reproduce the simulation setup on a local machine. For testing on AWS EC@, we recommend testing with the same AWS instance type as we can not guarantee that the simulation will run properly on a different cloud provider / instance type.
 
 # Submission
 
