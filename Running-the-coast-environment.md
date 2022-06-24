@@ -99,8 +99,9 @@ After making the waypoint and velocity changes. You will need to install the wor
 
 Each vessel carries 2 large objects and 2 small objects. You will only need to identify and retrieve one of each, see [Competition Tasks and Time Penalties](https://github.com/osrf/mbzirc/wiki/Competition-Tasks-and-Time-Penalties) on testing target identification and retrieval.
 
-By default the objects are attached to the vessel and will only be detached once the target vessel is identified. If you like to testing object retrieval locally without going through target vessel identification, you can publish a topic to detach the objects:
+By default the objects are attached to the vessel and will only be detached once the target vessel is identified. If you like to test object retrieval locally without going through target vessel identification, you can publish a message to detach the objects:
 
 ```
+# Detach objects on Vessel B which is the target vessel in the coast environment
 ign topic -t "/Vessel_B/detach" -m ignition.msgs.Empty -p "unused: true"
 ```
