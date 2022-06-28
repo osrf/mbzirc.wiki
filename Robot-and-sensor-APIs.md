@@ -123,7 +123,7 @@ Additional perception sensors can be mounted on a number of slots on the UAV and
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/points`       | [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/galactic/api/sensor_msgs/msg/PointCloud2.html)         |
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/camera_info`     | [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/galactic/api/sensor_msgs/msg/CameraInfo.html)         |
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
-
+|                 | `/<ROBOT_NAME>/<SLOT>/rfsensor`       | [ros_ign_interfaces/msg/ParamVec](https://github.com/gazebosim/ros_gz/blob/galactic/ros_ign_interfaces/msg/ParamVec.msg)         |
 
 # Manipulator sensors
 
