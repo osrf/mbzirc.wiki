@@ -125,6 +125,8 @@ Additional perception sensors can be mounted on a number of slots on the UAV and
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
 | RF Range        | `/<ROBOT_NAME>/<SLOT>/rfsensor`       | [ros_ign_interfaces/msg/ParamVec](https://github.com/gazebosim/ros_gz/blob/galactic/ros_ign_interfaces/msg/ParamVec.msg)         |
 
+An example that shows how to parse a `ParamVec` message (used in RF range sensors) can be found [here](https://github.com/osrf/mbzirc/blob/main/mbzirc_seed/src/ReadRfRange.cpp).
+
 # Manipulator sensors
 
 Only one sensor payload can be mounted on the wrist of the manipulator so the <SLOT> string in the topic names is `slot0` (to be released). 
