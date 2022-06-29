@@ -79,7 +79,7 @@ There are 7 vessels in the coast environment, named `Vessel A` to `Vessel G`. Th
             </waypoints>
     ```
 
-By default, the vessels move at a speed of roughly ~1 knot. To change the a vessel's cruising speed, you can update the `<force>` parameter in the `TrajectoryFollower` plugin. Increasing the force should make it go faster while reducing the force will slow it down. The required force for moving a vessel at the specified velocity can be calculated as:
+By default, the vessels move at a speed of roughly ~1 knot. To change the vessel's cruising speed, you can update the `<force>` parameter in the `TrajectoryFollower` plugin. Increasing the force should make it go faster while reducing the force will slow it down. The required force for moving a vessel at the specified velocity can be calculated as:
 
 
 ```
