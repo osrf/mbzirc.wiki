@@ -199,7 +199,7 @@ To launch simulation with vehicle YAML configuration, rather than using `spawn.l
 ```sh
 # Launch coast environment and spawn a USV
 ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r coast.sdf"
-ros2 launch mbzirc_ign competition.launch.py world:=coast config_file:=`ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/config/coast/usv.yaml
+ros2 launch mbzirc_ign spawn_config.launch.py world:=coast config_file:=`ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/config/coast/usv.yaml
 ```
 
 We also provide a `competition.launch.py` file that takes care of launching the simulation and spawning the vehicles at the same time:
