@@ -60,9 +60,6 @@ The USV platform four available payload slots as follows:
 2. `slot1`: rear
 3. `slot2`: left
 4. `slot3`: right
-
-To be released:
-
 5. `slot4`: front left
 6. `slot5`: rear left
 7. `slot6`: front right
@@ -99,7 +96,7 @@ The base platform of the USV model can be found in the [`mbzirc_ign/models/mbzir
 ![usv_sensor_slots](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/usv_sensor_slots.png)
 
 
-## Configuring arm sensor payload on the USV (to be released)
+## Configuring arm sensor payload on the USV
 
 The arm on the USV has one sensor slot on the wrist. To configure the sensor to mount on the arm, specify using the `arm_payload_slot0` argument when spawning the USV:
 
@@ -170,7 +167,7 @@ payload:
 
 An example USV config file with arm sensor payload configuration can be found in [`mbzirc_ign/config/single_usv_with_arm_gripper_config.yaml`](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/single_usv_with_arm_gripper_config.yaml).
 
-### Configuring a group of vehicles via YAML (to be released)
+### Configuring a group of vehicles via YAML
 
 To specify multiple vehicles, make use of the YAML array syntax:
 [`mbzirc_ign/config/coast/config_team.yaml`](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/config/coast/config_team.yaml)
