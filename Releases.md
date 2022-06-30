@@ -5,7 +5,7 @@
 * Added `rssi` field to comms Dataframe message. (Requires upstream ign-gazebo6 release)
 * Support configuring arm sensor payload. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-arm-sensor-payload-on-the-usv).
 * Added 4 more USV sensor payload slots: front left, rear left, front right, rear right. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-usv-platform-payloads).
-* Updated thruster joint rotation limits to match specification
+* Updated thruster joint rotation limits to match official [specification](https://www.mbzirc.com/grand-challenge#loop-10). Changed from [-90, 90] (left to right) to [0, 180] (front to back).
 * Added single entry point for launching simulation and spawning an array of vehicles. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#spawning-yaml-configurations).
 * Added USV hardware interface APIs. [Doc](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#usv-hardware-interface).
 * Added example team solution with simple UAV and USV controllers in a new [`mbzirc_seed`](https://github.com/osrf/mbzirc/tree/main/mbzirc_seed) package.
