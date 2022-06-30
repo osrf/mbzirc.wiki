@@ -129,6 +129,15 @@ Additional perception sensors can be mounted on a number of slots on the UAV and
 The bridge from the simulator to ROS 2 flattens this map by appending a prefix to each group of parameters `param_<NUM>`.
 An example that shows how to parse a `ParamVec` message can be found [here](https://github.com/osrf/mbzirc/blob/main/mbzirc_seed/src/ReadRfRange.cpp). The code in the example un-flattens this into one entry per competitor platform. Since we are trying to update an entire model at once, we temporarily store the values in the "Entry" structure, to then be copied over once all parameters are parsed.
 
+## USV Payload Sensors
+
+The simulator has a `mbzirc_naive_3d_scanning_radar` radar model available. You should only mount this sensor on the USV and not the UAVs.
+
+| Sensor type     | ROS topic                                     | Message type              |
+|-----------------|-----------------------------------------------|---------------------------|
+| Radar      | `/<ROBOT_NAME>/<SLOT>/radar/scan`                    | [radar_msgs/msg/RadarScan](https://github.com/ros-perception/radar_msgs/blob/ros2/msg/RadarScan.msg)     |
+
+
 # Manipulator sensors
 
 Only one sensor payload can be mounted on the wrist of the manipulator so the <SLOT> string in the topic names is `slot0` (to be released). 
