@@ -125,7 +125,7 @@ Additional perception sensors can be mounted on a number of slots on the UAV and
 |                 | `/<ROBOT_NAME>/<SLOT>/optical/image_raw`       | [sensor_msgs/msg/Image](https://docs.ros2.org/galactic/api/sensor_msgs/msg/Image.html)         |
 | RF Range        | `/<ROBOT_NAME>/<SLOT>/rfsensor`       | [ros_ign_interfaces/msg/ParamVec](https://github.com/gazebosim/ros_gz/blob/galactic/ros_ign_interfaces/msg/ParamVec.msg)         |
 
-**Note about the RF range sensor:** The parameters coming from the simulator are stored in a nested map.
+**Note about the RF range sensor:** There are 2 models available: `mbzirc_rf_range` and `mbzirc_rf_long_range`. However,all vehicles must use the same model. The parameters coming from the simulator are stored in a nested map.
 The bridge from the simulator to ROS 2 flattens this map by appending a prefix to each group of parameters `param_<NUM>`.
 An example that shows how to parse a `ParamVec` message can be found [here](https://github.com/osrf/mbzirc/blob/main/mbzirc_seed/src/ReadRfRange.cpp). The code in the example un-flattens this into one entry per competitor platform. Since we are trying to update an entire model at once, we temporarily store the values in the "Entry" structure, to then be copied over once all parameters are parsed.
 
