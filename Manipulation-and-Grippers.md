@@ -59,8 +59,8 @@ The USV supports one robot manipulator mounted on its platform. The arm provided
     ros2 topic echo /usv/arm/wrist/joint/wrench
 
     # gripper finger force and torque feedback
-    ros2 topic /usv/arm/gripper/joint/finger_right/wrench
-    ros2 topic /usv/arm/gripper/joint/finger_left/wrench
+    ros2 topic echo /usv/arm/gripper/joint/finger_right/wrench
+    ros2 topic echo /usv/arm/gripper/joint/finger_left/wrench
     ```
 
 # UAV with gripper
