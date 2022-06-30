@@ -1,4 +1,4 @@
-1. **When installing from source, there are errors with missing dependencies**
+1. **When installing from source, there are errors with missing dependencies.**
      * A: Run the `rosdep` step (see [README.md](https://github.com/osrf/mbzirc/blob/main/README.md)) again to make sure all libraries are installed, especially when a new version is released.
 
 1.  **I see these red error messages printed in the console when launching simulation or spawning a robot:**
