@@ -3,7 +3,7 @@
 ### 2022-xx-xx (to be released)
 * Bumped communications tx power from 20 to 25 dBm to increase comms range slightly
 * Added `rssi` field to comms Dataframe message. (Requires upstream ign-gazebo6 release)
-* Support configuring arm sensor payload. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-arm-sensor-payload-on-the-usv-to-be-released).
+* Support configuring arm sensor payload. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-arm-sensor-payload-on-the-usv).
 * Added 4 more USV sensor payload slots: front left, rear left, front right, rear right. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-usv-platform-payloads).
 * Updated thruster joint rotation limits to match specification
 * Added single entry point for launching simulation and spawning an array of vehicles. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#spawning-yaml-configurations).
@@ -11,10 +11,15 @@
 * Added example team solution with simple UAV and USV controllers in a new [`mbzirc_seed`](https://github.com/osrf/mbzirc/tree/main/mbzirc_seed) package.
 * Added Docker files for cloud simulation
 * Reduced size of vessels B, C, D and G
+* Updated large object geometry
     * Clear local cache to trigger downloading updated models:
         ```
-        rm -fr ~/.ignition/fuel/fuel.ignitionrobotics.org/openrobotics/models/vessel*
+        rm -fr ~/.ignition/fuel/fuel.ignitionrobotics.org/openrobotics/models/*
         ```
+* Added new maritime radar model, `mbzirc_naive_3d_scanning_model`. This replaces the other radar models and should be the only one used in final evaluation. [Doc](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#usv-payload-sensors).
+* Added 2 RF-based range sensor models, `mbzirc_rf_range` and `mbzirc_rf_long_range`. You can only pick one model to use, i.e. all vehicles must use the same RF range sensor. [Doc](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#uav-and-usv-payload-sensors).
+* Added UAV object grasping demos. [Doc](https://github.com/osrf/mbzirc/wiki/Manipulation-and-Grippers#uavs-object-grasping-demos).
+* Added docker compose scripts for testing team solution locally. [Doc](https://github.com/osrf/mbzirc/wiki/Simulation-setup-using-Docker-Compose)
 
 
 ### 2022-05-13
