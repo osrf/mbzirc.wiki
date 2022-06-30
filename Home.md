@@ -29,6 +29,7 @@ Here are some resources to help you get started using the MBZIRC Simulator:
 * [Bridging to ROS1](https://github.com/osrf/mbzirc/wiki/Bridging-to-ROS1)
 
 ## Customizations
+**Note: Customizations are no longer allowed for final evaluation in the simulation phase**
 * [Custom sensors](https://github.com/osrf/mbzirc/wiki/Custom-Sensors)
 * [Custom arm mount](https://github.com/osrf/mbzirc/wiki/Custom-arm-mount)
 * [Custom arm](https://github.com/osrf/mbzirc/wiki/Custom-Arm)
