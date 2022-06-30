@@ -23,7 +23,7 @@ For practice before final evaluation, you can either reproduce our infrastructur
 Submission should include:
 * One solution docker image
     * Only one solution image should be submitted. The same solution will be used for all vehicles. An argument will be passed to the container to indicate the vehicle it is associated with.
-* One [yaml configuration file](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-a-group-of-vehicles-via-yaml-to-be-released) containing all vehicles and sensor payloads to be spawned into simulation.
+* One [yaml configuration file](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-a-group-of-vehicles-via-yaml) containing all vehicles and sensor payloads to be spawned into simulation.
 
 Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/wiki/Preparing-Solution-Docker-Image) page for information on how to prepare your Docker image for submission.
 
