@@ -1,5 +1,3 @@
-**This page is in a draft state**
-
 This page shows how to integrate a custom arm in the MBZIRC simulator. The two main steps are:
 * [creating a model description](#creating-a-model-description)
 * [bridging the arm topics](#bridging-the-arm-topics)
