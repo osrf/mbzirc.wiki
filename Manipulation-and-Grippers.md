@@ -99,9 +99,7 @@ The quadrotor and hexrotor supports grippers mounted on the bottom of the UAV pl
 
 Note that the UAVs with grippers have stronger motors and different controller parameters so they can take off with heavier mass and grasp objects ~1kg. Their flight behavior will be different from UAVs without a gripper. You will also notice that a UAV with gripper lifts off with an item in its gripper, it will become less stable.
 
-## UAVs Object Grasping Demos (to be released)
-
-**Note: These demos depend on changes in the core Ignition libraries that have to been released yet**
+## UAVs Object Grasping Demos
 
 If you are testing UAV grasping in the Simple Demo or Coast environment, please note that the objects only become free to move once the target vessel has been identified, see the [Objects On Vessel](https://github.com/osrf/mbzirc/wiki/Running-the-coast-environment#objects-on-vessel) section.
 
