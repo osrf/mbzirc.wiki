@@ -34,7 +34,7 @@
     * ignition-utils 1.4.0
     * ignition-cmake 2.12.1
     * sdformat 12.5.0
-* ros_ign: `galactic` branch. Commit `94abe668a8e5ef8cfad9059f9e8ce125f12415c6`
+* ros_gz: `galactic` branch. Commit `94abe668a8e5ef8cfad9059f9e8ce125f12415c6`
 
 ### 2022-05-13
 * Added custom sensor examples
