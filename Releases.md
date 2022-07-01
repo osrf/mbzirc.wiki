@@ -1,6 +1,6 @@
 ## Release Notes:
 
-### 2022-xx-xx (to be released)
+### 2022-06-30
 * Bumped communications tx power from 20 to 25 dBm to increase comms range slightly
 * Added `rssi` field to comms Dataframe message. (Requires upstream ign-gazebo6 release)
 * Support configuring arm sensor payload. [Doc](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-arm-sensor-payload-on-the-usv).
@@ -20,7 +20,21 @@
 * Added 2 RF-based range sensor models, `mbzirc_rf_range` and `mbzirc_rf_long_range`. You can only pick one model to use, i.e. all vehicles must use the same RF range sensor. [Doc](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#uav-and-usv-payload-sensors).
 * Added UAV object grasping demos. [Doc](https://github.com/osrf/mbzirc/wiki/Manipulation-and-Grippers#uavs-object-grasping-demos).
 * Added docker compose scripts for testing team solution locally. [Doc](https://github.com/osrf/mbzirc/wiki/Simulation-setup-using-Docker-Compose)
-
+* [Docker image](https://hub.docker.com/layers/mbzirc/osrf/mbzirc/mbzirc_sim_latest/images/sha256-858fb039e8f97f2731d5c5999558c02e90e65d405648aa01e847f625c364b8b3?context=explore)
+* Ignition library dependencies:
+    * ignition-gazebo 6.10.0
+    * ignition-gui 6.4.0
+    * ignition-sensors 6.6.0
+    * ignition-rendering 6.5.0
+    * ignition-physics 5.2.0
+    * ignition-math 6.11.0
+    * ignition-transport 11.1.0
+    * ignition-msgs 8.5.0
+    * ignition-fuel-tool 7.0.0
+    * ignition-utils 1.4.0
+    * ignition-cmake 2.12.1
+    * sdformat 12.5.0
+* ros_ign: `galactic` branch. Commit `94abe668a8e5ef8cfad9059f9e8ce125f12415c6`
 
 ### 2022-05-13
 * Added custom sensor examples
