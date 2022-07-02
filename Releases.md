@@ -20,6 +20,7 @@
 * Added 2 RF-based range sensor models, `mbzirc_rf_range` and `mbzirc_rf_long_range`. You can only pick one model to use, i.e. all vehicles must use the same RF range sensor. [Doc](https://github.com/osrf/mbzirc/wiki/Robot-and-sensor-APIs#uav-and-usv-payload-sensors).
 * Added UAV object grasping demos. [Doc](https://github.com/osrf/mbzirc/wiki/Manipulation-and-Grippers#uavs-object-grasping-demos).
 * Added docker compose scripts for testing team solution locally. [Doc](https://github.com/osrf/mbzirc/wiki/Simulation-setup-using-Docker-Compose)
+* Tagged `v4`
 * [Docker image](https://hub.docker.com/layers/mbzirc/osrf/mbzirc/mbzirc_sim_latest/images/sha256-858fb039e8f97f2731d5c5999558c02e90e65d405648aa01e847f625c364b8b3?context=explore)
 * Ignition library dependencies:
     * ignition-gazebo 6.10.0
