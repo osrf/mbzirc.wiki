@@ -24,6 +24,13 @@ The `/mbzirc/phase` phase topic provides status on the current phase of the simu
 * **large_object_retrieve_success**: The large target object has been successfully retrieved.
 * **finished**: Competition ended. All targets have been identified / retrieved. Simulation should now be paused.
 
+**The tasks in simulation must be completed in the following sequence in simulation**:
+
+Identify target vessel -> Identify small object -> Identify large object -> Retrieve small object -> Retrieve large object -> Move onto the next target vessel
+
+Everytime a task is successfully completed, a different phase string should be published to the `/mbzirc/phase` topic. One the last last large object is retrieved (there may be up to 2 target vessels), simulation ends and the time is recorded. The total score is the completion time + time penalties.
+
+
 ## Identifying Targets
 
 As per rulebook, the teams should stream live video to the operator who will in turn provide a boolean true / false response to indicate if identification is successful or not. The following sections illustrate how this interaction is done in simulation.
