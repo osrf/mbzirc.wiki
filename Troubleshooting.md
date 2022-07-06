@@ -29,7 +29,7 @@
 
         ```sh
         # kill proceses launched by the simulator
-        killall -9 parameter_bridge pose_tf_broadcaster optical_frame_publisher video_target_relay fixed_wing_bridge
+        killall -9 parameter_bridge pose_tf_broadcaster optical_frame_publisher video_target_relay fixed_wing_bridge usv_bridge
         pkill -9 -f 'ign gazebo'
 
         # others if needed
