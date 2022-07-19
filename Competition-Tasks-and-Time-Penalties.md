@@ -165,7 +165,7 @@ Here are steps to test target reporting:
 
     ```
     # set low z pos so it can see the obj without hitting the mainsail part of the boat
-    ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 24.2, y:26.2, z:2}'
+    ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 24.4, y:26.25, z:1.5}'
     ```
 
 1. The command below incorrect reports the small target object by specifying the wrong image position. An `small_object_id_failure_1` event should be triggered and published to the ro2 topic, logged in `events.yml`, and the score will increase by 240s.
@@ -184,7 +184,7 @@ Here are steps to test target reporting:
 
     ```
     # set low z pos so it can see the obj without hitting the mainsail part of the boat
-    ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 24.8, y:24, z:2}'
+    ign service -s /world/simple_demo/set_pose --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300 --req 'name: "quadrotor_1", position: {x: 25.2, y:24.2, z:1.5}'
     ```
 
 1. You can either report its correct position to finish the run or incorrectly report it 3 times to see `large_object_id_failure_1`, `large_object_id_failure_2`, and `large_object_id_failure_3` events logged. 
