@@ -228,7 +228,7 @@ Here are steps to test target reporting:
     ign service -s /mbzirc/skip_to_phase --reqtype ignition.msgs.StringMsg --reptype ignition.msgs.Boolean --timeout 300 --req 'data: "large_object_id_success"'
     ```
 
-    You can confirm this by checking the current phase using `ros2 topic echo /mbzirc/phase`
+    You can confirm this by checking the current phase using `ros2 topic echo /mbzirc/phase` and it should print out `data: large_object_id_success`.
 
 1. We will also need to detach all the objects on the target vessel.
 
