@@ -29,9 +29,9 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
 
 ## Instructions 
 
-** This section is in a draft state **
+**This section is in a draft state**
 
-1. Install the [AWS CLI](https://aws.amazon.com/cli/) tool and configure it with your teams credentials. Unique login credentials will be provided to each team. 
+1. Install the [AWS CLI](https://aws.amazon.com/cli/) tool and configure it with your teams credentials. Unique AWS credentials will be provided to you. 
 
 1. Use the `mbzirc_submit.bash` script to tag and upload your docker image. Usage:
 
@@ -44,11 +44,20 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
     * `upstream_tag`: This is the tag you want associated with your image when uploaded to the repository. This will let you version your docker images. Please specify either `dry_run` or `final_evaluation`
     * `config_file`: Path to your [yaml configuration file](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-a-group-of-vehicles-via-yaml) containing all vehicles and sensor payloads to be spawned into simulation
 
-    For example, if your team name is `foo`, you have built the example solution docker image called `mbzirc_seed:latest`, and you want to submit this image for dry run:
+    For example, if your team name is `foo`, you have built the [example solution docker image]((https://github.com/osrf/mbzirc/wiki/Preparing-Solution-Docker-Image)) called `mbzirc_seed:latest`, and you want to submit this image for dry run:
 
     ```sh
     bash mbzirc_submit.bash foo mbzirc_seed latest dry_run
     ```
+
+    As for submitting your solution for final evaluation:
+
+
+    ```sh
+    bash mbzirc_submit.bash foo mbzirc_seed latest final_evaluation
+    ```
+
+
     This script will log you into docker, tag your image, push the image to your repository on AWS, and upload your config file to your s3 bucket on AWS.
 
 
