@@ -35,7 +35,7 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
 
     1. Run the command:
 
-        ```
+        ```sh
         aws configure
         ```
 
@@ -43,7 +43,7 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
 
     1. Use [named profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html). Open `~/.aws/credentials` and add a new profile:
 
-        ```
+        ```sh
         [mbzirc_user]
         aws_access_key_id=<your_aws_access_key_id>
         aws_secret_access_key=<your_aws_secrete_access_key>
@@ -51,7 +51,7 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
 
         Then set the env variable:
 
-        ```
+        ```sh
         export AWS_PROFILE=mbzirc_user
         ```
 
@@ -86,7 +86,7 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
 
     Here is an example output of successful submission:
 
-    ```
+    ```sh
     Logging into docker
     WARNING! Your password will be stored unencrypted in /home/developer/.docker/config.json.
     Configure a credential helper to remove this warning. See
