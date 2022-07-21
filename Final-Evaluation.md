@@ -31,7 +31,30 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
 
 **This section is in a draft state**
 
-1. Install the [AWS CLI](https://aws.amazon.com/cli/) tool and configure it with your teams credentials. Unique AWS credentials will be provided to you. 
+1. Install the [AWS CLI](https://aws.amazon.com/cli/) tool and configure it with your teams credentials. Unique AWS credentials will be provided to you. To configure `aws` to use your keys, you can either:
+
+    1. Run the command:
+
+        ```
+        aws configure
+        ```
+
+        Enter the keys and keep other settings the default.
+
+    1. Use [named profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html). Open `~/.aws/credentials` and add a new profile:
+
+        ```
+        [mbzirc_user]
+        aws_access_key_id=<your_aws_access_key_id>
+        aws_secret_access_key=<your_aws_secrete_access_key>
+        ```
+
+        Then set the env variable:
+
+        ```
+        export AWS_PROFILE=mbzirc_user
+        ```
+
 
 1. Use the `mbzirc_submit.bash` script to tag and upload your docker image. Usage:
 
