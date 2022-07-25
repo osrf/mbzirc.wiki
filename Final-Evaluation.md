@@ -39,7 +39,7 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
         aws configure
         ```
 
-        Enter the keys and keep other settings the default.
+        Enter the keys and keep other settings the default. Default region should be `us-east-1`.
 
     1. Use [named profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html). Open `~/.aws/credentials` and add a new profile:
 
