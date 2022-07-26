@@ -29,8 +29,6 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
 
 ## Instructions 
 
-**This section is in a draft state**
-
 1. Install the [AWS CLI](https://aws.amazon.com/cli/) tool and configure it with your teams credentials. Unique AWS credentials will be provided to you. To configure `aws` to use your keys, you can either:
 
     1. Run the command:
