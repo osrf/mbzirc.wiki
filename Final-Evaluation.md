@@ -60,7 +60,7 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
     bash mbzirc_submit.bash <team_name> <local_docker_image> <local_tag> <upstream_tag> <config_file>
     ```
 
-    * `team_name`: This is the name of your team. Must be lowercase letters. This is also the name of your Docker repository.
+    * `team_name`: Please use the team name in the credentials provided to you. Must be lowercase letters. This is also the name of your Docker repository.
     * `local_docker_image`: This is the name of your Docker image. If you type `docker image list`, you should use the appropriate name under the `REPOSITORY` column.
     * `local_tag`: This is the tag associated with your docker image. A common tag is 'latest'.
     * `upstream_tag`: This is the tag you want associated with your image when uploaded to the repository. This will let you version your docker images. Please specify either, `test`, `dry_run` or `final_evaluation`
