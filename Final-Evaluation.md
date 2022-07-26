@@ -63,7 +63,7 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
     * `team_name`: This is the name of your team. Must be lowercase letters. This is also the name of your Docker repository.
     * `local_docker_image`: This is the name of your Docker image. If you type `docker image list`, you should use the appropriate name under the `REPOSITORY` column.
     * `local_tag`: This is the tag associated with your docker image. A common tag is 'latest'.
-    * `upstream_tag`: This is the tag you want associated with your image when uploaded to the repository. This will let you version your docker images. Please specify either `dry_run` or `final_evaluation`
+    * `upstream_tag`: This is the tag you want associated with your image when uploaded to the repository. This will let you version your docker images. Please specify either, `test, `dry_run` or `final_evaluation`
     * `config_file`: Path to your [yaml configuration file](https://github.com/osrf/mbzirc/wiki/UAV-and-USV-Payload-Configurations#configuring-a-group-of-vehicles-via-yaml) containing all vehicles and sensor payloads to be spawned into simulation
 
     For example, if your team name is `foo`, you have built the [example solution docker image]((https://github.com/osrf/mbzirc/wiki/Preparing-Solution-Docker-Image)) called `mbzirc_seed:latest`, you want to submit this image for dry run, and there is a `team.yaml` in the current path:
