@@ -54,7 +54,7 @@ Please see the [Preparing Solution Docker Image](https://github.com/osrf/mbzirc/
         ```
 
 
-1. Use the `mbzirc_submit.bash` script to tag and upload your docker image. Usage:
+1. Use the [`mbzirc_submit.bash`](https://github.com/osrf/mbzirc/blob/main/docker/submission/mbzirc_submit.bash) script to tag and upload your docker image. Usage:
 
     ```sh
     bash mbzirc_submit.bash <team_name> <local_docker_image> <local_tag> <upstream_tag> <config_file>
