@@ -24,7 +24,7 @@ The `/mbzirc/phase` phase topic provides status on the current phase of the simu
 * **large_object_retrieve_success**: The large target object has been successfully retrieved.
 * **finished**: Competition ended. All targets have been identified / retrieved. Simulation should now be paused.
 
-**The tasks in simulation must be completed in the following sequence in simulation**:
+**The tasks in simulation must be completed in the following sequence**:
 
 Identify target vessel -> Identify small object -> Identify large object -> Retrieve small object -> Retrieve large object -> Move onto the next target vessel
 
