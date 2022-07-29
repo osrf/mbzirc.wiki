@@ -147,13 +147,13 @@ Large objects on the other hand are too heavy for UAVs to lift. The second world
     ros2 launch mbzirc_ros competition_local.launch.py ign_args:="-v 4 -r test/multi_drone_drag.sdf"
     ```
 
-1. Spawn 2 quadrotors over a large object by running our demo spawn script, [`multi_uav_demo.py`](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/examples/multi_uav_demo.py):
+1. Spawn 2 quadrotors over a large object by running our demo spawn script, [`multi_uav_drag_demo.launch.py `](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/launch/multi_uav_drag_demo.launch.py):
 
     ```sh
     ros2 launch mbzirc_ign multi_uav_drag_demo.launch.py
     ```
 
-1. Execute another demo script, [`mbzirc_ign multi_uav_demo.py `](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/launch/multi_uav_drag_demo.launch.py), that enables suction and sends velocity commands to the quadrotors to drag the large object.
+1. Execute another demo script, [`multi_uav_demo.py`](https://github.com/osrf/mbzirc/blob/main/mbzirc_ign/examples/multi_uav_demo.py), that enables suction and sends velocity commands to the quadrotors to drag the large object.
 
     ```sh
     ros2 run mbzirc_ign multi_uav_demo.py -x -5 -y -5 -z 5  
