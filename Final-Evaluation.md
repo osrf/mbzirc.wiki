@@ -1,5 +1,3 @@
-**This page is in a draft state**
-
 The page provides information on the infrastructure setup will be using for final evaluation. It also includes details on team solution submission.
 
 
