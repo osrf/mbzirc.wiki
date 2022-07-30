@@ -34,6 +34,11 @@ Here are some resources to help you get started using the MBZIRC Simulator:
 * [Custom arm mount](https://github.com/osrf/mbzirc/wiki/Custom-arm-mount)
 * [Custom arm](https://github.com/osrf/mbzirc/wiki/Custom-Arm)
 
+## Final Evaluation
+* [Final evaluation and submission process](https://github.com/osrf/mbzirc/wiki/Final-Evaluation)
+* [Preparing solution Docker image](https://github.com/osrf/mbzirc/wiki/Preparing-Solution-Docker-Image)
+* [Simulation setup using Docker compose](https://github.com/osrf/mbzirc/wiki/Simulation-setup-using-Docker-Compose)
+
 # Other Resources
 
 * [Releases](https://github.com/osrf/mbzirc/wiki/Releases)
