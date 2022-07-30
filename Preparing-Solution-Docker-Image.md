@@ -1,5 +1,3 @@
-**This page is in a draft state**
-
 The solution to be submitted for final evaluation should be in the form of a Docker image. The **same image** will be deployed for all vehicles that you specify in the team configuration file. We will pass an argument when launching a Docker container from your Docker image to let it know which vehicle it will be associated with so you can determine what processes to run. 
 
 ## Example Solution code
