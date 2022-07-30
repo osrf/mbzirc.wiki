@@ -1,5 +1,33 @@
 ## Release Notes:
 
+### 2022-07-29
+
+* Revert thruster joint rotation limits
+* Add long range HD camera, `mbzirc_hd_long_range_camera`
+* Add lightweight suction gripper, `mbzirc_suction_gripper_light`
+* Enable simulation log recording
+* Fix radar sample cluster count
+* Support changing video streams between target reports
+* Fix sensor payload topic mapping when loading from config file
+* Add solution submission script. [Doc](https://github.com/osrf/mbzirc/wiki/Final-Evaluation#submission).
+* Tagged `v4_1`
+* [Docker image](https://hub.docker.com/layers/mbzirc/osrf/mbzirc/mbzirc_sim_latest/images/sha256-70be79fd4b28584c1791ec01b7335e973a56d971e42546d43286bd41b7912b52?context=explore)
+* Ignition library dependencies:
+    * ignition-gazebo 6.10.0
+    * ignition-gui 6.4.0
+    * ignition-sensors 6.6.0
+    * ignition-rendering 6.5.1
+    * ignition-physics 5.2.0
+    * ignition-common 4.5.1
+    * ignition-math 6.11.0
+    * ignition-transport 11.1.0
+    * ignition-msgs 8.5.0
+    * ignition-fuel-tool 7.0.0
+    * ignition-utils 1.4.0
+    * ignition-cmake 2.12.1
+    * sdformat 12.5.0
+* ros_gz: `galactic` branch. Commit `94abe668a8e5ef8cfad9059f9e8ce125f12415c6`
+
 ### 2022-06-30
 * Bumped communications tx power from 20 to 25 dBm to increase comms range slightly
 * Added `rssi` field to comms Dataframe message. (Requires upstream ign-gazebo6 release)
