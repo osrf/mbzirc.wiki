@@ -38,6 +38,7 @@ Here are some resources to help you get started using the MBZIRC Simulator:
 * [Final evaluation and submission process](https://github.com/osrf/mbzirc/wiki/Final-Evaluation)
 * [Preparing solution Docker image](https://github.com/osrf/mbzirc/wiki/Preparing-Solution-Docker-Image)
 * [Simulation setup using Docker compose](https://github.com/osrf/mbzirc/wiki/Simulation-setup-using-Docker-Compose)
+* [Simulation logs](https://github.com/osrf/mbzirc/wiki/Simulation-logs)
 
 # Other Resources
 
