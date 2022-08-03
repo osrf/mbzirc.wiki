@@ -26,7 +26,7 @@ The `playback/state.tlog` file is a recording of the entire simulation run, whic
     ```
     gedit `ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/worlds/playback.sdf
     ```
-    and replace the path: `<playback_path>/tmp/ign/mbzirc/playback</playback_path>`
+    and replace the path: `<playback_path>/tmp/ign/mbzirc/playback</playback_path>` to point to the parent directory of the log file (not the `state.tlog` file itself).
 
 1. Launch the simulator in playback mode:
 
