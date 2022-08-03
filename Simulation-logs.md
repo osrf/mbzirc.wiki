@@ -34,7 +34,11 @@ The `playback/state.tlog` file is a recording of the entire simulation run, whic
     ign gazebo -v 4 `ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/worlds/playback.sdf
     ```
 
-    This should take some time to load.
+    This should take some time to load. You can ignore these warnings:
+
+    ```
+    Error [parser.cc:826] Error parsing XML from string: Error=XML_ERROR_EMPTY_DOCUMENT ErrorID=15 (0xf) Line number=0
+    ```
 
 1. Hit Play - it may take a few seconds to start but the log should start playing.
 
