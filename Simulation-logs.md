@@ -21,6 +21,13 @@ You should see several directories with alphanumeric characters as the directory
 
 The `playback/state.tlog` file is a recording of the entire simulation run, which can be played back using the simulator. To playback the log:
 
+1. Edit the playback.sdf file to point to the directory containing your `state.tlog`:
+
+    ```
+    gedit `ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/worlds/playback.sdf
+    ```
+    and replace the path: `<playback_path>/tmp/ign/mbzirc/playback</playback_path>`
+
 1. Launch the simulator in playback mode:
 
     ```sh
