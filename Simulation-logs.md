@@ -25,8 +25,8 @@ Notes:
 
 * if you see a `state.tlog-journal` file in the same `playback` directory, that means simulation probably did not shut down gracefully and the log file is in a bad state. You may be able recover the file by running:
 
-    ```
-    # recover the log file
+    ```sh
+    # recover the log file - this may take a few mins
     sqlite3 state.tlog ".recover" | sqlite3 new.tlog
 
     # if the above command works fine, rename the new log file back to state.tlog
