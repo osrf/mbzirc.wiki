@@ -19,7 +19,9 @@ You should see several directories with alphanumeric characters as the directory
     └── state.tlog
 ```
 
-The `playback/state.tlog` file is a recording of the entire simulation run, which can be played back using the simulator. To playback the log:
+The `playback/state.tlog` file is a recording of the entire simulation run, which can be played back using the simulator. Note for log files downloaded from s3, they require models stored in the same paths as the one in the mbzirc docker container (i.e. /home/developer/mbzirc_ws/`. The easiest way to play back the log files is to run them inside docker.
+
+To playback the log:
 
 1. Edit the playback.sdf file to point to the directory containing your `state.tlog`:
 
