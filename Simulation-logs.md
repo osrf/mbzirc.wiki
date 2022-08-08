@@ -60,3 +60,5 @@ To playback the log:
 
 
     ![mbzirc_log_playback](https://raw.githubusercontent.com/wiki/osrf/mbzirc/images/mbzirc_log_playback.png)
+
+    You can also use the playback scrubber to fast forward / rewind to a particular time in the run. However, note that for large simulation environments like MBZIRC, the operation may take a few mins to complete.
