@@ -157,7 +157,7 @@ Here are steps to test target reporting:
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["vessel", "0", "0"]}'
     ```
 
-1. Report the correct target vessel. You should see a `vessel_id_success` string in the ros2 topic and the in `events.yml` log.
+1. Report the correct target vessel. You should see a `vessel_id_success` string in the ros2 topic and the in `events.yml` log. Note that the 2D position must be specified with respect to the original resolution of the camera and not the resolution of the image stream (if the stream has been compressed or reduced in size).
 
     ```sh
     ros2 topic pub --once /quadrotor_1/mbzirc/target/stream/report ros_ign_interfaces/msg/StringVec '{data: ["vessel", "640", "480"]}'
