@@ -64,8 +64,8 @@ This API takes a String Vector data message. The elements in the string vector a
     * `vessel`: target being identified is a vessel
     * `small`: target being identified is a small object on the vessel
     * `large`: target being identified is a large object on the vessel
-* `image_x_pos`: X position in the 2D image that is being streamed to the `/mbzirc/target/stream/start` topic
-* `image_y_pos`: Y position in the 2D image that is being streamed to the `/mbzirc/target/stream/start` topic
+* `image_x_pos`: X position in the 2D image. The 2D position must be specified with respect to the original resolution of the camera and not the resolution of the image stream.
+* `image_y_pos`: Y position in the 2D image. The 2D position must be specified with respect to the original resolution of the camera and not the resolution of the image stream.
 
 Here is an example of reporting a target using the command line:
 
