@@ -1,5 +1,30 @@
 ## Release Notes:
 
+### 2022-08-17
+
+* Reduce log recording rate
+* Save target images when targets are reported
+    * adds `ros-galactic-cv-bridge` package dependency
+* Support configuring wavefield params in GameLogicPlugin
+* Fix reporting targets from RGBD camera
+* Tagged `v4_2`
+* [Docker image](https://hub.docker.com/layers/187049127/osrf/mbzirc/mbzirc_sim_latest/images/sha256-97f4677bebe18adb36b1e151fc1a2f5d8017f68b89617b8977f3f75d260292f3?context=explore)
+* Ignition library dependencies:
+    * ignition-gazebo 6.11.0
+    * ignition-gui 6.4.0
+    * ignition-sensors 6.6.0
+    * ignition-rendering 6.5.1
+    * ignition-physics 5.2.0
+    * ignition-common 4.5.2
+    * ignition-math 6.11.0
+    * ignition-transport 11.2.0
+    * ignition-msgs 8.6.0
+    * ignition-fuel-tool 7.1.0
+    * ignition-utils 1.4.0
+    * ignition-cmake 2.14.1
+    * sdformat 12.5.0
+* ros_gz: `galactic` branch. Commit `94abe668a8e5ef8cfad9059f9e8ce125f12415c6`
+
 ### 2022-07-29
 
 * Revert thruster joint rotation limits
