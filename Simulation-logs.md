@@ -23,7 +23,7 @@ The `playback/state.tlog` file is a recording of the entire simulation run, whic
 
 Notes:
 
-* if you see a `state.tlog-journal` file in the same `playback` directory, that means simulation probably did not shut down gracefully and the log file is in a bad state. You may be able recover the file by running:
+* if you see a `state.tlog-journal` file in the same `playback` directory, that means simulation probably did not shut down gracefully and the log file is in a bad state. For example, during dry run we do not intend to execute the run for the full duration of the challenge and will manually kill the simulation after some time. You may be able recover the file by running:
 
     ```sh
     # recover the log file - this may take a few mins
