@@ -34,3 +34,6 @@ We will demonstrate how the setup works with the example [`mbzirc_seed`](https:/
     docker compose -f mbzirc_compose.yaml down 
     ```
  
+## Troubleshooting
+
+* If you have an issue spawning more than 8 or 9 robots in simulation after launching the whole setup using docker compose, please try commenting out the [ROS_LOCALHOST_ONLY=1](https://github.com/osrf/mbzirc/blob/v4/docker/compose/gen_docker_compose.py#L79) line.
