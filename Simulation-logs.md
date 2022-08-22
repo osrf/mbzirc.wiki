@@ -6,7 +6,9 @@ The teams can download logs for the runs using AWS CLI. See the [submission inst
 aws s3 sync s3://cloudsim-mbzirc-logs/<team_name>/ logs
 ```
 
-You should see several directories with alphanumeric characters as the directory name. These are unique ids of the runs that have been executed on the cloud simulation platform. Here are the contents inside each run directory:
+You should see several directories with alphanumeric characters as the directory name. These are unique ids of the runs that have been executed on the cloud simulation platform. 
+
+Extract the compressed file with the name `<run_id>.tar.gz`. Here are the contents inside each run directory:
 
 ```
 <run_id>
