@@ -74,7 +74,7 @@ To playback the log:
     vim `ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/worlds/playback.sdf
     ```
 
-    and replace the path: `<playback_path>/tmp/ign/mbzirc/playback</playback_path>` to point to the parent directory of the log file (not the `state.tlog` file itself).
+    and replace the path: `<playback_path>/tmp/ign/mbzirc/playback</playback_path>` to point to the parent directory of the log file (not the `state.tlog` file itself). Do not build / reinstall the workspace otherwise it will override the changes you just made.
 
 1. Launch the simulator in playback mode inside the container:
 
