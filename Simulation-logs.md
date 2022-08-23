@@ -35,18 +35,48 @@ Notes:
     mv new.tlog state.tlog
     ```
 
-* For log files downloaded from s3, they require models to be stored in the same paths as the one in the mbzirc docker container (i.e. `/home/developer/mbzirc_ws/`. The easiest way to play back the log files is to run them inside docker.
+
+**For log files downloaded from s3, they require models to be stored in the same paths as the one in the mbzirc docker container (i.e. `/home/developer/mbzirc_ws/`. The easiest way to play back the log files is to run them inside docker.**
 
 To playback the log:
 
-1. Edit the playback.sdf file to point to the directory containing your `state.tlog`:
+1. Launch the mbzirc_sim docker container:
 
+    ```sh
+    cd <path_to_mbzirc>/docker
+    bash run.bash osrf/mbzirc:mbzirc_sim_latest
     ```
-    gedit `ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/worlds/playback.sdf
+
+1. The playback log requires access to meshes that are dynamically generated based on your config file. To create those meshes, you need to run the simulation with your config file inside the container. This step should only need to be done once for each new container.
+
+    1. From the host machine, copy your team yaml configuration file into the container that was just started
+
+        ```sh
+        # run docker ps to see the container that was just started. Make note of the container id
+        docker ps
+
+        # copy your yaml config file to the home directory of the docker container
+        docker cp <path_to_config_yaml> <container_id>:/home/developer/config.yaml
+        ```
+
+    1. From inside the docker container, run the simulation once
+
+        ```
+        ros2 launch mbzirc_ign competition.launch.py world:=coast config_file:=/home/developer/config.yaml
+        ```
+
+    1. Mesh files should be generated. Terminate the simulation.
+
+1. From inside the docker container, edit the playback.sdf file to point to the directory containing your `state.tlog`:
+
+    ```sh
+    # use your favorite terminal based text editor. You can also install gedit
+    vim `ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/worlds/playback.sdf
     ```
+
     and replace the path: `<playback_path>/tmp/ign/mbzirc/playback</playback_path>` to point to the parent directory of the log file (not the `state.tlog` file itself).
 
-1. Launch the simulator in playback mode:
+1. Launch the simulator in playback mode inside the container:
 
     ```sh
     ign gazebo -v 4 `ros2 pkg prefix mbzirc_ign`/share/mbzirc_ign/worlds/playback.sdf
