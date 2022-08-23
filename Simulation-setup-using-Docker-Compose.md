@@ -54,7 +54,7 @@ We will demonstrate how the setup works with the example [`mbzirc_seed`](https:/
         python3 gen_docker_compose.py --config <your_config_file> --image <your_image> --headless 1
         ```
 
-        Do not run docker compose yet.
+        This will tell docker to run the simulation without a GUI. Do not run docker compose yet.
     1. Launch the mbzirc_sim docker container.
 
         ```sh
